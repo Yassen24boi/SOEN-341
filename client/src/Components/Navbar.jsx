@@ -1,6 +1,7 @@
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useEffect, useRef, useState } from 'react'
 import Notifications from '../Notifications'
+
 function Navbar() {
     const navigate = useNavigate()
     const token = localStorage.getItem('token')
@@ -11,18 +12,18 @@ function Navbar() {
     const bellRef = useRef(null)
 
     useEffect(() => {
-         if (!notificationsOpen) return
+        if (!notificationsOpen) return
 
         function handleOutsideClick(event) {
             if (!notificationRef.current?.contains(event.target)) {
-             setNotificationsOpen(false)
+                setNotificationsOpen(false)
             }
         }
 
         function handleEscape(event) {
             if (event.key === 'Escape') {
-            setNotificationsOpen(false)
-            bellRef.current?.focus()
+                setNotificationsOpen(false)
+                bellRef.current?.focus()
             }
         }
 
@@ -71,11 +72,9 @@ function Navbar() {
         navigate('/login')
     }
 
-    // Adds the "active" class to the link of the page you are on
     const linkClass = ({ isActive }) => (isActive ? 'active' : undefined)
+    const homePath = !token ? '/login' : role === 'jobseeker' ? '/applications' : role === 'recruiter' ? '/recruiter' : '/'
 
-    // Logged out: login page. Job seekers: their applications. Recruiters: their postings (Home).
-    const homePath = !token ? '/login' : role == 'jobseeker' ? '/applications' : role == 'recruiter' ? '/recruiter' : '/'
     return (
         <nav className="navbar" aria-label="Main">
             <div className="navbar-inner">
@@ -95,23 +94,26 @@ function Navbar() {
                             <NavLink to="/jobs" className={linkClass}>Jobs</NavLink>
                         </>
                     )}
-                    {token && role == 'recruiter' && (
-                        <NavLink to="/recruiter/post" className={linkClass}>Dashboard</NavLink>
+                    {token && role === 'recruiter' && (
+                        <>
+                            <NavLink to="/recruiter/post" className={linkClass}>Dashboard</NavLink>
+                            <NavLink to="/recruiter/profile" className={linkClass}>Company profile</NavLink>
+                        </>
                     )}
-                    {token && role == 'jobseeker' && (
+                    {token && role === 'jobseeker' && (
                         <NavLink to="/profile" className={linkClass}>Profile</NavLink>
                     )}
                     <span className="navbar-spacer" />
                     {token && (
                         <div className="notification-menu" ref={notificationRef}>
                             <button
-                                 ref={bellRef}
-                                 type="button"
+                                ref={bellRef}
+                                type="button"
                                 className="notification-bell"
                                 aria-label={`Notifications, ${unreadCount} unread`}
                                 aria-expanded={notificationsOpen}
                                 aria-controls="notification-panel"
-                                onClick={() => setNotificationsOpen(open => !open)}
+                                onClick={() => setNotificationsOpen((open) => !open)}
                             >
                                 <svg
                                     width="23"
@@ -143,7 +145,6 @@ function Navbar() {
                                 >
                                     <div className="notification-panel-heading">
                                         <h2>Notifications</h2>
-
                                         <button
                                             type="button"
                                             className="btn small"
@@ -153,7 +154,6 @@ function Navbar() {
                                             ✕
                                         </button>
                                     </div>
-
                                     <Notifications
                                         embedded
                                         onNavigate={() => setNotificationsOpen(false)}

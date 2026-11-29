@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams, useNavigate } from 'react-router-dom'
 import JobFeedbackButton from './Components/JobFeedbackButton.jsx'
+import CompanyCard from './Components/CompanyCard.jsx'
 
 const API = 'http://localhost:5000/api/jobs'
 const PROFILEAPI = 'http://localhost:5000/api/profile'
@@ -142,6 +143,7 @@ function JobDetails() {
             <span className="pill good">{job.type}</span>
             <h1 style={{ marginTop: 10 }}>{job.title}</h1>
             <p className="muted" style={{ fontSize: 18 }}>{job.company} {job.location && `· ${job.location}`}</p>
+            <CompanyCard profile={job.companyProfile} companyName={job.company} />
 
             {/* US-11: category, salary and deadline */}
             <div className="facts">

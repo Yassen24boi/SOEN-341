@@ -47,6 +47,18 @@ function RecruiterDashboard() {
 
   useEffect(() => {
     if (!token) navigate('/login')
+    if (!editingId) {
+      fetch('http://localhost:5000/api/recruiter/profile', {
+        headers: { Authorization: `Bearer ${token}` }
+      })
+        .then((res) => res.ok ? res.json() : null)
+        .then((profile) => {
+          if (profile?.company_name) {
+            setForm((current) => current.company ? current : { ...current, company: profile.company_name })
+          }
+        })
+        .catch((err) => console.error('Could not load recruiter company for posting:', err))
+    }
     fetch(`${API}/filters`)
       .then((res) => res.json())
       .then((data) => setCategories(data.categories || []))
