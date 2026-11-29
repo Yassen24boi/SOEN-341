@@ -1,3 +1,6 @@
+// The local AI helper is faked, so tests that don't pass their own fake AI never call Ollama
+jest.mock('../services/ollamaClient');
+const { askOllama } = require('../services/ollamaClient');
 const { getResumeFeedback, getTailoredFeedback, AIFeedbackError } = require('../services/resumeFeedback');
 
 // Task 33.6: unit tests for the AI feedback service.
@@ -105,5 +108,41 @@ describe('AI resume feedback tailored to a job (US-36)', () => {
         const ask = fakeAI(JSON.stringify({ matchedSkills: ['React'], suggestions: ['a', 'b', 'c'] }));
 
         await expect(getTailoredFeedback('CV', JOB, ask)).rejects.toThrow(AIFeedbackError);
+    });
+});
+describe('Resume feedback using the real AI helper by default', () => {
+    beforeEach(() => {
+        askOllama.mockReset();
+    });
+
+    it('should call the local AI helper when no fake AI is passed in', async () => {
+        askOllama.mockResolvedValueOnce(JSON.stringify({
+            strengths: ['Clear layout'], weaknesses: ['No summary'], suggestions: ['a', 'b', 'c']
+        }));
+
+        const feedback = await getResumeFeedback('My CV text');
+
+        expect(feedback.strengths).toEqual(['Clear layout']);
+        const [systemPrompt, userMessage, schema] = askOllama.mock.calls[0];
+        expect(systemPrompt).toContain('You review CVs');
+        expect(userMessage).toBe('<cv>\nMy CV text\n</cv>');
+        expect(schema.required).toEqual(['strengths', 'weaknesses', 'suggestions']);
+    });
+
+    it('should call the local AI helper for tailored feedback, and say "Not listed" when the job has no requirements', async () => {
+        askOllama.mockResolvedValueOnce(JSON.stringify({ matchedSkills: [], missingSkills: [], suggestions: ['a', 'b', 'c'] }));
+
+        await getTailoredFeedback('My CV text', { title: 'Barista', company: 'Cafe' });
+
+        const [systemPrompt, userMessage] = askOllama.mock.calls[0];
+        expect(systemPrompt).toContain('You compare a job seeker');
+        expect(userMessage).toContain('Requirements: Not listed');
+        expect(userMessage).toContain('Description: \n</job>');
+    });
+
+    it('should fail with AIFeedbackError when the AI answers "null"', async () => {
+        askOllama.mockResolvedValueOnce('null');
+
+        await expect(getResumeFeedback('CV')).rejects.toThrow(AIFeedbackError);
     });
 });
