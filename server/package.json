@@ -9,39 +9,31 @@
     "dev": "nodemon server.js",
     "test": "jest --forceExit"
   },
-  "jest": {
-    "testEnvironment": "node",
-    "collectCoverageFrom": [
-      "routes/**/*.js",
-      "middleware/**/*.js",
-      "models/**/*.js",
-      "!**/node_modules/**"
-    ],
-    "coverageThreshold": {
-      "global": {
-        "branches": 70,
-        "functions": 70,
-        "lines": 70,
-        "statements": 70
-      }
+"jest": {
+  "testEnvironment": "node",
+  "collectCoverageFrom": [
+    "routes/**/*.js",
+    "middleware/**/*.js",
+    "models/**/*.js",
+    "services/**/*.js",
+    "config/**/*.js",
+    "server.js"
+  ],
+  "coverageReporters": [
+    "text",
+    "html",
+    "lcov",
+    "json-summary"
+  ],
+  "coverageThreshold": {
+    "global": {
+      "branches": 70,
+      "functions": 70,
+      "lines": 70,
+      "statements": 70
     }
-  },
-  "jest": {
-    "collectCoverageFrom": [
-      "routes/**/*.js",
-      "middleware/**/*.js",
-      "models/**/*.js",
-      "!**/node_modules/**"
-    ],
-    "coverageThreshold": {
-      "global": {
-        "branches": 70,
-        "functions": 70,
-        "lines": 70,
-        "statements": 70
-      }
-    }
-  },
+  }
+},
   "keywords": [],
   "author": "",
   "license": "ISC",
