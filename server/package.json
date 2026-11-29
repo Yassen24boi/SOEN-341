@@ -15,7 +15,15 @@
       "routes/**/*.js",
       "middleware/**/*.js",
       "models/**/*.js",
-      "!**/node_modules/**"
+      "services/**/*.js",
+      "config/**/*.js",
+      "server.js"
+    ],
+    "coverageReporters": [
+      "text",
+      "html",
+      "lcov",
+      "json-summary"
     ],
     "coverageThreshold": {
       "global": {
@@ -26,7 +34,6 @@
       }
     }
   },
-  
   "keywords": [],
   "author": "",
   "license": "ISC",
