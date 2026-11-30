@@ -1,5 +1,6 @@
 require('dotenv').config({ quiet: true })
 const express = require('express')
+const mongoose = require('mongoose')
 const savedJobRoutes = require('./routes/savedJobRoutes')
 const cors = require('cors')
 const connectDB = require('./config/db')
@@ -10,6 +11,7 @@ const applicationRoutes = require('./routes/applicationRoutes')
 const notificationRoutes = require('./routes/notificationRoutes')
 const resumeRoutes = require('./routes/resumeRoutes')
 const recruiterRoutes = require('./routes/recruiterRoutes')
+const {startReminderJob, processReminders} = require('./services/reminderJob')
 const path = require('path')
 
 const app = express()
@@ -17,6 +19,13 @@ const app = express()
 // Only connect to DB if not running tests
 if (process.env.NODE_ENV !== 'test') {
   connectDB()
+  startReminderJob()
+
+  mongoose.connection.once('open', () => {
+    processReminders(new Date()).catch(err => {
+      console.error('[reminderJob] Initial reminder execution failed:', err)
+    })
+  })
 }
 
 app.use(cors())
@@ -30,7 +39,7 @@ app.get('/api/health', (req, res) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/saved-jobs', savedJobRoutes)
-app.use('/api/profile', require('./routes/profileRoutes'));
+app.use('/api/profile', profileRoutes);
 app.use('/api/jobs', jobRoutes);
 app.use('/api/notifications', notificationRoutes)
 app.use('/api/applications', applicationRoutes);

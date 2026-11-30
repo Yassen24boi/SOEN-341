@@ -13,7 +13,9 @@ const notificationSchema = new mongoose.Schema(
   'application_status',
   'new_application',
   'interview_invitation',
-  'candidate_withdrew'
+  'candidate_withdrew',
+  'interview_reminder',
+  'posting_deadline'
     ],
       required: true
     },
@@ -32,6 +34,10 @@ const notificationSchema = new mongoose.Schema(
       ref: 'Job',
       default: null
     },
+    reminderKey:{
+      type: String,
+      default: null
+    },
     readAt: {
       type: Date,
       default: null
@@ -43,5 +49,9 @@ const notificationSchema = new mongoose.Schema(
 // Supports listing a user's notifications and finding unread ones.
 notificationSchema.index({ recipient: 1, createdAt: -1 })
 notificationSchema.index({ recipient: 1, readAt: 1 })
+
+notificationSchema.index({ reminderKey: 1 },
+  {unique: true, partialFilterExpression: { reminderKey: { $type: 'string' } }}
+)
 
 module.exports = mongoose.model('Notification', notificationSchema)
