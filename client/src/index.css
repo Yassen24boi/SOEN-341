@@ -61,6 +61,7 @@ input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);bo
 input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),select,textarea{width:100%}
 input:hover,select:hover,textarea:hover{border-color:var(--muted)}
 input:focus,select:focus,textarea:focus{outline:3px solid var(--accent-soft);border-color:var(--accent)}
+.field input[aria-invalid="true"],.field textarea[aria-invalid="true"]{border-color:var(--bad)}
 textarea{resize:vertical}
 label{font-weight:600;font-size:14px}
 
@@ -104,6 +105,13 @@ label{font-weight:600;font-size:14px}
 .facts b{font-size:15px}
 .prose{white-space:pre-wrap;color:var(--muted);line-height:1.65}
 .panel{padding:18px;margin-top:20px}
+.company-card{display:flex;align-items:flex-start;gap:16px;margin:20px 0;padding:18px}
+.company-logo{width:64px;height:64px;flex:0 0 64px;object-fit:contain;border-radius:12px;background:var(--bg)}
+.company-logo-placeholder{display:grid;place-items:center;font:700 28px var(--font-d);color:var(--accent-deep)}
+.company-card-content{display:grid;gap:6px;min-width:0}
+.company-card-content h3{margin:0}
+.company-card-content .prose{margin-top:4px}
+.recruiter-profile-form{display:grid;gap:16px;max-width:680px}
 
 /* recruiter dashboard */
 .dash-form{display:grid;gap:10px;padding:18px}

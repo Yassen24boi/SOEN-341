@@ -5,6 +5,7 @@ const User = require('../models/User')
 const Profile = require('../models/Profile')
 const requireAuth = require('../middleware/auth')
 const fs = require('fs');
+const { isValidPhone, isValidUrl } = require('../utils/profileValidation')
 
 const router = express.Router()
 
@@ -54,18 +55,15 @@ router.get('/', requireAuth, async (req, res) => {
 })
 
 // PUT /api/profile - update user info and full professional profile
-const phoneRegex = /^[+]*[(]{0,1}[0-9]{1,4}[)]{0,1}[-\s\./0-9]*$/;
-const urlRegex = /^(https?:\/\/)?([\da-z\.-]+)\.([a-z\.]{2,6})([\/\w \.-]*)*\/?$/;
-
 router.put('/', requireAuth, async (req, res) => {
   const { fullName, email, headline, location, phone, summary, skills, links, experience, education } = req.body
   const errors = {}
 
-  if (phone && !phoneRegex.test(phone)) errors.phone = 'Invalid phone number format'
+  if (phone && !isValidPhone(phone)) errors.phone = 'Invalid phone number format'
   if (links) {
-    if (links.portfolio && !urlRegex.test(links.portfolio)) errors.portfolio = 'Invalid URL format'
-    if (links.linkedin && !urlRegex.test(links.linkedin)) errors.linkedin = 'Invalid URL format'
-    if (links.github && !urlRegex.test(links.github)) errors.github = 'Invalid URL format'
+    if (links.portfolio && !isValidUrl(links.portfolio)) errors.portfolio = 'Invalid URL format'
+    if (links.linkedin && !isValidUrl(links.linkedin)) errors.linkedin = 'Invalid URL format'
+    if (links.github && !isValidUrl(links.github)) errors.github = 'Invalid URL format'
   }
 
   if (Object.keys(errors).length > 0) {

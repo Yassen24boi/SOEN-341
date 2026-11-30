@@ -5,6 +5,7 @@ const Job = require('../models/Job')
 const Application = require('../models/Application')
 const Notification = require('../models/Notification')
 const Profile = require('../models/Profile')
+const RecruiterProfile = require('../models/RecruiterProfile')
 const { extractResumeText } = require('../services/resumeText')
 const { buildProfileSummary, preselectJobs, recommendJobs } = require('../services/jobMatching')
 const { buildCacheKey, getCachedRecommendations, saveRecommendations } = require('../services/recommendationCache')
@@ -265,7 +266,9 @@ function readExtras(body) {
 router.post('/', requireAuth, requireRecruiter, async (req, res) => {
   try {
     const { title, company, location, type, description } = req.body
-    if (!title || !company || !description) {
+    const recruiterProfile = await RecruiterProfile.findOne({ user_id: req.userId }).select('company_name').lean()
+    const postingCompany = recruiterProfile?.company_name || company
+    if (!title || !postingCompany || !description) {
       return res.status(400).json({ message: 'Title, company and description are required' })
     }
     const salary = readSalary(req.body)
@@ -278,7 +281,7 @@ router.post('/', requireAuth, requireRecruiter, async (req, res) => {
     if (deadline.error) return res.status(400).json({ message: deadline.error })
     const extras = readExtras(req.body)
     if (extras.error) return res.status(400).json({ message: extras.error })
-    const job = await Job.create({ recruiter: req.userId, title, company, location, type, description, ...salary.values, ...deadline.values, ...extras.values })
+    const job = await Job.create({ recruiter: req.userId, title, company: postingCompany, location, type, description, ...salary.values, ...deadline.values, ...extras.values })
     res.status(201).json(job)
   } catch (err) {
     res.status(500).json({ message: 'Could not create posting' })
@@ -394,7 +397,10 @@ router.get('/:id', async (req, res) => {
     const alreadyApplied = userId
       ? Boolean(await Application.exists({ job: job._id, applicant: userId }))
       : false
-    res.json({ ...job, alreadyApplied })
+    const companyProfile = await RecruiterProfile.findOne({ user_id: job.recruiter })
+      .select('job_title company_name company_website company_size company_description logo_path')
+      .lean()
+    res.json({ ...job, companyProfile, alreadyApplied })
   } catch (err) {
     res.status(500).json({ message: 'Could not load job' })
   }
