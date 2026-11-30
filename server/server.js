@@ -1,5 +1,6 @@
 require('dotenv').config({ quiet: true })
 const express = require('express')
+const savedJobRoutes = require('./routes/savedJobRoutes')
 const cors = require('cors')
 const connectDB = require('./config/db')
 const authRoutes = require('./routes/authRoutes')
@@ -28,6 +29,7 @@ app.get('/api/health', (req, res) => {
 })
 
 app.use('/api/auth', authRoutes);
+app.use('/api/saved-jobs', savedJobRoutes)
 app.use('/api/profile', require('./routes/profileRoutes'));
 app.use('/api/jobs', jobRoutes);
 app.use('/api/notifications', notificationRoutes)

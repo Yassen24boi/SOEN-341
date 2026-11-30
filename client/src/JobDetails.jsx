@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams, useNavigate } from 'react-router-dom'
 import JobFeedbackButton from './Components/JobFeedbackButton.jsx'
+import SaveJobButton from './Components/SaveJobButton'
 import CompanyCard from './Components/CompanyCard.jsx'
 
 const API = 'http://localhost:5000/api/jobs'
@@ -136,9 +137,24 @@ function JobDetails() {
 
     return (
         <div className="page narrow">
-            <div style={{ marginBottom: 20 }}>
-                <button className="btn small" onClick={() => navigate('/jobs')}>← Back to job board</button>
-            </div>
+         <div
+         style={{
+        marginBottom: 20,
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        gap: 16
+         }}
+        >
+         <button
+        className="btn small"
+        onClick={() => navigate('/jobs')}
+         >
+        ← Back to job board
+         </button>
+
+         <SaveJobButton key={job._id} jobId={job._id} />
+        </div>
 
             <span className="pill good">{job.type}</span>
             <h1 style={{ marginTop: 10 }}>{job.title}</h1>
