@@ -101,7 +101,10 @@ function Navbar() {
                         </>
                     )}
                     {token && role === 'jobseeker' && (
-                        <NavLink to="/profile" className={linkClass}>Profile</NavLink>
+                     <>
+                    <NavLink to="/profile" className={linkClass}>Profile</NavLink>
+                    <NavLink to="/saved-jobs" className={linkClass}>Saved Jobs</NavLink>
+                    </>
                     )}
                     <span className="navbar-spacer" />
                     {token && (

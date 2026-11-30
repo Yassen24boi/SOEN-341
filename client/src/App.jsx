@@ -7,6 +7,7 @@ import JobList from './JobList'
 import JobDetails from './JobDetails'
 import Applications from './Applications'
 import './App.css'
+import SavedJobs from './SavedJobs'
 import RecruiterHome from './RecruiterHome'
 import RecruiterDashboard from './RecruiterDashboard'
 import Navbar from "./Components/Navbar"
@@ -34,6 +35,7 @@ function App() {
         <Route path="/applications" element={<RequireAuth><Applications /></RequireAuth>} />
         <Route path="/jobs" element={<RequireAuth><JobList /></RequireAuth>} />
         <Route path="/jobs/:id" element={<RequireAuth><JobDetails /></RequireAuth>} />
+        <Route path="/saved-jobs" element={<RequireAuth><SavedJobs /></RequireAuth>} />
         <Route path="/" element={<RequireAuth><JobList /></RequireAuth>} />
       </Routes>
     </BrowserRouter>
