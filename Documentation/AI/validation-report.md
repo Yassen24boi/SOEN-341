@@ -26,11 +26,6 @@ Every output below was read by a team member to check that it is relevant to the
 - Reviewed by: Noor Rabie
 - Findings: All 10 outputs reviewed. No skills or employers that aren't in the CVs. Scanned PDF and empty CV correctly rejected. Some suggestions are generic, and the French CV gets feedback in English (see limitations in the feature docs).
 
-Every output below was read by a team member to check that it is relevant to the CV and does not mention skills or employers that are not in the CV or the job. Write your findings here:
-
-- Reviewed by:
-- Findings:
-
 ## Full outputs
 
 ### 01-java-backend.txt
