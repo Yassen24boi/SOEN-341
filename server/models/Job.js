@@ -17,7 +17,8 @@ const jobSchema = new mongoose.Schema(
     requirements: { type: String, default: '' },
     deadline: { type: Date },
     status: { type: String, enum: ['open', 'closed', 'archived'], default: 'open' },
-    archivedAt: { type: Date }
+    archivedAt: { type: Date },
+    reminder_sent: { type: Boolean, default: false }
   },
   { timestamps: true }
 )
