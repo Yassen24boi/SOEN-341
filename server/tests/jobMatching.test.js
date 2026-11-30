@@ -140,10 +140,16 @@ describe('Job matching - choosing which jobs the AI sees (US-37)', () => {
         expect(picked.map((job) => job.title)).toEqual(['Backend Developer', 'Java Intern']);
     });
 
-    it('should keep the original order (newest first) when no job shares any words', () => {
-        const jobs = [{ title: 'Job A' }, { title: 'Job B' }, { title: 'Job C' }];
+    it('should keep the original order (newest first) for jobs with the same number of shared words', () => {
+        const jobs = [{ title: 'Java Job A' }, { title: 'Java Job B' }, { title: 'Java Job C' }];
 
-        expect(preselectJobs('Skills: Rust', jobs, 2).map((job) => job.title)).toEqual(['Job A', 'Job B']);
+        expect(preselectJobs('Skills: Java', jobs, 2).map((job) => job.title)).toEqual(['Java Job A', 'Java Job B']);
+    });
+
+    it('should leave out jobs that share no words with the profile (US-38)', () => {
+        const jobs = [{ title: 'Pastry Chef' }, { title: 'Accountant' }];
+
+        expect(preselectJobs('Skills: Rust', jobs, 2)).toEqual([]);
     });
 
     it('should treat words like c++ and node.js as whole words', () => {
