@@ -96,6 +96,10 @@ router.put('/profile', requireAuth, requireRecruiter, handleLogoUpload, async (r
     const currentProfile = await RecruiterProfile.findOne({ user_id: req.userId })
     if (req.file) {
       const extension = path.extname(req.file.originalname).toLowerCase()
+      const allowedExtensions = ['.png', '.jpg', '.jpeg', '.gif', '.webp']
+      if (!allowedExtensions.includes(extension)) {
+        return res.status(400).json({ errors: { logo: 'Logo must be a PNG, JPG, GIF or WEBP image' } })
+      }
       const filename = `${crypto.randomBytes(16).toString('hex')}${extension}`
       await fs.writeFile(path.join(uploadDirectory, filename), req.file.buffer)
       newLogoPath = `/uploads/${filename}`
