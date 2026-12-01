@@ -240,7 +240,7 @@ function JobList() {
       <span className="eyebrow">Browse openings</span>
       <h1>Find a job</h1>
 
-      <div className="split jobs-split">
+      <div className={`split jobs-split${isJobSeeker ? '' : ' no-rec'}`}>
         <aside className="split-side">
           <div className="card toolbar stacked filters">
             <input
@@ -374,9 +374,11 @@ function JobList() {
           {pager}
         </div>
 
-        <aside className="split-rec">
-          <RecommendedJobs />
-        </aside>
+        {isJobSeeker && (
+          <aside className="split-rec">
+            <RecommendedJobs />
+          </aside>
+        )}
       </div>
     </div>
   )
