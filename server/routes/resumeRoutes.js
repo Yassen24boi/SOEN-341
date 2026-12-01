@@ -55,7 +55,7 @@ router.post('/:id/feedback', requireAuth, async (req, res) => {
     let job = null
     const jobId = req.body?.jobId
     if (jobId) {
-      if (mongoose.isValidObjectId(jobId)) job = await Job.findById(jobId).lean()
+      if (typeof jobId === 'string' && mongoose.isValidObjectId(jobId)) job = await Job.findById(jobId).lean()
       if (!job) {
         return res.status(404).json({ message: 'Job not found' })
       }
