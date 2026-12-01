@@ -105,3 +105,19 @@ Cancel is always a normal button, never red.
 ## 8. Known remaining work
 
 122 inline `style={{...}}` uses remain in 16 files, mostly in `ApplicationDetails.jsx` (31), `RecruiterHome.jsx` (20), `JobDetails.jsx` (11) and `RecruiterDashboard.jsx` (10). A temporary rule at the end of `index.css` ("bridge for pages that still use inline button colors") keeps the old inline buttons on the theme colors until those pages are converted. It should be deleted once they use the `.btn` classes.
+
+## Update: recruiter pages and removed dashboard recommendations
+
+The redesign now covers the recruiter side as well as the job seeker side.
+
+- **Recruiter Home:** summary tiles and "My postings" actions in a left column, postings and applications on the right (`.page.recruiter`).
+- **Company profile:** form on the left and a live preview of the public company card on the right (`.page.company`).
+- **Jobs page (recruiter view):** the recommendations column only shows for job seekers, so recruiters get a two-column layout (`.no-rec`).
+- **Job seeker dashboard:** "Recommended for you" was removed from this page and stays on the Jobs page only, by agreement with the team member who owns US-37.
+- **Login:** the browser "Welcome" pop-ups were removed.
+
+### Known remaining work
+
+- About 45 native browser pop-ups (`alert()` and `confirm()`) are still used in the app. They cannot be styled and should become in-page modals, starting with the confirmations for deleting a posting and changing an application status.
+- Some inline styles remain in `ApplicationDetails.jsx`, `JobDetails.jsx` and `RecruiterDashboard.jsx`.
+- The `logo_path` value on the company profile shares state with the form fields. Separating it would remove a CodeQL false positive.
