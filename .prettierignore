@@ -1,0 +1,9 @@
+node_modules
+dist
+coverage
+package-lock.json
+*.pdf
+Documentation
+docs
+server/tests/fixtures
+server/uploads

@@ -15,7 +15,6 @@ describe('Recruiter profile API', () => {
   let otherRecruiter
   let jobSeeker
   let recruiterToken
-  let otherRecruiterToken
   let jobSeekerToken
 
   const auth = (token) => ({ Authorization: `Bearer ${token}` })
@@ -50,7 +49,6 @@ describe('Recruiter profile API', () => {
 
     const secret = process.env.JWT_SECRET || 'secret_key'
     recruiterToken = jwt.sign({ userId: recruiter._id }, secret, { expiresIn: '1h' })
-    otherRecruiterToken = jwt.sign({ userId: otherRecruiter._id }, secret, { expiresIn: '1h' })
     jobSeekerToken = jwt.sign({ userId: jobSeeker._id }, secret, { expiresIn: '1h' })
   })
 
