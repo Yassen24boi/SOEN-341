@@ -1,5 +1,3 @@
-
-# SOEN 341 – CareerConnect
 ## Sprint 3 Meeting Minutes – Development Progress Meeting
 
 **Date:** November 12, 2026  
