@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import RecommendedJobs from './Components/RecommendedJobs'
 
 const API = 'http://localhost:5000/api/applications'
 const EMPTY_STATS = {
@@ -271,8 +270,6 @@ function Applications() {
               </div>
             </section>
           </section>
-
-          <RecommendedJobs />
         </div>
 
         <div className="split-main">
