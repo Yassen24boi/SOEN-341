@@ -1455,3 +1455,90 @@ input[type='file']::file-selector-button {
     grid-template-columns: 1fr;
   }
 }
+
+.split.recruiter-split {
+  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+}
+
+.side-actions {
+  display: grid;
+  gap: 12px;
+}
+
+.side-actions .posting-actions {
+  margin: 0;
+}
+
+.side-actions .posting-actions .btn {
+  flex: 1;
+}
+
+.split-main > h2 {
+  margin: 0;
+}
+
+.split-main .posting {
+  margin-bottom: 0;
+}
+
+.posting-apps {
+  margin-top: 14px;
+}
+
+.apps-filter {
+  margin: 8px 0 12px;
+}
+
+.apps-filter input[type='date'] {
+  width: auto;
+}
+
+.app-card {
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+.app-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.small-text {
+  font-size: 13px;
+}
+
+.tag-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.status-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.interview-box {
+  margin-top: 12px;
+}
+
+@media (max-width: 900px) {
+  .split.recruiter-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.page.recruiter {
+  max-width: 1480px;
+}
+
+.side-title {
+  margin: 0;
+  font-size: 20px;
+}

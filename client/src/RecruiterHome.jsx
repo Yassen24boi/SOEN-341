@@ -130,7 +130,7 @@ function RecruiterHome() {
     if (nextStatus === currentStatus) return
 
     if (currentStatus === 'Withdrawn') {
-      alert('Cannot change the status o a withdrawn application.')
+      alert('Cannot change the status of a withdrawn application.')
       return
     }
 
@@ -140,9 +140,9 @@ function RecruiterHome() {
       return
     }
 
-    const candidateLabel = app.applicant?.name || app.applicant?.fullName || app.aplicant.email || 'this candidate'
+    const candidateLabel = app.applicant?.name || app.applicant?.fullName || app.applicant?.email || 'this candidate'
     const confirmed = window.confirm(
-      `Change ${candidateLabel}'s application status from "${currentStatus}" tp "${nextStatus}"?`
+      `Change ${candidateLabel}'s application status from "${currentStatus}" to "${nextStatus}"?`
     )
     if (!confirmed) return
 
@@ -186,25 +186,9 @@ function RecruiterHome() {
   const totalApps = activeJobs.reduce((n, j) => n + (j.applicationCount || 0), 0)
 
   return (
-    <div className="page">
+    <div className="page wide recruiter">
       <span className="eyebrow">Recruiter home</span>
       <h1>Your job postings</h1>
-
-      {/* Summary tiles */}
-      <div className="facts" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))' }}>
-        <div>
-          <small>Postings</small>
-          <b style={{ fontSize: 28 }}>{activeJobs.length}</b>
-        </div>
-        <div>
-          <small>Open</small>
-          <b style={{ fontSize: 28 }}>{openCount}</b>
-        </div>
-        <div>
-          <small>Applications</small>
-          <b style={{ fontSize: 28 }}>{totalApps}</b>
-        </div>
-      </div>
 
       {message && (
         <p className="notice" role="status">
@@ -212,244 +196,254 @@ function RecruiterHome() {
         </p>
       )}
 
-      <div
-        style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}
-      >
-        <h2 style={{ margin: 0 }}>My postings</h2>
-        {jobs.length > 0 && (
-          <button type="button" className="btn primary small" onClick={startCreate}>
-            Create posting
-          </button>
-        )}
-      </div>
-      <div className="posting-actions" style={{ margin: '12px 0' }}>
-        <button
-          type="button"
-          className={`btn small ${tab === 'active' ? 'primary' : ''}`}
-          onClick={() => setTab('active')}
-        >
-          Active ({activeJobs.length})
-        </button>
-        <button
-          type="button"
-          className={`btn small ${tab === 'archived' ? 'primary' : ''}`}
-          onClick={() => setTab('archived')}
-        >
-          Archived ({archivedJobs.length})
-        </button>
-      </div>
-      {shownJobs.length === 0 && (
-        <div className="card" style={{ padding: 28, textAlign: 'center' }}>
-          <p className="muted">{tab === 'archived' ? 'No archived postings.' : 'No postings yet.'}</p>
-          {tab === 'active' && (
-            <button type="button" className="btn primary" style={{ marginTop: 12 }} onClick={startCreate}>
-              Create posting
-            </button>
-          )}
-        </div>
-      )}
-      {shownJobs.map((job) => (
-        <div key={job._id} className="card posting">
-          <div className="posting-head">
-            <div>
-              <h3>{job.title}</h3>
-              <div className="job-co">
-                {job.company}
-                {job.location && ` · ${job.location}`}
-              </div>
+      <div className="split recruiter-split">
+        <aside className="split-side">
+          {/* Summary tiles */}
+          <div className="application-stat-tiles">
+            <div className="card application-stat">
+              <span>Postings</span>
+              <strong>{activeJobs.length}</strong>
             </div>
-            <div className="job-meta">
-              <span className={`pill ${job.status === 'open' ? 'good' : 'plain'}`}>
-                {job.status === 'open' ? 'Open' : job.status === 'archived' ? 'Archived' : 'Closed'}
-              </span>
-              <span className="tag">{job.type}</span>
-              {salaryText(job) && <span className="tag">{salaryText(job)}</span>}
-              {job.deadline && <span className="tag">Apply before {new Date(job.deadline).toLocaleDateString()}</span>}
-              <span>
-                {job.applicationCount} application{job.applicationCount === 1 ? '' : 's'}
-              </span>
-              {statusSummary(job) && <span>{statusSummary(job)}</span>}
+            <div className="card application-stat">
+              <span>Open</span>
+              <strong>{openCount}</strong>
             </div>
-          </div>
-          <div className="posting-actions">
-            {job.status !== 'archived' && (
-              <button className="btn small" onClick={() => startEdit(job)}>
-                Edit
-              </button>
-            )}
-            {job.status !== 'archived' && (
-              <button className="btn small" onClick={() => toggleStatus(job)}>
-                {job.status === 'open' ? 'Close' : 'Reopen'}
-              </button>
-            )}
-            <button className="btn small" onClick={() => viewApplications(job)}>
-              View applications
-            </button>
-            {job.status === 'archived' ? (
-              <button className="btn small" onClick={() => archiveOrRestore(job, 'restore')}>
-                Restore
-              </button>
-            ) : (
-              <button className="btn small" onClick={() => archiveOrRestore(job, 'archive')}>
-                Archive
-              </button>
-            )}
-            <button className="btn small danger" onClick={() => deleteJob(job)}>
-              Delete
-            </button>
+            <div className="card application-stat">
+              <span>Applications</span>
+              <strong>{totalApps}</strong>
+            </div>
           </div>
 
-          {applicationsFor === job._id && (
-            <div style={{ marginTop: 14 }}>
-              <h3>Applications</h3>
-              <div className="filter-row" style={{ margin: '8px 0 12px' }}>
-                <label htmlFor={`app-status-${job._id}`}>Filter by status</label>
-                <select
-                  id={`app-status-${job._id}`}
-                  value={appStatus || 'Applied'}
-                  disabled={appStatus === 'Withdrawn'}
-                  onChange={(e) => changeFilter(job, { status: e.target.value })}
-                >
-                  <option value="">All</option>
-                  <option value="Applied">Applied</option>
-                  <option value="Under Review">Under Review</option>
-                  <option value="Interview">Interview</option>
-                  <option value="Offered">Offered</option>
-                  <option value="Rejected">Rejected</option>
-                  <option value="Withdrawn">Withdrawn</option>
-                </select>
-                <label htmlFor={`app-from-${job._id}`}>From</label>
-                <input
-                  id={`app-from-${job._id}`}
-                  type="date"
-                  value={appFrom}
-                  onChange={(e) => changeFilter(job, { from: e.target.value })}
-                  style={{ width: 'auto' }}
-                />
-                <label htmlFor={`app-to-${job._id}`}>To</label>
-                <input
-                  id={`app-to-${job._id}`}
-                  type="date"
-                  value={appTo}
-                  onChange={(e) => changeFilter(job, { to: e.target.value })}
-                  style={{ width: 'auto' }}
-                />
-                <label htmlFor={`app-sort-${job._id}`}>Sort by</label>
-                <select
-                  id={`app-sort-${job._id}`}
-                  value={appSort}
-                  onChange={(e) => changeFilter(job, { sort: e.target.value })}
-                >
-                  <option value="newest">Newest first</option>
-                  <option value="oldest">Oldest first</option>
-                  <option value="name">Applicant name</option>
-                </select>
-              </div>
-              {applications.length === 0 && (
-                <p className="muted">
-                  {appStatus || appFrom || appTo ? 'No applications match this filter.' : 'No applications yet.'}
-                </p>
+          <div className="card side-actions">
+            <h2 className="side-title">My postings</h2>
+            {jobs.length > 0 && (
+              <button type="button" className="btn primary block" onClick={startCreate}>
+                Create posting
+              </button>
+            )}
+            <div className="posting-actions">
+              <button
+                type="button"
+                className={`btn small ${tab === 'active' ? 'primary' : ''}`}
+                onClick={() => setTab('active')}
+              >
+                Active ({activeJobs.length})
+              </button>
+              <button
+                type="button"
+                className={`btn small ${tab === 'archived' ? 'primary' : ''}`}
+                onClick={() => setTab('archived')}
+              >
+                Archived ({archivedJobs.length})
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <div className="split-main">
+          {shownJobs.length === 0 && (
+            <div className="card application-empty">
+              <p className="muted">{tab === 'archived' ? 'No archived postings.' : 'No postings yet.'}</p>
+              {tab === 'active' && (
+                <button type="button" className="btn primary" onClick={startCreate}>
+                  Create posting
+                </button>
               )}
-              {applications.map((a) => {
-                const openApplication = () =>
-                  navigate(`/recruiter/applications/${a._id}`, {
-                    state: {
-                      filteredIds: applications.map((item) => item._id),
-                      jobId: job._id
-                    }
-                  })
-
-                return (
-                  <div
-                    key={a._id}
-                    className="card"
-                    role="button"
-                    tabIndex={0}
-                    onClick={openApplication}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault()
-                        openApplication()
-                      }
-                    }}
-                    style={{ cursor: 'pointer', marginBottom: 10 }}
-                  >
-                    <div
-                      style={{
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        alignItems: 'flex-start',
-                        gap: 12,
-                        flexWrap: 'wrap'
-                      }}
-                    >
-                      <div>
-                        <div>
-                          <strong>{a.applicant?.name || a.applicant?.fullName || a.applicant?.email}</strong>
-                        </div>
-                        <div className="muted">{a.applicant?.email}</div>
-                        {a.applicant?.headline && <div className="muted">{a.applicant.headline}</div>}
-                        <div className="muted" style={{ fontSize: 13 }}>
-                          Applied on {new Date(a.createdAt).toLocaleDateString()}
-                        </div>
-                        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 6 }}>
-                          <span className="tag">{a.resumeFilename ? 'CV attached' : 'No CV'}</span>
-                          <span className="tag">
-                            {a.coverLetterFilename || a.coverLetter ? 'Cover letter attached' : 'No cover letter'}
-                          </span>
-                        </div>
-                      </div>
-
-                      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 8 }}>
-                        <div className="status-row" onClick={(e) => e.stopPropagation()}>
-                          <label htmlFor={`status-${a._id}`}>Status</label>
-                          <select
-                            id={`status-${a._id}`}
-                            value={a.status || 'Applied'}
-                            disabled={a.status === 'Withdrawn'}
-                            onChange={(e) => handleApplicationStatusSelect(a, e.target.value)}
-                          >
-                            <option value="Applied">Applied</option>
-                            <option value="Under Review">Under Review</option>
-                            <option value="Interview">Interview</option>
-                            <option value="Offered">Offered</option>
-                            <option value="Rejected">Rejected</option>
-                            {a.status === 'Withdrawn' && (
-                              <option value="Withdrawn" disabled>
-                                Withdrawn
-                              </option>
-                            )}
-                          </select>
-                        </div>
-                        <span className="muted" style={{ fontSize: 13 }}>
-                          Review application →
-                        </span>
-                      </div>
-                    </div>
-
-                    {interviewFor === a._id && (
-                      <div onClick={(e) => e.stopPropagation()} style={{ marginTop: 12 }}>
-                        <InterviewForm
-                          applicationId={a._id}
-                          candidateName={a.applicant?.fullName}
-                          onCancel={() => setInterviewFor(null)}
-                          onSent={() => {
-                            setInterviewFor(null)
-                            setApplications((prev) =>
-                              prev.map((app) => (app._id === a._id ? { ...app, status: 'Interview' } : app))
-                            )
-                            loadJobs()
-                          }}
-                        />
-                      </div>
-                    )}
-                  </div>
-                )
-              })}
             </div>
           )}
+          {shownJobs.map((job) => (
+            <div key={job._id} className="card posting">
+              <div className="posting-head">
+                <div>
+                  <h3>{job.title}</h3>
+                  <div className="job-co">
+                    {job.company}
+                    {job.location && ` \u00B7 ${job.location}`}
+                  </div>
+                </div>
+                <div className="job-meta">
+                  <span className={`pill ${job.status === 'open' ? 'good' : 'plain'}`}>
+                    {job.status === 'open' ? 'Open' : job.status === 'archived' ? 'Archived' : 'Closed'}
+                  </span>
+                  <span className="tag">{job.type}</span>
+                  {salaryText(job) && <span className="tag">{salaryText(job)}</span>}
+                  {job.deadline && (
+                    <span className="tag">Apply before {new Date(job.deadline).toLocaleDateString()}</span>
+                  )}
+                  <span>
+                    {job.applicationCount} application{job.applicationCount === 1 ? '' : 's'}
+                  </span>
+                  {statusSummary(job) && <span>{statusSummary(job)}</span>}
+                </div>
+              </div>
+              <div className="posting-actions">
+                {job.status !== 'archived' && (
+                  <button className="btn small" onClick={() => startEdit(job)}>
+                    Edit
+                  </button>
+                )}
+                {job.status !== 'archived' && (
+                  <button className="btn small" onClick={() => toggleStatus(job)}>
+                    {job.status === 'open' ? 'Close' : 'Reopen'}
+                  </button>
+                )}
+                <button className="btn small" onClick={() => viewApplications(job)}>
+                  View applications
+                </button>
+                {job.status === 'archived' ? (
+                  <button className="btn small" onClick={() => archiveOrRestore(job, 'restore')}>
+                    Restore
+                  </button>
+                ) : (
+                  <button className="btn small" onClick={() => archiveOrRestore(job, 'archive')}>
+                    Archive
+                  </button>
+                )}
+                <button className="btn small danger" onClick={() => deleteJob(job)}>
+                  Delete
+                </button>
+              </div>
+
+              {applicationsFor === job._id && (
+                <div className="posting-apps">
+                  <h3>Applications</h3>
+                  <div className="filter-row apps-filter">
+                    <label htmlFor={`app-status-${job._id}`}>Filter by status</label>
+                    <select
+                      id={`app-status-${job._id}`}
+                      value={appStatus || 'Applied'}
+                      disabled={appStatus === 'Withdrawn'}
+                      onChange={(e) => changeFilter(job, { status: e.target.value })}
+                    >
+                      <option value="">All</option>
+                      <option value="Applied">Applied</option>
+                      <option value="Under Review">Under Review</option>
+                      <option value="Interview">Interview</option>
+                      <option value="Offered">Offered</option>
+                      <option value="Rejected">Rejected</option>
+                      <option value="Withdrawn">Withdrawn</option>
+                    </select>
+                    <label htmlFor={`app-from-${job._id}`}>From</label>
+                    <input
+                      id={`app-from-${job._id}`}
+                      type="date"
+                      value={appFrom}
+                      onChange={(e) => changeFilter(job, { from: e.target.value })}
+                    />
+                    <label htmlFor={`app-to-${job._id}`}>To</label>
+                    <input
+                      id={`app-to-${job._id}`}
+                      type="date"
+                      value={appTo}
+                      onChange={(e) => changeFilter(job, { to: e.target.value })}
+                    />
+                    <label htmlFor={`app-sort-${job._id}`}>Sort by</label>
+                    <select
+                      id={`app-sort-${job._id}`}
+                      value={appSort}
+                      onChange={(e) => changeFilter(job, { sort: e.target.value })}
+                    >
+                      <option value="newest">Newest first</option>
+                      <option value="oldest">Oldest first</option>
+                      <option value="name">Applicant name</option>
+                    </select>
+                  </div>
+                  {applications.length === 0 && (
+                    <p className="muted">
+                      {appStatus || appFrom || appTo ? 'No applications match this filter.' : 'No applications yet.'}
+                    </p>
+                  )}
+                  {applications.map((a) => {
+                    const openApplication = () =>
+                      navigate(`/recruiter/applications/${a._id}`, {
+                        state: {
+                          filteredIds: applications.map((item) => item._id),
+                          jobId: job._id
+                        }
+                      })
+
+                    return (
+                      <div
+                        key={a._id}
+                        className="card app-card"
+                        role="button"
+                        tabIndex={0}
+                        onClick={openApplication}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault()
+                            openApplication()
+                          }
+                        }}
+                      >
+                        <div className="app-card-top">
+                          <div>
+                            <div>
+                              <strong>{a.applicant?.name || a.applicant?.fullName || a.applicant?.email}</strong>
+                            </div>
+                            <div className="muted">{a.applicant?.email}</div>
+                            {a.applicant?.headline && <div className="muted">{a.applicant.headline}</div>}
+                            <div className="muted small-text">
+                              Applied on {new Date(a.createdAt).toLocaleDateString()}
+                            </div>
+                            <div className="tag-row">
+                              <span className="tag">{a.resumeFilename ? 'CV attached' : 'No CV'}</span>
+                              <span className="tag">
+                                {a.coverLetterFilename || a.coverLetter ? 'Cover letter attached' : 'No cover letter'}
+                              </span>
+                            </div>
+                          </div>
+
+                          <div className="status-col">
+                            <div className="status-row" onClick={(e) => e.stopPropagation()}>
+                              <label htmlFor={`status-${a._id}`}>Status</label>
+                              <select
+                                id={`status-${a._id}`}
+                                value={a.status || 'Applied'}
+                                disabled={a.status === 'Withdrawn'}
+                                onChange={(e) => handleApplicationStatusSelect(a, e.target.value)}
+                              >
+                                <option value="Applied">Applied</option>
+                                <option value="Under Review">Under Review</option>
+                                <option value="Interview">Interview</option>
+                                <option value="Offered">Offered</option>
+                                <option value="Rejected">Rejected</option>
+                                {a.status === 'Withdrawn' && (
+                                  <option value="Withdrawn" disabled>
+                                    Withdrawn
+                                  </option>
+                                )}
+                              </select>
+                            </div>
+                            <span className="muted small-text">Review application &rarr;</span>
+                          </div>
+                        </div>
+
+                        {interviewFor === a._id && (
+                          <div className="interview-box" onClick={(e) => e.stopPropagation()}>
+                            <InterviewForm
+                              applicationId={a._id}
+                              candidateName={a.applicant?.fullName}
+                              onCancel={() => setInterviewFor(null)}
+                              onSent={() => {
+                                setInterviewFor(null)
+                                setApplications((prev) =>
+                                  prev.map((app) => (app._id === a._id ? { ...app, status: 'Interview' } : app))
+                                )
+                                loadJobs()
+                              }}
+                            />
+                          </div>
+                        )}
+                      </div>
+                    )
+                  })}
+                </div>
+              )}
+            </div>
+          ))}
         </div>
-      ))}
+      </div>
     </div>
   )
 }
