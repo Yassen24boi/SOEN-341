@@ -1,4 +1,4 @@
-Team Meeting Minutes #3
+## Team Meeting Minutes #3
 
 Project: CareerConnect - Job Search and Application Tracking Platform
 Date: 2026-10-20
