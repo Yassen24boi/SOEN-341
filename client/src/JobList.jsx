@@ -208,184 +208,176 @@ function JobList() {
     setSearchParams({})
   }
 
+  const pager = result.totalPages > 1 && (
+    <div className="pager">
+      <button type="button" disabled={result.page <= 1} onClick={() => updateParams({ page: result.page - 1 })}>
+        Previous
+      </button>
+
+      {Array.from({ length: result.totalPages }, (_, index) => index + 1).map((pageNumber) => (
+        <button
+          key={pageNumber}
+          type="button"
+          aria-current={pageNumber === result.page ? 'page' : undefined}
+          onClick={() => updateParams({ page: pageNumber })}
+        >
+          {pageNumber}
+        </button>
+      ))}
+
+      <button
+        type="button"
+        disabled={result.page >= result.totalPages}
+        onClick={() => updateParams({ page: result.page + 1 })}
+      >
+        Next
+      </button>
+    </div>
+  )
+
   return (
-    <div className="page">
+    <div className="page wide jobs">
       <span className="eyebrow">Browse openings</span>
       <h1>Find a job</h1>
 
-      <RecommendedJobs />
+      <div className="split jobs-split">
+        <aside className="split-side">
+          <div className="card toolbar stacked filters">
+            <input
+              type="text"
+              aria-label="Search jobs"
+              placeholder="Search by title, company or keyword"
+              value={searchText}
+              onChange={(event) => setSearchText(event.target.value)}
+            />
 
-      <div className="card toolbar">
-        <input
-          type="text"
-          aria-label="Search jobs"
-          placeholder="Search by title, company or keyword"
-          value={searchText}
-          onChange={(event) => setSearchText(event.target.value)}
-        />
-
-        <select
-          aria-label="Location"
-          value={location}
-          onChange={(event) => updateParams({ location: event.target.value })}
-        >
-          <option value="">All locations</option>
-          {filterOptions.locations.map((loc) => (
-            <option key={loc} value={loc}>
-              {loc}
-            </option>
-          ))}
-        </select>
-
-        <select
-          aria-label="Category"
-          value={category}
-          onChange={(event) => updateParams({ category: event.target.value })}
-        >
-          <option value="">All categories</option>
-          {filterOptions.categories.map((cat) => (
-            <option key={cat} value={cat}>
-              {cat}
-            </option>
-          ))}
-        </select>
-
-        <select aria-label="Job type" value={type} onChange={(event) => updateParams({ type: event.target.value })}>
-          <option value="">All job types</option>
-          {filterOptions.types.map((jobType) => (
-            <option key={jobType} value={jobType}>
-              {formatType(jobType)}
-            </option>
-          ))}
-        </select>
-
-        <button type="button" onClick={resetFilters} disabled={!hasSearchOrFilters}>
-          Reset
-        </button>
-      </div>
-
-      {loading && <p className="muted">Loading jobs...</p>}
-      {error && <p className="error">{error}</p>}
-      {saveError && <p role="alert">{saveError}</p>}
-
-      {!loading && !error && result.jobs.length === 0 && (
-        <div className="card" style={{ padding: 28, textAlign: 'center' }}>
-          <p className="muted">
-            {hasSearchOrFilters
-              ? 'No jobs match your search. Try a different keyword or reset the filters.'
-              : 'No jobs available right now.'}
-          </p>
-        </div>
-      )}
-
-      {!loading && result.total > 0 && (
-        <p className="muted" style={{ fontSize: 14, margin: '4px 0 12px' }}>
-          {result.total} job{result.total === 1 ? '' : 's'} found
-        </p>
-      )}
-
-      {result.jobs.map((job) => {
-        const saved = savedIds.includes(job._id)
-
-        return (
-          <article key={job._id} className="card" style={{ position: 'relative', marginBottom: 12 }}>
-            <Link
-              to={`/jobs/${job._id}`}
-              className="job-card"
-              style={{
-                display: 'block',
-                padding: 20,
-                paddingRight: isJobSeeker ? 72 : 20,
-                color: 'inherit',
-                textDecoration: 'none'
-              }}
+            <select
+              aria-label="Location"
+              value={location}
+              onChange={(event) => updateParams({ location: event.target.value })}
             >
-              <div>
-                <h3>{job.title}</h3>
-                <div className="job-co">
-                  {job.company}
-                  {job.location && ` · ${job.location}`}
-                </div>
-              </div>
+              <option value="">All locations</option>
+              {filterOptions.locations.map((loc) => (
+                <option key={loc} value={loc}>
+                  {loc}
+                </option>
+              ))}
+            </select>
 
-              <div className="job-meta">
-                <span className="pill good">{formatType(job.type)}</span>
-
-                {job.category && <span className="tag">{job.category}</span>}
-
-                {job.salaryMin || job.salaryMax ? <span>{salaryText(job)}</span> : null}
-
-                <span>Posted {new Date(job.createdAt).toLocaleDateString()}</span>
-              </div>
-            </Link>
-
-            {isJobSeeker && (
-              <button
-                type="button"
-                aria-label={`${saved ? 'Unsave' : 'Save'} ${job.title}`}
-                aria-pressed={saved}
-                disabled={savedLoading || savingId !== null}
-                onClick={() => toggleSavedJob(job._id)}
-                style={{
-                  position: 'absolute',
-                  top: 16,
-                  right: 16,
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  width: 40,
-                  height: 40,
-                  padding: 0,
-                  background: 'transparent',
-                  border: 'none',
-                  color: saved ? 'var(--accent)' : 'var(--muted)',
-                  cursor: 'pointer'
-                }}
-              >
-                <svg
-                  width="23"
-                  height="23"
-                  viewBox="0 0 24 24"
-                  fill={saved ? 'currentColor' : 'none'}
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M6 3h12v18l-6-4-6 4V3Z" />
-                </svg>
-              </button>
-            )}
-          </article>
-        )
-      })}
-
-      {result.totalPages > 1 && (
-        <div className="pager">
-          <button type="button" disabled={result.page <= 1} onClick={() => updateParams({ page: result.page - 1 })}>
-            Previous
-          </button>
-
-          {Array.from({ length: result.totalPages }, (_, index) => index + 1).map((pageNumber) => (
-            <button
-              key={pageNumber}
-              type="button"
-              aria-current={pageNumber === result.page ? 'page' : undefined}
-              onClick={() => updateParams({ page: pageNumber })}
+            <select
+              aria-label="Category"
+              value={category}
+              onChange={(event) => updateParams({ category: event.target.value })}
             >
-              {pageNumber}
+              <option value="">All categories</option>
+              {filterOptions.categories.map((cat) => (
+                <option key={cat} value={cat}>
+                  {cat}
+                </option>
+              ))}
+            </select>
+
+            <select aria-label="Job type" value={type} onChange={(event) => updateParams({ type: event.target.value })}>
+              <option value="">All job types</option>
+              {filterOptions.types.map((jobType) => (
+                <option key={jobType} value={jobType}>
+                  {formatType(jobType)}
+                </option>
+              ))}
+            </select>
+
+            <button type="button" className="btn" onClick={resetFilters} disabled={!hasSearchOrFilters}>
+              Reset
             </button>
-          ))}
+          </div>
+        </aside>
 
-          <button
-            type="button"
-            disabled={result.page >= result.totalPages}
-            onClick={() => updateParams({ page: result.page + 1 })}
-          >
-            Next
-          </button>
+        <div className="split-main">
+          {loading && <p className="muted">Loading jobs...</p>}
+          {error && <p className="error">{error}</p>}
+          {saveError && (
+            <p className="error" role="alert">
+              {saveError}
+            </p>
+          )}
+
+          {!loading && !error && result.jobs.length === 0 && (
+            <div className="card application-empty">
+              <p className="muted">
+                {hasSearchOrFilters
+                  ? 'No jobs match your search. Try a different keyword or reset the filters.'
+                  : 'No jobs available right now.'}
+              </p>
+            </div>
+          )}
+
+          {pager}
+
+          {!loading && result.total > 0 && (
+            <p className="result-count">
+              {result.total} job{result.total === 1 ? '' : 's'} found
+            </p>
+          )}
+
+          {result.jobs.map((job) => {
+            const saved = savedIds.includes(job._id)
+
+            return (
+              <article key={job._id} className="card job-item">
+                <Link to={`/jobs/${job._id}`} className={`job-card${isJobSeeker ? ' has-save' : ''}`}>
+                  <div>
+                    <h3>{job.title}</h3>
+                    <div className="job-co">
+                      {job.company}
+                      {job.location && ` \u00B7 ${job.location}`}
+                    </div>
+                  </div>
+
+                  <div className="job-meta">
+                    <span className="pill good">{formatType(job.type)}</span>
+
+                    {job.category && <span className="tag">{job.category}</span>}
+
+                    {job.salaryMin || job.salaryMax ? <span>{salaryText(job)}</span> : null}
+
+                    <span>Posted {new Date(job.createdAt).toLocaleDateString()}</span>
+                  </div>
+                </Link>
+
+                {isJobSeeker && (
+                  <button
+                    type="button"
+                    className={`save-btn${saved ? ' saved' : ''}`}
+                    aria-label={`${saved ? 'Unsave' : 'Save'} ${job.title}`}
+                    aria-pressed={saved}
+                    disabled={savedLoading || savingId !== null}
+                    onClick={() => toggleSavedJob(job._id)}
+                  >
+                    <svg
+                      width="23"
+                      height="23"
+                      viewBox="0 0 24 24"
+                      fill={saved ? 'currentColor' : 'none'}
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 3h12v18l-6-4-6 4V3Z" />
+                    </svg>
+                  </button>
+                )}
+              </article>
+            )
+          })}
+
+          {pager}
         </div>
-      )}
+
+        <aside className="split-rec">
+          <RecommendedJobs />
+        </aside>
+      </div>
     </div>
   )
 }
