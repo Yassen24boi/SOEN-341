@@ -152,34 +152,33 @@ function Profile() {
   }
 
   if (!token) {
-    return <p>You must be logged in to view this page.</p>
+    return (
+      <div className="page narrow">
+        <p>You must be logged in to view this page.</p>
+      </div>
+    )
   }
 
   if (loading) {
-    return <p>Loading profile...</p>
+    return (
+      <div className="page narrow">
+        <p>Loading profile...</p>
+      </div>
+    )
   }
 
   // AT-06.3: Empty state when no profile exists
   if (!profile) {
     return (
-      <div style={{ textAlign: 'center', padding: '100px 20px', maxWidth: '600px', margin: '0 auto' }}>
+      <div className="page narrow empty-state">
         <h2>You don't have a profile yet!</h2>
-        <p style={{ color: '#555', marginBottom: '20px' }}>
-          Recruiters can't see you. Create a profile to stand out and manage your CVs.
-        </p>
+        <p className="muted">Recruiters can't see you. Create a profile to stand out and manage your CVs.</p>
         <button
+          type="button"
+          className="btn primary"
           onClick={() => {
             localStorage.removeItem('token') // Clear token so they can log in properly
             navigate('/login')
-          }}
-          style={{
-            padding: '12px 24px',
-            fontSize: '16px',
-            cursor: 'pointer',
-            backgroundColor: '#007bff',
-            color: 'white',
-            border: 'none',
-            borderRadius: '4px'
           }}
         >
           Create Profile/Login
@@ -190,10 +189,7 @@ function Profile() {
 
   // AT-06.1: Full Profile View with metadata
   return (
-    <div
-      className="display-profile"
-      style={{ maxWidth: '600px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '16px' }}
-    >
+    <div className="display-profile">
       <h1>My Profile</h1>
 
       {profile?.fullName && (
@@ -266,16 +262,16 @@ function Profile() {
       )}
 
       {profile?.experience && profile.experience.length > 0 && (
-        <div style={{ borderTop: '1px solid #ccc', paddingTop: '15px', textAlign: 'left' }}>
+        <div className="profile-section">
           <h3>Experience</h3>
           {profile.experience.map((exp, index) => (
-            <div key={index} style={{ marginBottom: '12px' }}>
+            <div key={index} className="profile-item">
               <p>
                 <strong>{exp.title}</strong> at {exp.company}
               </p>
-              <p style={{ fontSize: '14px', color: '#555' }}>
+              <p className="profile-sub">
                 {exp.location && `${exp.location} | `}
-                {formatDate(exp.from)} — {exp.current ? 'Present' : formatDate(exp.to)}
+                {formatDate(exp.from)} &mdash; {exp.current ? 'Present' : formatDate(exp.to)}
               </p>
             </div>
           ))}
@@ -283,14 +279,14 @@ function Profile() {
       )}
 
       {profile?.education && profile.education.length > 0 && (
-        <div style={{ borderTop: '1px solid #ccc', paddingTop: '15px', textAlign: 'left' }}>
+        <div className="profile-section">
           <h3>Education</h3>
           {profile.education.map((edu, index) => (
-            <div key={index} style={{ marginBottom: '12px' }}>
+            <div key={index} className="profile-item">
               <p>
                 <strong>{edu.school}</strong>
               </p>
-              <p style={{ fontSize: '14px', color: '#555' }}>
+              <p className="profile-sub">
                 {edu.degree} in {edu.fieldOfStudy}
               </p>
             </div>
@@ -299,7 +295,7 @@ function Profile() {
       )}
 
       {profile?.links && (profile.links.portfolio || profile.links.linkedin || profile.links.github) && (
-        <div style={{ borderTop: '1px solid #ccc', paddingTop: '15px', textAlign: 'left' }}>
+        <div className="profile-section">
           <h3>Links</h3>
           {profile.links.portfolio && (
             <p>
@@ -326,150 +322,54 @@ function Profile() {
       )}
 
       {profile?.resumes && profile.resumes.length > 0 && (
-        <div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '15px', width: '100%' }}>
-            <div
-              style={{
-                textAlign: 'center',
-                borderBottom: '2px solid #ccc',
-                paddingBottom: '10px',
-                marginBottom: '20px'
-              }}
-            >
-              <h3 style={{ margin: 0, fontSize: '20px', color: '#333' }}>My CVs</h3>
-            </div>
+        <div className="cv-section">
+          <h3 className="section-title">My CVs</h3>
+
+          <div className="cv-list">
             {profile.resumes.map((cv) => (
-              <div
-                key={cv._id || cv.filename}
-                style={{
-                  width: '100%',
-                  padding: '20px',
-                  boxSizing: 'border-box',
-                  border: cv.isDefault ? '2px solid #28a745' : '1px solid #e0e0e0',
-                  borderRadius: '8px',
-                  backgroundColor: '#ffffff',
-                  boxShadow: '0 2px 4px rgba(0,0,0,0.05)'
-                }}
-              >
-                <div style={{ borderBottom: '1px solid #eee', paddingBottom: '15px', marginBottom: '15px' }}>
-                  <h4
-                    style={{
-                      margin: '0 0 10px 0',
-                      fontSize: '16px',
-                      color: '#333',
-                      display: 'flex',
-                      alignItems: 'center',
-                      flexWrap: 'wrap',
-                      gap: '10px'
-                    }}
-                  >
+              <div key={cv._id || cv.filename} className={`card cv-card${cv.isDefault ? ' is-default' : ''}`}>
+                <div className="cv-head">
+                  <h4 className="cv-title">
                     {cv.label || 'CV'}
-                    {cv.isDefault && (
-                      <span
-                        style={{
-                          padding: '4px 10px',
-                          backgroundColor: '#e6f4ea',
-                          color: '#1e8e3e',
-                          border: '1px solid #1e8e3e',
-                          borderRadius: '12px',
-                          fontSize: '12px',
-                          fontWeight: 'bold'
-                        }}
-                      >
-                        Default CV
-                      </span>
-                    )}
+                    {cv.isDefault && <span className="pill good">Default CV</span>}
                   </h4>
-                  <p style={{ margin: '0 0 6px 0', fontSize: '14px', color: '#444', wordBreak: 'break-all' }}>
+                  <p className="cv-file">
                     <strong>File:</strong> {cv.filename}
                   </p>
-                  <p style={{ margin: 0, fontSize: '13px', color: '#888' }}>
+                  <p className="muted cv-uploaded">
                     <strong>Uploaded:</strong>{' '}
                     {cv.uploadedAt ? new Date(cv.uploadedAt).toLocaleString() : 'Recently uploaded'}
                   </p>
                 </div>
 
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+                <div className="cv-actions">
                   {!cv.isDefault && (
-                    <button
-                      onClick={() => handleSetDefault(cv._id)}
-                      style={{
-                        padding: '8px 16px',
-                        cursor: 'pointer',
-                        backgroundColor: '#007bff',
-                        color: 'white',
-                        border: 'none',
-                        borderRadius: '4px',
-                        fontWeight: '500'
-                      }}
-                    >
+                    <button type="button" className="btn primary" onClick={() => handleSetDefault(cv._id)}>
                       Set as Default
                     </button>
                   )}
 
-                  <button
-                    type="button"
-                    onClick={() => handleDownloadResume(cv.filename, cv.label)}
-                    style={{
-                      padding: '8px 16px',
-                      cursor: 'pointer',
-                      backgroundColor: '#f8f9fa',
-                      color: '#333',
-                      border: '1px solid #ccc',
-                      borderRadius: '4px',
-                      fontWeight: '500'
-                    }}
-                  >
+                  <button type="button" className="btn" onClick={() => handleDownloadResume(cv.filename, cv.label)}>
                     Download
                   </button>
 
                   {cv.filename.toLowerCase().endsWith('.pdf') ? (
-                    <button
-                      onClick={() => handlePreviewResume(cv.filename)}
-                      style={{
-                        padding: '8px 16px',
-                        cursor: 'pointer',
-                        backgroundColor: '#28a745',
-                        color: 'white',
-                        border: 'none',
-                        borderRadius: '4px',
-                        fontWeight: '500'
-                      }}
-                    >
+                    <button type="button" className="btn" onClick={() => handlePreviewResume(cv.filename)}>
                       Preview
                     </button>
                   ) : (
                     <button
+                      type="button"
+                      className="btn"
                       onClick={() =>
                         alert('Preview is only available for PDF files. Please download to view Word documents.')
                       }
-                      style={{
-                        padding: '8px 16px',
-                        cursor: 'pointer',
-                        backgroundColor: '#6c757d',
-                        color: 'white',
-                        border: 'none',
-                        borderRadius: '4px',
-                        fontWeight: '500'
-                      }}
                     >
                       Preview (PDF Only)
                     </button>
                   )}
 
-                  <button
-                    onClick={() => handleDeleteResume(cv._id)}
-                    style={{
-                      padding: '8px 16px',
-                      cursor: 'pointer',
-                      backgroundColor: '#dc3545',
-                      color: 'white',
-                      border: 'none',
-                      borderRadius: '4px',
-                      fontWeight: '500',
-                      marginLeft: 'auto'
-                    }}
-                  >
+                  <button type="button" className="btn danger push-right" onClick={() => handleDeleteResume(cv._id)}>
                     Delete
                   </button>
                 </div>
@@ -482,68 +382,21 @@ function Profile() {
           <FeedbackHistory />
 
           {previewUrl && (
-            <div
-              style={{
-                position: 'fixed',
-                top: 0,
-                left: 0,
-                width: '100vw',
-                height: '100vh',
-                backgroundColor: 'rgba(20, 20, 25, 0.85)',
-                display: 'flex',
-                justifyContent: 'center',
-                alignItems: 'center',
-                zIndex: 9999
-              }}
-            >
-              <div
-                style={{
-                  backgroundColor: '#fff',
-                  width: '90%',
-                  maxWidth: '900px',
-                  height: '90vh',
-                  borderRadius: '8px',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  boxShadow: '0 10px 30px rgba(0,0,0,0.5)',
-                  overflow: 'hidden'
-                }}
-              >
-                {/* Modal Header */}
-                <div
-                  style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    padding: '15px 25px',
-                    backgroundColor: '#ffffff',
-                    borderBottom: '1px solid #ddd'
-                  }}
-                >
-                  <h3 style={{ margin: 0, color: '#333', fontSize: '22px' }}>Resume Preview</h3>
-                  <button
-                    onClick={() => setPreviewUrl(null)}
-                    style={{
-                      background: '#dc3545',
-                      color: 'white',
-                      border: 'none',
-                      padding: '10px 20px',
-                      borderRadius: '4px',
-                      cursor: 'pointer',
-                      fontWeight: 'bold',
-                      fontSize: '15px'
-                    }}
-                  >
-                    ✕ Close Preview
+            <div className="preview-backdrop">
+              <div className="preview-card">
+                <div className="preview-head">
+                  <h3 className="preview-title">Resume Preview</h3>
+                  <button type="button" className="btn danger" onClick={() => setPreviewUrl(null)}>
+                    &#10005; Close Preview
                   </button>
                 </div>
 
                 <iframe
+                  className="preview-frame"
                   src={previewUrl}
                   width="100%"
                   height="100%"
                   title="Resume PDF Preview"
-                  style={{ border: 'none', flexGrow: 1, backgroundColor: '#525659' }}
                 />
               </div>
             </div>
@@ -551,7 +404,7 @@ function Profile() {
         </div>
       )}
 
-      <button type="button" onClick={() => navigate('/profile/edit')} style={{ marginTop: '20px' }}>
+      <button type="button" className="btn primary" onClick={() => navigate('/profile/edit')}>
         Edit Profile
       </button>
     </div>

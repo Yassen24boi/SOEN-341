@@ -897,3 +897,138 @@ button[style*='#ccc'] {
   color: var(--ink);
   font-weight: 500;
 }
+
+/* profile page */
+.empty-state {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+  padding-top: 64px;
+}
+
+.profile-section {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  text-align: left;
+}
+
+.profile-section h3 {
+  margin-top: 0;
+}
+
+.profile-item {
+  margin-bottom: 12px;
+}
+
+.profile-sub {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.cv-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.section-title {
+  margin: 8px 0 0;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--line);
+  font-size: 20px;
+}
+
+.cv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cv-card.is-default {
+  border-color: var(--good);
+  box-shadow:
+    0 0 0 1px var(--good),
+    var(--shadow);
+}
+
+.cv-head {
+  display: grid;
+  gap: 6px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+}
+
+.cv-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+
+.cv-file {
+  font-size: 14px;
+  word-break: break-all;
+}
+
+.cv-uploaded {
+  font-size: 13px;
+}
+
+.cv-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.push-right {
+  margin-left: auto;
+}
+
+.preview-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 10, 14, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  z-index: 9999;
+}
+
+.preview-card {
+  background: var(--surface);
+  color: var(--ink);
+  width: 100%;
+  max-width: 900px;
+  height: 90vh;
+  border-radius: var(--r);
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.preview-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.preview-title {
+  margin: 0;
+  font-size: 20px;
+}
+
+.preview-frame {
+  border: none;
+  flex-grow: 1;
+  background: #525659;
+}
