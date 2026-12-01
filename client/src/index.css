@@ -1032,3 +1032,143 @@ button[style*='#ccc'] {
   flex-grow: 1;
   background: #525659;
 }
+
+/* edit profile page */
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 32px 16px 64px;
+  text-align: left;
+}
+
+.field-col {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.form-row [aria-invalid='true'] {
+  border-color: var(--bad);
+}
+
+.entry-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.entry-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.entry-row.dates {
+  align-items: end;
+}
+
+.grow {
+  flex: 1 1 140px;
+  min-width: 0;
+}
+
+.date-field {
+  display: grid;
+  gap: 4px;
+}
+
+.date-field label {
+  font-size: 12px;
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  align-self: end;
+  gap: 6px;
+  min-height: 42px;
+}
+
+.check-row input {
+  padding: 0;
+}
+
+.check-row label {
+  font-size: 13px;
+}
+
+.entry-card .remove {
+  align-self: flex-start;
+}
+
+.upload-box {
+  display: grid;
+  gap: 12px;
+}
+
+.upload-box input[type='file'] {
+  width: 100%;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.form-actions .btn {
+  flex: 1;
+}
+
+.display-profile,
+.profile-form {
+  width: 100%;
+}
+
+input[type='file']::file-selector-button {
+  margin-right: 12px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 14px var(--font-b);
+  cursor: pointer;
+}
+.profile-form {
+  max-width: 1040px;
+}
+
+.form-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.form-col {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+@media (min-width: 861px) {
+  .form-col > .profile-section:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 860px) {
+  .form-cols {
+    grid-template-columns: 1fr;
+  }
+}

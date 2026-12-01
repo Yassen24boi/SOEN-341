@@ -193,324 +193,253 @@ function EditProfile() {
     }
   }
 
-  if (!token) return <p>You must be logged in to view this page.</p>
-  if (loading) return <p>Loading profile...</p>
+  if (!token) {
+    return (
+      <div className="page narrow">
+        <p>You must be logged in to view this page.</p>
+      </div>
+    )
+  }
+
+  if (loading) {
+    return (
+      <div className="page narrow">
+        <p>Loading profile...</p>
+      </div>
+    )
+  }
 
   return (
-    <form
-      onSubmit={handleSaveProfile}
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '16px',
-        maxWidth: '600px',
-        margin: '0 auto',
-        paddingBottom: '40px'
-      }}
-    >
-      <h1> Edit Profile </h1>
+    <form onSubmit={handleSaveProfile} className="profile-form">
+      <h1>Edit Profile</h1>
 
-      <div className="form-row">
-        <label htmlFor="fullName">Full Name:</label>
-        <input id="fullName" type="text" value={fullName} onChange={(e) => setFullName(e.target.value)} required />
-      </div>
+      <div className="form-cols">
+        <div className="form-col">
+          <div className="form-row">
+            <label htmlFor="fullName">Full Name:</label>
+            <input id="fullName" type="text" value={fullName} onChange={(e) => setFullName(e.target.value)} required />
+          </div>
 
-      <div className="form-row">
-        <label htmlFor="email">Email:</label>
-        <input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
-      </div>
+          <div className="form-row">
+            <label htmlFor="email">Email:</label>
+            <input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+          </div>
 
-      <div className="form-row">
-        <label htmlFor="headline">Headline:</label>
-        <div style={{ width: '100%' }}>
-          <textarea
-            id="headline"
-            value={headline}
-            onChange={(e) => setHeadline(e.target.value)}
-            style={{ width: '100%' }}
-          />
-        </div>
-      </div>
+          <div className="form-row">
+            <label htmlFor="headline">Headline:</label>
+            <textarea id="headline" value={headline} onChange={(e) => setHeadline(e.target.value)} />
+          </div>
 
-      <div className="form-row">
-        <label htmlFor="location">Location:</label>
-        <div style={{ width: '100%' }}>
-          <input
-            id="location"
-            type="text"
-            value={location}
-            onChange={(e) => setLocation(e.target.value)}
-            style={{ width: '100%' }}
-          />
-        </div>
-      </div>
+          <div className="form-row">
+            <label htmlFor="location">Location:</label>
+            <input id="location" type="text" value={location} onChange={(e) => setLocation(e.target.value)} />
+          </div>
 
-      <div className="form-row">
-        <label htmlFor="phone">Phone:</label>
-        <div style={{ width: '100%' }}>
-          <input
-            id="phone"
-            type="text"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            style={{ width: '100%', borderColor: errors.phone ? 'red' : '#ccc' }}
-          />
-          {errors.phone && <span style={{ color: 'red', fontSize: '12px' }}>{errors.phone}</span>}
-        </div>
-      </div>
-
-      <div className="form-row">
-        <label htmlFor="summary">Summary:</label>
-        <textarea id="summary" value={summary} onChange={(e) => setSummary(e.target.value)} />
-      </div>
-
-      <div className="form-row">
-        <label htmlFor="skills">Skills (comma separated):</label>
-        <input id="skills" type="text" value={skills} onChange={(e) => setSkills(e.target.value)} />
-      </div>
-
-      <div className="form-row">
-        <label htmlFor="portfolio">Portfolio URL:</label>
-        <div style={{ width: '100%' }}>
-          <input
-            id="portfolio"
-            type="text"
-            value={portfolio}
-            onChange={(e) => setPortfolio(e.target.value)}
-            style={{ width: '100%', borderColor: errors.portfolio ? 'red' : '#ccc' }}
-          />
-          {errors.portfolio && <span style={{ color: 'red', fontSize: '12px' }}>{errors.portfolio}</span>}
-        </div>
-      </div>
-
-      {/* Experience Section */}
-      <div style={{ borderTop: '1px solid #ccc', paddingTop: '15px', textAlign: 'left' }}>
-        <h3>Experience</h3>
-        {experience.map((exp, index) => (
-          <div
-            key={index}
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '8px',
-              marginBottom: '15px',
-              border: '1px solid #eee',
-              padding: '10px'
-            }}
-          >
-            <div style={{ display: 'flex', gap: '10px' }}>
+          <div className="form-row">
+            <label htmlFor="phone">Phone:</label>
+            <div className="field-col">
               <input
+                id="phone"
                 type="text"
-                placeholder="Job Title"
-                value={exp.title}
-                onChange={(e) => {
-                  const newExp = [...experience]
-                  newExp[index].title = e.target.value
-                  setExperience(newExp)
-                }}
-                style={{ flex: 1 }}
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                aria-invalid={errors.phone ? 'true' : 'false'}
               />
+              {errors.phone && <span className="error">{errors.phone}</span>}
+            </div>
+          </div>
+
+          <div className="form-row">
+            <label htmlFor="summary">Summary:</label>
+            <textarea id="summary" value={summary} onChange={(e) => setSummary(e.target.value)} />
+          </div>
+
+          <div className="form-row">
+            <label htmlFor="skills">Skills (comma separated):</label>
+            <input id="skills" type="text" value={skills} onChange={(e) => setSkills(e.target.value)} />
+          </div>
+
+          <div className="form-row">
+            <label htmlFor="portfolio">Portfolio URL:</label>
+            <div className="field-col">
               <input
+                id="portfolio"
                 type="text"
-                placeholder="Company"
-                value={exp.company}
-                onChange={(e) => {
-                  const newExp = [...experience]
-                  newExp[index].company = e.target.value
-                  setExperience(newExp)
-                }}
-                style={{ flex: 1 }}
+                value={portfolio}
+                onChange={(e) => setPortfolio(e.target.value)}
+                aria-invalid={errors.portfolio ? 'true' : 'false'}
+              />
+              {errors.portfolio && <span className="error">{errors.portfolio}</span>}
+            </div>
+          </div>
+        </div>
+
+        <div className="form-col">
+          {/* Experience Section */}
+          <div className="profile-section">
+            <h3>Experience</h3>
+            {experience.map((exp, index) => (
+              <div key={index} className="entry-card">
+                <div className="entry-row">
+                  <input
+                    type="text"
+                    placeholder="Job Title"
+                    className="grow"
+                    value={exp.title}
+                    onChange={(e) => {
+                      const newExp = [...experience]
+                      newExp[index].title = e.target.value
+                      setExperience(newExp)
+                    }}
+                  />
+                  <input
+                    type="text"
+                    placeholder="Company"
+                    className="grow"
+                    value={exp.company}
+                    onChange={(e) => {
+                      const newExp = [...experience]
+                      newExp[index].company = e.target.value
+                      setExperience(newExp)
+                    }}
+                  />
+                </div>
+
+                <div className="entry-row dates">
+                  <div className="date-field">
+                    <label htmlFor={`startDate-${index}`}>Start Date:</label>
+                    <input
+                      id={`startDate-${index}`}
+                      type="date"
+                      value={exp.from ? exp.from.substring(0, 10) : ''}
+                      onChange={(e) => {
+                        const newExp = [...experience]
+                        newExp[index].from = e.target.value
+                        setExperience(newExp)
+                      }}
+                    />
+                  </div>
+
+                  <div className="date-field">
+                    <label htmlFor={`endDate-${index}`}>End Date:</label>
+                    <input
+                      id={`endDate-${index}`}
+                      type="date"
+                      value={exp.to && !exp.current ? exp.to.substring(0, 10) : ''}
+                      disabled={exp.current}
+                      onChange={(e) => {
+                        const newExp = [...experience]
+                        newExp[index].to = e.target.value
+                        setExperience(newExp)
+                      }}
+                    />
+                  </div>
+
+                  <div className="check-row">
+                    <input
+                      type="checkbox"
+                      id={`current-${index}`}
+                      checked={exp.current}
+                      onChange={(e) => {
+                        const newExp = [...experience]
+                        newExp[index].current = e.target.checked
+                        if (e.target.checked) newExp[index].to = ''
+                        setExperience(newExp)
+                      }}
+                    />
+                    <label htmlFor={`current-${index}`}>I still work here</label>
+                  </div>
+                </div>
+                <button type="button" className="btn danger small remove" onClick={() => removeExperience(index)}>
+                  Remove
+                </button>
+              </div>
+            ))}
+            <button type="button" className="btn small" onClick={addExperience}>
+              + Add Experience
+            </button>
+          </div>
+
+          {/* Education Section */}
+          <div className="profile-section">
+            <h3>Education</h3>
+            {education.map((edu, index) => (
+              <div key={index} className="entry-card">
+                <div className="entry-row">
+                  <input
+                    type="text"
+                    placeholder="School"
+                    className="grow"
+                    value={edu.school}
+                    onChange={(e) => {
+                      const newEdu = [...education]
+                      newEdu[index].school = e.target.value
+                      setEducation(newEdu)
+                    }}
+                  />
+                  <input
+                    type="text"
+                    placeholder="Degree"
+                    className="grow"
+                    value={edu.degree}
+                    onChange={(e) => {
+                      const newEdu = [...education]
+                      newEdu[index].degree = e.target.value
+                      setEducation(newEdu)
+                    }}
+                  />
+                  <input
+                    type="text"
+                    placeholder="Field of Study"
+                    className="grow"
+                    value={edu.fieldOfStudy}
+                    onChange={(e) => {
+                      const newEdu = [...education]
+                      newEdu[index].fieldOfStudy = e.target.value
+                      setEducation(newEdu)
+                    }}
+                  />
+                </div>
+                <button type="button" className="btn danger small remove" onClick={() => removeEducation(index)}>
+                  Remove
+                </button>
+              </div>
+            ))}
+            <button type="button" className="btn small" onClick={addEducation}>
+              + Add Education
+            </button>
+          </div>
+
+          <div className="profile-section upload-box">
+            <h3>Upload a New CV</h3>
+
+            <div className="field-col">
+              <label htmlFor="cvLabel" className="muted">
+                CV Label (e.g., Software Engineer):
+              </label>
+              <input
+                id="cvLabel"
+                type="text"
+                placeholder="e.g., Frontend CV"
+                value={resumeLabel}
+                onChange={(e) => setResumeLabel(e.target.value)}
               />
             </div>
 
-            <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap' }}>
-              <div>
-                <label htmlFor={`startDate-${index}`} style={{ fontSize: '12px', display: 'block' }}>
-                  Start Date:
-                </label>
-                <input
-                  id={`startDate-${index}`}
-                  type="date"
-                  value={exp.from ? exp.from.substring(0, 10) : ''}
-                  onChange={(e) => {
-                    const newExp = [...experience]
-                    newExp[index].from = e.target.value
-                    setExperience(newExp)
-                  }}
-                />
-              </div>
+            <input type="file" accept=".pdf,.doc,.docx" onChange={(e) => setResumeFile(e.target.files[0])} />
 
-              <div>
-                <label htmlFor={`endDate-${index}`} style={{ fontSize: '12px', display: 'block' }}>
-                  End Date:
-                </label>
-                <input
-                  id={`endDate-${index}`}
-                  type="date"
-                  value={exp.to && !exp.current ? exp.to.substring(0, 10) : ''}
-                  disabled={exp.current}
-                  onChange={(e) => {
-                    const newExp = [...experience]
-                    newExp[index].to = e.target.value
-                    setExperience(newExp)
-                  }}
-                />
-              </div>
-
-              <div style={{ display: 'flex', alignItems: 'center', marginTop: '18px' }}>
-                <input
-                  type="checkbox"
-                  id={`current-${index}`}
-                  checked={exp.current}
-                  onChange={(e) => {
-                    const newExp = [...experience]
-                    newExp[index].current = e.target.checked
-                    if (e.target.checked) newExp[index].to = ''
-                    setExperience(newExp)
-                  }}
-                />
-                <label
-                  htmlFor={`current-${index}`}
-                  style={{ fontSize: '13px', marginLeft: '4px', marginRight: 'auto' }}
-                >
-                  I still work here
-                </label>
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={() => removeExperience(index)}
-              style={{ color: 'red', alignSelf: 'flex-start', marginTop: '8px' }}
-            >
-              Remove
+            <button type="button" className="btn" onClick={handleUploadResume}>
+              Upload CV
             </button>
           </div>
-        ))}
-        <button type="button" onClick={addExperience}>
-          + Add Experience
-        </button>
-      </div>
-
-      {/* Education Section */}
-      <div style={{ borderTop: '1px solid #ccc', paddingTop: '15px', textAlign: 'left' }}>
-        <h3>Education</h3>
-        {education.map((edu, index) => (
-          <div
-            key={index}
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              gap: '10px',
-              marginBottom: '15px',
-              border: '1px solid #eee',
-              padding: '10px'
-            }}
-          >
-            <input
-              type="text"
-              placeholder="School"
-              value={edu.school}
-              onChange={(e) => {
-                const newEdu = [...education]
-                newEdu[index].school = e.target.value
-                setEducation(newEdu)
-              }}
-              style={{ flex: '1 1 30%' }}
-            />
-            <input
-              type="text"
-              placeholder="Degree"
-              value={edu.degree}
-              onChange={(e) => {
-                const newEdu = [...education]
-                newEdu[index].degree = e.target.value
-                setEducation(newEdu)
-              }}
-              style={{ flex: '1 1 30%' }}
-            />
-            <input
-              type="text"
-              placeholder="Field of Study"
-              value={edu.fieldOfStudy}
-              onChange={(e) => {
-                const newEdu = [...education]
-                newEdu[index].fieldOfStudy = e.target.value
-                setEducation(newEdu)
-              }}
-              style={{ flex: '1 1 30%' }}
-            />
-            <button
-              type="button"
-              onClick={() => removeEducation(index)}
-              style={{ color: 'red', flex: '1 1 100%', textAlign: 'left' }}
-            >
-              Remove
-            </button>
-          </div>
-        ))}
-        <button type="button" onClick={addEducation}>
-          + Add Education
-        </button>
-      </div>
-
-      <div style={{ borderTop: '1px solid #ccc', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-        <h3 style={{ fontSize: '18px', marginBottom: '10px' }}>Upload a New CV</h3>
-
-        {/* New Label Input */}
-        <div style={{ marginBottom: '15px' }}>
-          <label style={{ display: 'block', marginBottom: '5px', fontSize: '14px', color: '#555' }}>
-            CV Label (e.g., Software Engineer):
-          </label>
-          <input
-            type="text"
-            placeholder="e.g., Frontend CV"
-            value={resumeLabel}
-            onChange={(e) => setResumeLabel(e.target.value)}
-            style={{
-              width: '100%',
-              padding: '10px',
-              borderRadius: '4px',
-              border: '1px solid #ccc',
-              boxSizing: 'border-box'
-            }}
-          />
         </div>
-
-        {/* Existing File Input */}
-        <div style={{ marginBottom: '15px' }}>
-          <input
-            type="file"
-            accept=".pdf,.doc,.docx"
-            onChange={(e) => setResumeFile(e.target.files[0])}
-            style={{ width: '100%' }}
-          />
-        </div>
-
-        <button
-          onClick={handleUploadResume}
-          style={{
-            padding: '10px 20px',
-            cursor: 'pointer',
-            backgroundColor: '#007bff',
-            color: 'white',
-            border: 'none',
-            borderRadius: '4px',
-            fontWeight: 'bold'
-          }}
-        >
-          Upload CV
-        </button>
       </div>
 
-      <div style={{ display: 'flex', gap: '10px', marginTop: '20px' }}>
-        <button type="submit" style={{ flex: 1 }}>
+      <div className="form-actions">
+        <button type="submit" className="btn primary">
           Save Profile
         </button>
-        <button
-          type="button"
-          onClick={() => navigate('/profile')}
-          style={{ flex: 1, backgroundColor: '#ccc', color: '#333' }}
-        >
+        <button type="button" className="btn" onClick={() => navigate('/profile')}>
           Cancel
         </button>
       </div>
