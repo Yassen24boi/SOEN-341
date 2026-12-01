@@ -1,5 +1,6 @@
 require('dotenv').config({ quiet: true })
 const express = require('express')
+const rateLimit = require('express-rate-limit')
 const mongoose = require('mongoose')
 const savedJobRoutes = require('./routes/savedJobRoutes')
 const cors = require('cors')
@@ -30,6 +31,30 @@ if (process.env.NODE_ENV !== 'test') {
 
 app.use(cors())
 app.use(express.json())
+
+// Rate limiting (US-44): general limit for the whole API, stricter for login/register
+const rateLimitOptions = {
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  skip: () => process.env.NODE_ENV === 'test'
+}
+
+const apiLimiter = rateLimit({
+  ...rateLimitOptions,
+  windowMs: 15 * 60 * 1000,
+  limit: 300,
+  message: { message: 'Too many requests, please try again later.' }
+})
+
+const authLimiter = rateLimit({
+  ...rateLimitOptions,
+  windowMs: 15 * 60 * 1000,
+  limit: 30,
+  message: { message: 'Too many login attempts, please try again later.' }
+})
+
+app.use('/api', apiLimiter)
+app.use('/api/auth', authLimiter)
 
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')))
 
