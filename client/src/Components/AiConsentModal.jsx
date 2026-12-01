@@ -1,19 +1,19 @@
-import {useState, useEffect} from 'react'
+import {useState} from 'react'
 
 function AiConsentModal ({ isOpen, onAccept, onCancel}) {
     const [agreed, setAgreed] = useState(false)
-
-    useEffect(() => {
-        if (isOpen){
-            setAgreed(false)
-        }
-    }, [isOpen])
 
     if (!isOpen) return null
 
     function handleConfirm() {
         if (!agreed) return
+        setAgreed(false)
         onAccept()
+    }
+
+    function handleCancel(){
+        setAgreed(false)
+        onCancel()
     }
 
     return (
@@ -63,7 +63,7 @@ function AiConsentModal ({ isOpen, onAccept, onCancel}) {
                     </label>
 
                     <div style={{display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 4}}>
-                        <button type="button" className="btn" onClick={onCancel}>
+                        <button type="button" className="btn" onClick={handleCancel}>
                             Cancel
                         </button>
                         <button type="button" className="btn primary" disabled={!agreed} onClick={handleConfirm}>
