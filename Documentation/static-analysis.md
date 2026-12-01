@@ -54,3 +54,34 @@ These were reviewed and dismissed on GitHub with a written reason (tracked in is
 
 ## Quality gate
 CodeQL runs on every pull request, so any new alert appears in the PR's checks. Reviewers do not approve a PR with an unresolved new high alert: fix it, or dismiss it with a written reason as above.
+
+## Alert triage: first real finding on a pull request
+
+CodeQL found its first real alert on PR #194 (recruiter UI redesign). This shows the check working as a gate and shows how we handled the result.
+
+| Item | Detail |
+| --- | --- |
+| Rule | DOM text reinterpreted as HTML (`js/xss-through-dom`) |
+| Severity | High |
+| Location | `client/src/RecruiterProfile.jsx`, the company logo `<img src>` |
+| Effect | The required CodeQL check failed and merging was blocked |
+
+![CodeQL alert on PR #194](static-analysis/06-codeql-alert-on-pr.png)
+
+### What we did
+
+1. **Investigated where the value comes from.** The `src` is either a preview of an image the recruiter picked in their own browser (a `data:` URL from `FileReader`) or the `logo_path` that our server returns after an upload. It is never taken from a typed field.
+2. **Looked at the automatic suggestion.** GitHub Copilot Autofix offered a change. We did not commit it blindly, because it would have added a commit to the branch outside our workflow.
+3. **Added a small guard.** The preview is only accepted if the chosen file is an image and the result starts with `data:image/`. CodeQL still reported the alert, because it treats the whole profile state object (which also holds typed text) as one tainted value.
+4. **Dismissed the alert as a false positive, with a written reason.** An `<img src>` cannot run script, and `logo_path` is only set from the server response. The reason is stored on the alert.
+
+![Dismissed alert with reason](static-analysis/07-codeql-alert-dismissed.png)
+The dismissal reason ("False positive", with our written explanation) is stored on the alert in the repository's Security tab.
+
+### Follow-up
+
+Moving `logo_path` into its own state variable, separate from the form fields, would let CodeQL see that no typed text reaches the image. This is not urgent and is recorded as future work.
+
+### What this shows
+
+The scanner is not only configured. It ran on a real change, flagged a High alert, blocked the merge through the required check, and we triaged it and documented the decision.
