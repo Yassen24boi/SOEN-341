@@ -12,7 +12,7 @@ const applicationRoutes = require('./routes/applicationRoutes')
 const notificationRoutes = require('./routes/notificationRoutes')
 const resumeRoutes = require('./routes/resumeRoutes')
 const recruiterRoutes = require('./routes/recruiterRoutes')
-const {startReminderJob, processReminders} = require('./services/reminderJob')
+const { startReminderJob, processReminders } = require('./services/reminderJob')
 const path = require('path')
 
 const app = express()
@@ -23,7 +23,7 @@ if (process.env.NODE_ENV !== 'test') {
   startReminderJob()
 
   mongoose.connection.once('open', () => {
-    processReminders(new Date()).catch(err => {
+    processReminders(new Date()).catch((err) => {
       console.error('[reminderJob] Initial reminder execution failed:', err)
     })
   })
@@ -62,12 +62,12 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok' })
 })
 
-app.use('/api/auth', authRoutes);
+app.use('/api/auth', authRoutes)
 app.use('/api/saved-jobs', savedJobRoutes)
-app.use('/api/profile', profileRoutes);
-app.use('/api/jobs', jobRoutes);
+app.use('/api/profile', profileRoutes)
+app.use('/api/jobs', jobRoutes)
 app.use('/api/notifications', notificationRoutes)
-app.use('/api/applications', applicationRoutes);
+app.use('/api/applications', applicationRoutes)
 app.use('/api/resumes', resumeRoutes)
 app.use('/api/recruiter', recruiterRoutes)
 

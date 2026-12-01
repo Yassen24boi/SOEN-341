@@ -61,7 +61,7 @@ describe('US-49: Notification bell and dropdown', () => {
       const pathname = new URL(url).pathname
       const method = options.method || 'GET'
 
-      const respond = body => ({
+      const respond = (body) => ({
         ok: true,
         status: 200,
         json: async () => JSON.parse(JSON.stringify(body))
@@ -70,34 +70,27 @@ describe('US-49: Notification bell and dropdown', () => {
       if (pathname === '/api/notifications' && method === 'GET') {
         return respond({
           notifications,
-          unreadCount: notifications.filter(item => !item.readAt).length,
+          unreadCount: notifications.filter((item) => !item.readAt).length,
           total: notifications.length,
           page: 1,
           totalPages: 1
         })
       }
 
-      if (
-        pathname === '/api/notifications/read-all' &&
-        method === 'PATCH'
-      ) {
-        const unread = notifications.filter(item => !item.readAt)
+      if (pathname === '/api/notifications/read-all' && method === 'PATCH') {
+        const unread = notifications.filter((item) => !item.readAt)
 
-        unread.forEach(item => {
+        unread.forEach((item) => {
           item.readAt = '2026-11-29T11:00:00Z'
         })
 
         return respond({ modifiedCount: unread.length })
       }
 
-      const match = pathname.match(
-        /^\/api\/notifications\/([^/]+)\/read$/
-      )
+      const match = pathname.match(/^\/api\/notifications\/([^/]+)\/read$/)
 
       if (match && method === 'PATCH') {
-        const notification = notifications.find(
-          item => item._id === match[1]
-        )
+        const notification = notifications.find((item) => item._id === match[1])
 
         if (!notification) {
           throw new Error('Unknown notification in test')
@@ -119,20 +112,14 @@ describe('US-49: Notification bell and dropdown', () => {
   test('AT-49.1: bell opens notifications without navigating away', async () => {
     renderNavbar()
 
-    expect(
-      screen.queryByRole('region', { name: 'Notifications' })
-    ).not.toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: 'Notifications' })).not.toBeInTheDocument()
 
     fireEvent.click(getBell())
 
     expect(getPanel()).toBeInTheDocument()
     expect(getBell()).toHaveAttribute('aria-expanded', 'true')
 
-    expect(
-      await within(getPanel()).findByText(
-        'A candidate applied to Software Developer.'
-      )
-    ).toBeInTheDocument()
+    expect(await within(getPanel()).findByText('A candidate applied to Software Developer.')).toBeInTheDocument()
 
     expect(screen.getByTestId('current-path')).toHaveTextContent('/jobs')
   })
@@ -148,10 +135,7 @@ describe('US-49: Notification bell and dropdown', () => {
 
     fireEvent.click(getBell())
 
-    const readButtons = await within(getPanel()).findAllByRole(
-      'button',
-      { name: /^Mark as read$/i }
-    )
+    const readButtons = await within(getPanel()).findAllByRole('button', { name: /^Mark as read$/i })
 
     fireEvent.click(readButtons[0])
 
@@ -185,9 +169,7 @@ describe('US-49: Notification bell and dropdown', () => {
       expect(within(getPanel()).getByText('0 unread')).toBeInTheDocument()
     })
 
-    expect(
-      getBell().querySelector('.notification-badge')
-    ).not.toBeInTheDocument()
+    expect(getBell().querySelector('.notification-badge')).not.toBeInTheDocument()
 
     expect(
       within(getPanel()).queryByRole('button', {
@@ -208,13 +190,9 @@ describe('US-49: Notification bell and dropdown', () => {
 
     await within(getPanel()).findByText('2 unread')
 
-    fireEvent.pointerDown(
-      screen.getByRole('button', { name: 'Outside the dropdown' })
-    )
+    fireEvent.pointerDown(screen.getByRole('button', { name: 'Outside the dropdown' }))
 
-    expect(
-      screen.queryByRole('region', { name: 'Notifications' })
-    ).not.toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: 'Notifications' })).not.toBeInTheDocument()
 
     expect(getBell()).toHaveAttribute('aria-expanded', 'false')
   })
@@ -227,9 +205,7 @@ describe('US-49: Notification bell and dropdown', () => {
 
     fireEvent.keyDown(document, { key: 'Escape' })
 
-    expect(
-      screen.queryByRole('region', { name: 'Notifications' })
-    ).not.toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: 'Notifications' })).not.toBeInTheDocument()
 
     expect(getBell()).toHaveFocus()
   })

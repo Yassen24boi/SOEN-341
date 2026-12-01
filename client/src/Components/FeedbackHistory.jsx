@@ -34,18 +34,30 @@ function FeedbackHistory() {
   return (
     <section aria-label="Feedback history" style={{ marginTop: 24, textAlign: 'left' }}>
       <h3 style={{ margin: '0 0 10px 0' }}>AI feedback history</h3>
-      {error && <p role="alert" className="notice">{error}</p>}
-      {!error && history.length === 0 && <p className="muted">No AI feedback yet. Use "Get AI feedback" on one of your CVs.</p>}
+      {error && (
+        <p role="alert" className="notice">
+          {error}
+        </p>
+      )}
+      {!error && history.length === 0 && (
+        <p className="muted">No AI feedback yet. Use "Get AI feedback" on one of your CVs.</p>
+      )}
       {history.map((item) => (
         <div key={item._id} className="card" style={{ padding: 12, marginBottom: 8 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+          <div
+            style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}
+          >
             <div>
               <strong>{item.kind === 'tailored' ? `For: ${item.jobTitle}` : 'General feedback'}</strong>
               <div className="muted" style={{ fontSize: 13 }}>
                 {new Date(item.createdAt).toLocaleString()} · {item.resumeLabel}
               </div>
             </div>
-            <button type="button" className="btn small" onClick={() => setOpenId(openId === item._id ? null : item._id)}>
+            <button
+              type="button"
+              className="btn small"
+              onClick={() => setOpenId(openId === item._id ? null : item._id)}
+            >
               {openId === item._id ? 'Hide' : 'View'}
             </button>
           </div>

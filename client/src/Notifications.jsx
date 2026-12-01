@@ -62,9 +62,7 @@ function Notifications({ embedded = false, onNavigate }) {
         throw new Error(updated.message || 'Could not update notification')
       }
 
-      setNotifications(current =>
-        current.map(item => item._id === id ? updated : item)
-      )
+      setNotifications((current) => current.map((item) => (item._id === id ? updated : item)))
 
       window.dispatchEvent(new Event('notifications-updated'))
 
@@ -103,8 +101,8 @@ function Notifications({ embedded = false, onNavigate }) {
 
       const now = new Date().toISOString()
 
-      setNotifications(current =>
-        current.map(item => ({
+      setNotifications((current) =>
+        current.map((item) => ({
           ...item,
           readAt: item.readAt || now
         }))
@@ -128,14 +126,12 @@ function Notifications({ embedded = false, onNavigate }) {
         </>
       )}
 
-        {error && (
-          <p role="alert" className="muted">
-            {error === 'Invalid or expired token'
-              ? 'Log in again to view your notifications.'
-              : error}
-          </p>
-        )}
-        
+      {error && (
+        <p role="alert" className="muted">
+          {error === 'Invalid or expired token' ? 'Log in again to view your notifications.' : error}
+        </p>
+      )}
+
       {loading ? (
         <p className="muted">Loading notifications...</p>
       ) : (
@@ -161,20 +157,16 @@ function Notifications({ embedded = false, onNavigate }) {
             </button>
           </div>
 
-          {!error && notifications.length === 0 && (
-            <p className="muted">No notifications yet.</p>
-          )}
+          {!error && notifications.length === 0 && <p className="muted">No notifications yet.</p>}
 
-          {notifications.map(item => (
+          {notifications.map((item) => (
             <article
               key={item._id}
               className="card"
               style={{
                 padding: 14,
                 marginBottom: 10,
-                borderLeft: !item.readAt
-                  ? '4px solid var(--accent)'
-                  : undefined
+                borderLeft: !item.readAt ? '4px solid var(--accent)' : undefined
               }}
             >
               <p style={{ fontWeight: item.readAt ? 400 : 700 }}>
@@ -182,9 +174,7 @@ function Notifications({ embedded = false, onNavigate }) {
                 {item.message}
               </p>
 
-              <p className="muted">
-                {new Date(item.createdAt).toLocaleString()}
-              </p>
+              <p className="muted">{new Date(item.createdAt).toLocaleString()}</p>
 
               <div
                 style={{
@@ -198,9 +188,7 @@ function Notifications({ embedded = false, onNavigate }) {
                 {item.application && (
                   <Link
                     onClick={onNavigate}
-                    to={item.type === 'new_application'
-                      ? '/recruiter'
-                      : '/applications'}
+                    to={item.type === 'new_application' ? '/recruiter' : '/applications'}
                     className="btn small"
                   >
                     View applications
@@ -208,12 +196,7 @@ function Notifications({ embedded = false, onNavigate }) {
                 )}
 
                 {!item.readAt && (
-                  <button
-                    type="button"
-                    className="btn small"
-                    disabled={updating}
-                    onClick={() => markAsRead(item._id)}
-                  >
+                  <button type="button" className="btn small" disabled={updating} onClick={() => markAsRead(item._id)}>
                     Mark as read
                   </button>
                 )}

@@ -1,41 +1,46 @@
 const mongoose = require('mongoose')
 const bcrypt = require('bcryptjs')
 
-const userSchema = new mongoose.Schema({
-  fullName: {
-    type: String,
-    required: true
+const userSchema = new mongoose.Schema(
+  {
+    fullName: {
+      type: String,
+      required: true
+    },
+    email: {
+      type: String,
+      required: true,
+      unique: true,
+      lowercase: true
+    },
+    password: {
+      type: String,
+      required: true
+    },
+    role: {
+      type: String,
+      enum: ['jobseeker', 'recruiter'],
+      default: 'jobseeker'
+    },
+    headline: {
+      type: String,
+      default: ''
+    },
+    location: {
+      type: String,
+      default: ''
+    },
+    resumes: [
+      {
+        filename: { type: String, required: true },
+        label: { type: String, default: 'CV' },
+        isDefault: { type: Boolean, default: false },
+        uploadedAt: { type: Date, default: Date.now }
+      }
+    ]
   },
-  email: {
-    type: String,
-    required: true,
-    unique: true,
-    lowercase: true
-  },
-  password: {
-    type: String,
-    required: true
-  },
-  role: {
-    type: String,
-    enum: ['jobseeker', 'recruiter'],
-    default: 'jobseeker'
-  },
-  headline: {
-    type: String,
-    default: ''
-  },
-  location: {
-    type: String,
-    default: ''
-  },
-  resumes: [{
-    filename: { type: String, required: true },
-    label: { type: String, default: 'CV' },
-    isDefault: { type: Boolean, default: false },
-    uploadedAt: { type: Date, default: Date.now }
-  }]
-}, { timestamps: true })
+  { timestamps: true }
+)
 
 // Runs automatically right before a user document is saved.
 // Only re-hashes the password if it was actually changed (so

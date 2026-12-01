@@ -18,15 +18,8 @@ const savedJobSchema = new mongoose.Schema({
 })
 
 // A user can save a particular job only once.
-savedJobSchema.index(
-  { user_id: 1, job_id: 1 },
-  { unique: true }
-)
+savedJobSchema.index({ user_id: 1, job_id: 1 }, { unique: true })
 
 savedJobSchema.index({ user_id: 1, saved_at: -1 })
 
-module.exports = mongoose.model(
-  'SavedJob',
-  savedJobSchema,
-  'saved_jobs'
-)
+module.exports = mongoose.model('SavedJob', savedJobSchema, 'saved_jobs')

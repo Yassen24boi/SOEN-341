@@ -10,8 +10,7 @@ function formatType(type) {
 }
 
 function salaryText(job) {
-  const money = n =>
-    `$${n.toLocaleString(undefined, { maximumFractionDigits: 2 })}`
+  const money = (n) => `$${n.toLocaleString(undefined, { maximumFractionDigits: 2 })}`
 
   const unit = job.salaryPeriod === 'hourly' ? '/hour' : '/year'
 
@@ -52,13 +51,11 @@ function JobList() {
   const location = searchParams.get('location') || ''
   const category = searchParams.get('category') || ''
   const type = searchParams.get('type') || ''
-  const hasSearchOrFilters = Boolean(
-    searchParams.get('q') || location || category || type
-  )
+  const hasSearchOrFilters = Boolean(searchParams.get('q') || location || category || type)
   const queryString = searchParams.toString()
 
   function updateParams(changes) {
-    setSearchParams(params => {
+    setSearchParams((params) => {
       const next = new URLSearchParams(params)
 
       Object.entries(changes).forEach(([key, value]) => {
@@ -127,7 +124,7 @@ function JobList() {
       const q = searchText.trim()
 
       if (q !== (searchParams.get('q') || '')) {
-        setSearchParams(params => {
+        setSearchParams((params) => {
           const next = new URLSearchParams(params)
 
           if (q) next.set('q', q)
@@ -161,11 +158,7 @@ function JobList() {
           throw new Error(data.message || 'Could not load saved jobs')
         }
 
-        setSavedIds(
-          data
-            .filter(item => item.job_id)
-            .map(item => item.job_id._id)
-        )
+        setSavedIds(data.filter((item) => item.job_id).map((item) => item.job_id._id))
       } catch (err) {
         if (!controller.signal.aborted) {
           setSaveError(err.message)
@@ -200,10 +193,8 @@ function JobList() {
         throw new Error(data.message || 'Could not update saved job')
       }
 
-      setSavedIds(current =>
-        alreadySaved
-          ? current.filter(id => id !== jobId)
-          : [...new Set([...current, jobId])]
+      setSavedIds((current) =>
+        alreadySaved ? current.filter((id) => id !== jobId) : [...new Set([...current, jobId])]
       )
     } catch (err) {
       setSaveError(err.message)
@@ -230,49 +221,45 @@ function JobList() {
           aria-label="Search jobs"
           placeholder="Search by title, company or keyword"
           value={searchText}
-          onChange={event => setSearchText(event.target.value)}
+          onChange={(event) => setSearchText(event.target.value)}
         />
 
         <select
           aria-label="Location"
           value={location}
-          onChange={event => updateParams({ location: event.target.value })}
+          onChange={(event) => updateParams({ location: event.target.value })}
         >
           <option value="">All locations</option>
-          {filterOptions.locations.map(loc => (
-            <option key={loc} value={loc}>{loc}</option>
+          {filterOptions.locations.map((loc) => (
+            <option key={loc} value={loc}>
+              {loc}
+            </option>
           ))}
         </select>
 
         <select
           aria-label="Category"
           value={category}
-          onChange={event => updateParams({ category: event.target.value })}
+          onChange={(event) => updateParams({ category: event.target.value })}
         >
           <option value="">All categories</option>
-          {filterOptions.categories.map(cat => (
-            <option key={cat} value={cat}>{cat}</option>
+          {filterOptions.categories.map((cat) => (
+            <option key={cat} value={cat}>
+              {cat}
+            </option>
           ))}
         </select>
 
-        <select
-          aria-label="Job type"
-          value={type}
-          onChange={event => updateParams({ type: event.target.value })}
-        >
+        <select aria-label="Job type" value={type} onChange={(event) => updateParams({ type: event.target.value })}>
           <option value="">All job types</option>
-          {filterOptions.types.map(jobType => (
+          {filterOptions.types.map((jobType) => (
             <option key={jobType} value={jobType}>
               {formatType(jobType)}
             </option>
           ))}
         </select>
 
-        <button
-          type="button"
-          onClick={resetFilters}
-          disabled={!hasSearchOrFilters}
-        >
+        <button type="button" onClick={resetFilters} disabled={!hasSearchOrFilters}>
           Reset
         </button>
       </div>
@@ -292,23 +279,16 @@ function JobList() {
       )}
 
       {!loading && result.total > 0 && (
-        <p
-          className="muted"
-          style={{ fontSize: 14, margin: '4px 0 12px' }}
-        >
+        <p className="muted" style={{ fontSize: 14, margin: '4px 0 12px' }}>
           {result.total} job{result.total === 1 ? '' : 's'} found
         </p>
       )}
 
-      {result.jobs.map(job => {
+      {result.jobs.map((job) => {
         const saved = savedIds.includes(job._id)
 
         return (
-          <article
-            key={job._id}
-            className="card"
-            style={{ position: 'relative', marginBottom: 12 }}
-          >
+          <article key={job._id} className="card" style={{ position: 'relative', marginBottom: 12 }}>
             <Link
               to={`/jobs/${job._id}`}
               className="job-card"
@@ -331,17 +311,11 @@ function JobList() {
               <div className="job-meta">
                 <span className="pill good">{formatType(job.type)}</span>
 
-                {job.category && (
-                  <span className="tag">{job.category}</span>
-                )}
+                {job.category && <span className="tag">{job.category}</span>}
 
-                {job.salaryMin || job.salaryMax
-                  ? <span>{salaryText(job)}</span>
-                  : null}
+                {job.salaryMin || job.salaryMax ? <span>{salaryText(job)}</span> : null}
 
-                <span>
-                  Posted {new Date(job.createdAt).toLocaleDateString()}
-                </span>
+                <span>Posted {new Date(job.createdAt).toLocaleDateString()}</span>
               </div>
             </Link>
 
@@ -388,18 +362,11 @@ function JobList() {
 
       {result.totalPages > 1 && (
         <div className="pager">
-          <button
-            type="button"
-            disabled={result.page <= 1}
-            onClick={() => updateParams({ page: result.page - 1 })}
-          >
+          <button type="button" disabled={result.page <= 1} onClick={() => updateParams({ page: result.page - 1 })}>
             Previous
           </button>
 
-          {Array.from(
-            { length: result.totalPages },
-            (_, index) => index + 1
-          ).map(pageNumber => (
+          {Array.from({ length: result.totalPages }, (_, index) => index + 1).map((pageNumber) => (
             <button
               key={pageNumber}
               type="button"

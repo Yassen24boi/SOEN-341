@@ -1,132 +1,132 @@
 .navbar {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    background: var(--surface);
-    border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
 }
 
 .navbar-inner {
-    max-width: none;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    min-height: 64px;
-    padding: 8px 32px;
-    flex-wrap: wrap;
+  max-width: none;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 64px;
+  padding: 8px 32px;
+  flex-wrap: wrap;
 }
 
 .navbar-brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-family: var(--font-d);
-    font-weight: 800;
-    font-size: 20px;
-    color: var(--ink);
-    text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-d);
+  font-weight: 800;
+  font-size: 20px;
+  color: var(--ink);
+  text-decoration: none;
 }
 
 .navbar-links {
-    display: flex;
-    gap: 4px;
-    align-items: center;
-    flex: 1;
-    flex-wrap: wrap;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  flex: 1;
+  flex-wrap: wrap;
 }
 
 .navbar-links a {
-    color: var(--muted);
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 15px;
-    padding: 8px 12px;
-    border-radius: 10px;
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 8px 12px;
+  border-radius: 10px;
 }
 
 .navbar-links a:hover {
-    background: var(--accent-soft);
-    color: var(--accent-deep);
+  background: var(--accent-soft);
+  color: var(--accent-deep);
 }
 
 .navbar-links a.active {
-    color: var(--ink);
-    box-shadow: inset 0 -3px 0 var(--accent);
-    border-radius: 0;
+  color: var(--ink);
+  box-shadow: inset 0 -3px 0 var(--accent);
+  border-radius: 0;
 }
 
 .navbar-spacer {
-    flex: 1;
+  flex: 1;
 }
 
 .notification-bell {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    border: none;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
-    color: var(--ink);
-    cursor: pointer;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink);
+  cursor: pointer;
 }
 
 .notification-bell:hover {
-    background: transparent;
-    color: var(--accent);
-    box-shadow: none;
+  background: transparent;
+  color: var(--accent);
+  box-shadow: none;
 }
 
 .navbar .notification-menu {
-    position: relative;
-    flex-shrink: 0;
+  position: relative;
+  flex-shrink: 0;
 }
 
 .navbar .notification-panel {
-    position: absolute;
-    top: calc(100% + 12px);
-    right: 0;
-    width: 400px;
-    max-height: 70vh;
-    overflow-y: auto;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    box-shadow: 0 16px 48px rgb(0 0 0 / 30%);
-    z-index: 100;
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: 400px;
+  max-height: 70vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 16px 48px rgb(0 0 0 / 30%);
+  z-index: 100;
 }
 
 .navbar .notification-panel-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 16px;
-    border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border-bottom: 1px solid var(--line);
 }
 
 .navbar .notification-panel-heading h2 {
-    margin: 0;
-    font-size: 18px;
+  margin: 0;
+  font-size: 18px;
 }
 
 .navbar .notification-panel-content {
-    padding: 0 16px 16px;
+  padding: 0 16px 16px;
 }
 .navbar .notification-panel {
-    right: -100px;
+  right: -100px;
 }
 
 .notification-empty {
-    padding: 28px 12px;
-    text-align: center;
+  padding: 28px 12px;
+  text-align: center;
 }
 
 .notification-empty p {
-    margin: 0 0 8px;
-    font-weight: 600;
+  margin: 0 0 8px;
+  font-weight: 600;
 }

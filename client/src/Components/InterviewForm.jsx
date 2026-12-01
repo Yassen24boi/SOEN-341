@@ -57,11 +57,21 @@ function InterviewForm({ applicationId, candidateName, onSent, onCancel }) {
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
         <div className="field">
           <label htmlFor={`interview-date-${applicationId}`}>Date</label>
-          <input id={`interview-date-${applicationId}`} type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+          <input
+            id={`interview-date-${applicationId}`}
+            type="date"
+            value={date}
+            onChange={(e) => setDate(e.target.value)}
+          />
         </div>
         <div className="field">
           <label htmlFor={`interview-time-${applicationId}`}>Time</label>
-          <input id={`interview-time-${applicationId}`} type="time" value={time} onChange={(e) => setTime(e.target.value)} />
+          <input
+            id={`interview-time-${applicationId}`}
+            type="time"
+            value={time}
+            onChange={(e) => setTime(e.target.value)}
+          />
         </div>
       </div>
       <div className="field">
@@ -76,10 +86,19 @@ function InterviewForm({ applicationId, candidateName, onSent, onCancel }) {
       </div>
       <div className="field">
         <label htmlFor={`interview-message-${applicationId}`}>Message (optional)</label>
-        <textarea id={`interview-message-${applicationId}`} rows={3} value={message} onChange={(e) => setMessage(e.target.value)} />
+        <textarea
+          id={`interview-message-${applicationId}`}
+          rows={3}
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+        />
       </div>
 
-      {error && <p role="alert" className="notice" style={{ margin: 0 }}>{error}</p>}
+      {error && (
+        <p role="alert" className="notice" style={{ margin: 0 }}>
+          {error}
+        </p>
+      )}
 
       <div style={{ display: 'flex', gap: 8 }}>
         <button type="button" className="btn primary" onClick={sendInvitation} disabled={sending}>

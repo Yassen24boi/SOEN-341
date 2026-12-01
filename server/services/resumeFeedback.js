@@ -61,13 +61,13 @@ function isListOfText(value) {
   return Array.isArray(value) && value.every((item) => typeof item === 'string')
 }
 
-function logAiError(stage, err){
-  const safeMessage = 
+function logAiError(stage, err) {
+  const safeMessage =
     stage === 'invalid_json'
       ? 'AI response was not valid JSON'
       : stage === 'invalid_shape'
         ? 'AI response did not match expected schema'
-        : err?.message || 'Unknown AI failure';
+        : err?.message || 'Unknown AI failure'
 
   console.error(`[AIFeedback] ${stage}:`, {
     name: err?.name || 'Error',
@@ -174,10 +174,15 @@ async function getTailoredFeedback(resumeText, job, ask = askOllama, redactionOp
   // US-38 (Task 38.4): a "matched" skill must be in the CV and be something this job asks for,
   // and a "missing" skill must be in the job
   const jobText = describeJob(job)
-  const matched = keepSupported(feedback.matchedSkills.filter((skill) => isRelevantTo(skill, jobText)), safeResumeText)
+  const matched = keepSupported(
+    feedback.matchedSkills.filter((skill) => isRelevantTo(skill, jobText)),
+    safeResumeText
+  )
   const missing = keepSupported(feedback.missingSkills, jobText)
   // A "missing" skill that the CV does show (e.g. the CV says MySQL and the job asks for SQL) is really matched
-  const reallyMatched = missing.kept.filter((skill) => skillsIn(skill).length > 0 && findUnsupportedSkills(skill, safeResumeText).length === 0)
+  const reallyMatched = missing.kept.filter(
+    (skill) => skillsIn(skill).length > 0 && findUnsupportedSkills(skill, safeResumeText).length === 0
+  )
   return {
     ...feedback,
     matchedSkills: [...matched.kept, ...reallyMatched],
