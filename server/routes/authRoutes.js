@@ -10,6 +10,10 @@ router.post('/register', async (req, res) => {
   try {
     const { fullName, email, password, role } = req.body
 
+    if (typeof fullName !== 'string' || typeof email !== 'string' || typeof password !== 'string') {
+      return res.status(400).json({ message: 'Name, email and password must be text' })
+    }
+
     if (!fullName || !email || !password) {
       return res.status(400).json({ message: 'Name, email and password are required' })
     }
@@ -50,6 +54,9 @@ router.post('/register', async (req, res) => {
 router.post('/login', async (req, res) => {
   try {
     const { email, password } = req.body
+    if (typeof email !== 'string' || typeof password !== 'string') {
+      return res.status(400).json({ message: 'Invalid email or password' })
+    }  
 
     const user = await User.findOne({ email })
     if (!user) {
