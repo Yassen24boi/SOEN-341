@@ -2,6 +2,7 @@
 jest.mock('../services/ollamaClient');
 const { askOllama } = require('../services/ollamaClient');
 const { getResumeFeedback, getTailoredFeedback, AIFeedbackError } = require('../services/resumeFeedback');
+const {redactPersonalInfo} = require('../utils/cvRedactor')
 
 // Task 33.6: unit tests for the AI feedback service.
 // `fakeAI` stands in for Ollama, so these tests never need the real AI running.
@@ -145,4 +146,122 @@ describe('Resume feedback using the real AI helper by default', () => {
 
         await expect(getResumeFeedback('CV')).rejects.toThrow(AIFeedbackError);
     });
+});
+
+describe('CV redaction and AI error handling (US-39)', () => {
+    const SECRET_NAME = 'Jordan Mercer';
+    const SECRET_EMAIL = 'jordan.mercer@concordia-test.ca';
+    const SECRET_PHONE = '(514) 555-0148';
+    const SECRET_ADDRESS = '1455 De Maisonneuve Blvd, Apt 304, Montreal, QC H3G 1M8';
+
+    const FULL_CV = [
+        SECRET_NAME,
+        `Email: ${SECRET_EMAIL} | Phone: ${SECRET_PHONE}`,
+        `Address: ${SECRET_ADDRESS}`,
+        'Skills: JavaScript, React, Node.js, SQL'
+    ].join('\n');
+
+    let errorSpy;
+
+    beforeEach(() => {
+        errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+    });
+
+    afterEach(() => {
+        errorSpy.mockRestore();
+    });
+
+    function expectNoCvInLogs() {
+        const logged = JSON.stringify(errorSpy.mock.calls);
+        expect(logged).not.toContain(FULL_CV);
+        expect(logged).not.toContain(SECRET_NAME);
+        expect(logged).not.toContain(SECRET_EMAIL);
+        expect(logged).not.toContain(SECRET_PHONE);
+        expect(logged).not.toContain(SECRET_ADDRESS);
+    }
+
+    it('should remove names, emails, phone numbers and addresses from CV text (Task 39.1)', () => {
+        const redacted = redactPersonalInfo(FULL_CV, { knownNames: [SECRET_NAME] });
+
+        expect(redacted).not.toContain(SECRET_NAME);
+        expect(redacted).not.toContain(SECRET_EMAIL);
+        expect(redacted).not.toContain(SECRET_PHONE);
+        expect(redacted).not.toContain(SECRET_ADDRESS);
+        expect(redacted).toContain('Skills: JavaScript, React, Node.js, SQL');
+    });
+
+    it('should not include email or phone in the AI request when CV contains them (AT-39.1)', async () => {
+        const ask = fakeAI(JSON.stringify({
+            strengths: ['Strong JavaScript and React skills'],
+            weaknesses: ['Missing summary'],
+            suggestions: ['a', 'b', 'c']
+        }));
+
+        await getResumeFeedback(FULL_CV, ask, { knownNames: [SECRET_NAME] });
+
+        const [, userMessage] = ask.mock.calls[0];
+        expect(userMessage).not.toContain(SECRET_EMAIL);
+        expect(userMessage).not.toContain(SECRET_PHONE);
+        expect(userMessage).not.toContain(SECRET_ADDRESS);
+        expect(userMessage).not.toContain(SECRET_NAME);
+    });
+
+    it('should return "Feedback is unavailable, try again later" on invalid JSON and log without CV text (AT-39.2)', async () => {
+        const ask = fakeAI('Not valid JSON { broken');
+
+        await expect(getResumeFeedback(FULL_CV, ask)).rejects.toThrow(AIFeedbackError);
+        await expect(getResumeFeedback(FULL_CV, ask)).rejects.toThrow('Feedback is unavailable, try again later');
+
+        expect(errorSpy).toHaveBeenCalled();
+        expectNoCvInLogs();
+    });
+
+    it('should handle rate limits with a friendly message and log without CV text (Task 39.3)', async () => {
+        const rateLimitErr = Object.assign(new Error('Too Many Requests'), { status: 429 });
+        const ask = jest.fn().mockRejectedValue(rateLimitErr);
+
+        await expect(getResumeFeedback(FULL_CV, ask)).rejects.toThrow(AIFeedbackError);
+        await expect(getResumeFeedback(FULL_CV, ask)).rejects.toThrow(/busy|try again later/i);
+
+        expect(errorSpy).toHaveBeenCalled();
+        expectNoCvInLogs();
+    });
+
+    it('should handle empty responses with a friendly message and log without CV text (Task 39.3)', async () => {
+        const ask = fakeAI('   ');
+
+        await expect(getResumeFeedback(FULL_CV, ask)).rejects.toThrow(AIFeedbackError);
+        await expect(getResumeFeedback(FULL_CV, ask)).rejects.toThrow('Feedback is unavailable, try again later');
+
+        expect(errorSpy).toHaveBeenCalled();
+        expectNoCvInLogs();
+    });
+
+    it('should log timeouts without leaking CV text (Task 39.3)', async () => {
+        const timeout = new DOMException('The operation was aborted due to timeout', 'TimeoutError');
+        const ask = jest.fn().mockRejectedValue(timeout);
+
+        await expect(getResumeFeedback(FULL_CV, ask)).rejects.toThrow(AIFeedbackError);
+
+        expect(errorSpy).toHaveBeenCalled();
+        expectNoCvInLogs();
+    });
+    it('should preserve date ranges, 7+ digit numbers, and sections after an address', () => {
+    const normalCv = [
+      'Jordan Mercer',
+      '123 Main Street, Montreal',
+      'EDUCATION',
+      'BSc Computer Engineering',
+      'Software Engineer, 2019-2022 and used by 1000000 people'
+    ].join('\n');
+
+    const redacted = redactPersonalInfo(normalCv, { knownNames: ['Jordan Mercer'] });
+
+    expect(redacted).not.toContain('Jordan Mercer');
+    expect(redacted).not.toContain('123 Main Street, Montreal');
+    expect(redacted).toContain('2019-2022');
+    expect(redacted).toContain('1000000');
+    expect(redacted).toContain('EDUCATION');
+    expect(redacted).toContain('BSc Computer Engineering');
+  });
 });

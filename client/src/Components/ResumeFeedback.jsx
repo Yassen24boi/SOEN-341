@@ -1,19 +1,40 @@
 import { useState, useEffect } from 'react'
 import FeedbackResult from './FeedbackResult'
+import AiConsentModal from './AiConsentModal'
+import { useAiConsent } from './useAiConsent'
 
 const API = 'http://localhost:5000/api/resumes'
 const JOBS_API = 'http://localhost:5000/api/jobs'
 const UNAVAILABLE = 'Feedback is unavailable, try again later'
 
+function resolveUserId(propUserId) {
+  if (propUserId) return String(propUserId)
+  try {
+    const directId = window.localStorage.getItem('userId')
+    if (directId) return directId
+    const rawUser = window.localStorage.getItem('user')
+    if (rawUser) {
+      const parsed = JSON.parse(rawUser)
+      if (parsed?._id || parsed?.id) return String(parsed._id || parsed.id)
+    }
+  } catch {
+    // Ignore storage parse issues
+  }
+  return ''
+}
+
 // US-33 / US-36: "Get AI feedback" button and feedback panel for one CV,
 // with an optional job picker to tailor the feedback to that job (Task 36.2)
-function ResumeFeedback({ resumeId }) {
+function ResumeFeedback({ resumeId, userId }) {
   const [feedback, setFeedback] = useState(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [jobSearch, setJobSearch] = useState('')
   const [jobOptions, setJobOptions] = useState([])
   const [jobId, setJobId] = useState('')
+
+  const resolvedUserId = resolveUserId(userId)
+  const {isModalOpen, runWithConsent, acceptConsent, cancelConsent} = useAiConsent(resolvedUserId)
 
   // Search open jobs 300 ms after the user stops typing
   useEffect(() => {
@@ -61,10 +82,16 @@ function ResumeFeedback({ resumeId }) {
     }
   }
 
+  function handleRequestFeedback() {
+    runWithConsent(() => {
+      getFeedback()
+    })
+  }
+
   return (
     <div style={{ marginTop: 15, borderTop: '1px solid #eee', paddingTop: 15, textAlign: 'left', display: 'grid', gap: 10 }}>
       <div className="field">
-        <label htmlFor={`job-search-${resumeId}`}>Tailor the feedback to a job (optional)</label>
+        <label className='feedback-job-label' htmlFor={`job-search-${resumeId}`}>Tailor the feedback to a job (optional)</label>
         <input
           id={`job-search-${resumeId}`}
           type="text"
@@ -83,10 +110,16 @@ function ResumeFeedback({ resumeId }) {
       </div>
 
       <div>
-        <button type="button" className="btn primary" onClick={getFeedback} disabled={loading}>
+        <button type="button" className="btn primary" onClick={handleRequestFeedback} disabled={loading}>
           {loading ? 'Getting feedback...' : jobId ? 'Get AI feedback for this job' : feedback ? 'Get new AI feedback' : 'Get AI feedback'}
         </button>
       </div>
+
+      <AiConsentModal
+        isOpen={isModalOpen}
+        onAccept={acceptConsent}
+        onCancel={cancelConsent}
+      />
 
       {loading && (
         <p role="status" className="muted" style={{ margin: 0, fontSize: 13 }}>
