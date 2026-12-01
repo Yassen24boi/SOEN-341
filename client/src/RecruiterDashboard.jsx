@@ -3,8 +3,17 @@ import { useLocation, useNavigate } from 'react-router-dom'
 
 const API = 'http://localhost:5000/api/jobs'
 const emptyForm = {
-  title: '', company: '', location: '', type: 'full-time', category: '', description: '', requirements: '',
-  salaryPeriod: 'yearly', salaryMin: '', salaryMax: '', deadline: ''
+  title: '',
+  company: '',
+  location: '',
+  type: 'full-time',
+  category: '',
+  description: '',
+  requirements: '',
+  salaryPeriod: 'yearly',
+  salaryMin: '',
+  salaryMax: '',
+  deadline: ''
 }
 
 // Turns a saved deadline into the "YYYY-MM-DD" text a date input needs (in the user's own time zone)
@@ -51,10 +60,10 @@ function RecruiterDashboard() {
       fetch('http://localhost:5000/api/recruiter/profile', {
         headers: { Authorization: `Bearer ${token}` }
       })
-        .then((res) => res.ok ? res.json() : null)
+        .then((res) => (res.ok ? res.json() : null))
         .then((profile) => {
           if (profile?.company_name) {
-            setForm((current) => current.company ? current : { ...current, company: profile.company_name })
+            setForm((current) => (current.company ? current : { ...current, company: profile.company_name }))
           }
         })
         .catch((err) => console.error('Could not load recruiter company for posting:', err))
@@ -91,12 +100,41 @@ function RecruiterDashboard() {
 
       <form onSubmit={handleSubmit} className="card dash-form">
         <div className="row">
-          <input name="title" aria-label="Job title" placeholder="Job title" value={form.title} onChange={handleChange} required style={{ flex: '2 1 220px', width: 'auto' }} />
-          <input name="company" aria-label="Company" placeholder="Company" value={form.company} onChange={handleChange} required style={{ flex: '1 1 180px', width: 'auto' }} />
+          <input
+            name="title"
+            aria-label="Job title"
+            placeholder="Job title"
+            value={form.title}
+            onChange={handleChange}
+            required
+            style={{ flex: '2 1 220px', width: 'auto' }}
+          />
+          <input
+            name="company"
+            aria-label="Company"
+            placeholder="Company"
+            value={form.company}
+            onChange={handleChange}
+            required
+            style={{ flex: '1 1 180px', width: 'auto' }}
+          />
         </div>
         <div className="row">
-          <input name="location" aria-label="Location" placeholder="Location" value={form.location} onChange={handleChange} style={{ flex: '2 1 220px', width: 'auto' }} />
-          <select name="type" aria-label="Job type" value={form.type} onChange={handleChange} style={{ flex: '1 1 180px', width: 'auto' }}>
+          <input
+            name="location"
+            aria-label="Location"
+            placeholder="Location"
+            value={form.location}
+            onChange={handleChange}
+            style={{ flex: '2 1 220px', width: 'auto' }}
+          />
+          <select
+            name="type"
+            aria-label="Job type"
+            value={form.type}
+            onChange={handleChange}
+            style={{ flex: '1 1 180px', width: 'auto' }}
+          >
             <option value="full-time">Full-time</option>
             <option value="part-time">Part-time</option>
             <option value="internship">Internship</option>
@@ -104,18 +142,54 @@ function RecruiterDashboard() {
           </select>
         </div>
         <div className="row">
-          <select name="category" aria-label="Category" value={form.category} onChange={handleChange} style={{ flex: '1 1 220px', width: 'auto' }}>
+          <select
+            name="category"
+            aria-label="Category"
+            value={form.category}
+            onChange={handleChange}
+            style={{ flex: '1 1 220px', width: 'auto' }}
+          >
             <option value="">Category (optional)</option>
-            {categories.map((c) => <option key={c} value={c}>{c}</option>)}
+            {categories.map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
+            ))}
           </select>
         </div>
         <div className="row">
-          <select name="salaryPeriod" aria-label="Pay type" value={form.salaryPeriod} onChange={handleChange} style={{ flex: '1 1 180px', width: 'auto' }}>
+          <select
+            name="salaryPeriod"
+            aria-label="Pay type"
+            value={form.salaryPeriod}
+            onChange={handleChange}
+            style={{ flex: '1 1 180px', width: 'auto' }}
+          >
             <option value="yearly">Yearly salary</option>
             <option value="hourly">Hourly wage</option>
           </select>
-          <input name="salaryMin" type="number" min="0" step="any" aria-label="Minimum pay" placeholder={form.salaryPeriod === 'hourly' ? 'Min $ per hour (optional)' : 'Min $ per year (optional)'} value={form.salaryMin} onChange={handleChange} style={{ flex: '1 1 140px', width: 'auto' }} />
-          <input name="salaryMax" type="number" min="0" step="any" aria-label="Maximum pay" placeholder={form.salaryPeriod === 'hourly' ? 'Max $ per hour (optional)' : 'Max $ per year (optional)'} value={form.salaryMax} onChange={handleChange} style={{ flex: '1 1 140px', width: 'auto' }} />
+          <input
+            name="salaryMin"
+            type="number"
+            min="0"
+            step="any"
+            aria-label="Minimum pay"
+            placeholder={form.salaryPeriod === 'hourly' ? 'Min $ per hour (optional)' : 'Min $ per year (optional)'}
+            value={form.salaryMin}
+            onChange={handleChange}
+            style={{ flex: '1 1 140px', width: 'auto' }}
+          />
+          <input
+            name="salaryMax"
+            type="number"
+            min="0"
+            step="any"
+            aria-label="Maximum pay"
+            placeholder={form.salaryPeriod === 'hourly' ? 'Max $ per hour (optional)' : 'Max $ per year (optional)'}
+            value={form.salaryMax}
+            onChange={handleChange}
+            style={{ flex: '1 1 140px', width: 'auto' }}
+          />
         </div>
         <div className="row">
           <div className="field" style={{ flex: '1 1 220px' }}>
@@ -123,14 +197,37 @@ function RecruiterDashboard() {
             <input id="deadline" name="deadline" type="date" value={form.deadline} onChange={handleChange} />
           </div>
         </div>
-        <textarea name="description" aria-label="Description" placeholder="Description" rows={5} value={form.description} onChange={handleChange} required />
-        <textarea name="requirements" aria-label="Requirements" placeholder="Requirements (optional)" rows={4} value={form.requirements} onChange={handleChange} />
+        <textarea
+          name="description"
+          aria-label="Description"
+          placeholder="Description"
+          rows={5}
+          value={form.description}
+          onChange={handleChange}
+          required
+        />
+        <textarea
+          name="requirements"
+          aria-label="Requirements"
+          placeholder="Requirements (optional)"
+          rows={4}
+          value={form.requirements}
+          onChange={handleChange}
+        />
         <div style={{ display: 'flex', gap: 8 }}>
-          <button type="submit" className="btn primary">{editingId ? 'Save changes' : 'Post job'}</button>
-          <button type="button" className="btn" onClick={() => navigate('/recruiter')}>Cancel</button>
+          <button type="submit" className="btn primary">
+            {editingId ? 'Save changes' : 'Post job'}
+          </button>
+          <button type="button" className="btn" onClick={() => navigate('/recruiter')}>
+            Cancel
+          </button>
         </div>
       </form>
-      {message && <p className="notice" role="status">{message}</p>}
+      {message && (
+        <p className="notice" role="status">
+          {message}
+        </p>
+      )}
     </div>
   )
 }

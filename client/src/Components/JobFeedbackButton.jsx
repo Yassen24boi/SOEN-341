@@ -45,15 +45,20 @@ function JobFeedbackButton({ jobId }) {
   return (
     <div className="card panel" style={{ marginTop: 20 }}>
       <h3 style={{ marginTop: 0 }}>Is your CV ready for this job?</h3>
-      <p className="muted" style={{ marginTop: 0 }}>Our AI compares your default CV with this job and shows what to change before you apply.</p>
+      <p className="muted" style={{ marginTop: 0 }}>
+        Our AI compares your default CV with this job and shows what to change before you apply.
+      </p>
       <button type="button" className="btn" onClick={getFeedback} disabled={loading}>
         {loading ? 'Getting feedback...' : 'Get AI feedback for this job'}
       </button>
-      {loading && <p role="status" className="muted">The AI is reading your CV. This can take up to 30 seconds.</p>}
+      {loading && (
+        <p role="status" className="muted">
+          The AI is reading your CV. This can take up to 30 seconds.
+        </p>
+      )}
       {error && (
         <p role="alert" className="notice">
-          {error}{' '}
-          {needsCv && <Link to="/profile">Go to your profile</Link>}
+          {error} {needsCv && <Link to="/profile">Go to your profile</Link>}
         </p>
       )}
       {feedback && <FeedbackResult feedback={feedback} />}

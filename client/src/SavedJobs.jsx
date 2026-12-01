@@ -63,8 +63,8 @@ function SavedJobs() {
         throw new Error(data.message || 'Could not unsave job')
       }
 
-      setSavedJobs(current =>
-        current.filter(item => {
+      setSavedJobs((current) =>
+        current.filter((item) => {
           const id = item.job_id?._id || item.job_id
           return id !== jobId
         })
@@ -102,32 +102,22 @@ function SavedJobs() {
         </div>
       )}
 
-      {savedJobs.map(item => {
+      {savedJobs.map((item) => {
         const job = item.job_id
 
         // A saved record can remain after its posting is deleted.
         if (!job) {
           return (
-            <article
-              key={item._id}
-              className="card"
-              style={{ padding: 20, marginBottom: 12 }}
-            >
+            <article key={item._id} className="card" style={{ padding: 20, marginBottom: 12 }}>
               <p className="muted">This posting is no longer available.</p>
             </article>
           )
         }
 
-        const unavailable =
-          job.status !== 'open' ||
-          (job.deadline && new Date(job.deadline) <= new Date())
+        const unavailable = job.status !== 'open' || (job.deadline && new Date(job.deadline) <= new Date())
 
         return (
-          <article
-            key={item._id}
-            className="card"
-            style={{ padding: 20, marginBottom: 12 }}
-          >
+          <article key={item._id} className="card" style={{ padding: 20, marginBottom: 12 }}>
             <h3>{job.title}</h3>
 
             <p className="job-co">
@@ -135,21 +125,11 @@ function SavedJobs() {
               {job.location && ` · ${job.location}`}
             </p>
 
-            <p className="muted">
-              Saved {new Date(item.saved_at).toLocaleDateString()}
-            </p>
+            <p className="muted">Saved {new Date(item.saved_at).toLocaleDateString()}</p>
 
-            {job.deadline && (
-              <p className="muted">
-                Deadline: {new Date(job.deadline).toLocaleDateString()}
-              </p>
-            )}
+            {job.deadline && <p className="muted">Deadline: {new Date(job.deadline).toLocaleDateString()}</p>}
 
-            {unavailable && (
-              <p className="muted">
-                This job is no longer accepting applications.
-              </p>
-            )}
+            {unavailable && <p className="muted">This job is no longer accepting applications.</p>}
 
             <div style={{ display: 'flex', gap: 10, marginTop: 12 }}>
               {!unavailable && (

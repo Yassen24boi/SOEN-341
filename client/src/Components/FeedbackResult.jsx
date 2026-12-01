@@ -4,11 +4,15 @@ function FeedbackList({ title, items, emptyText }) {
     <div style={{ marginTop: 12 }}>
       <h5 style={{ margin: '0 0 6px 0', fontSize: 14 }}>{title}</h5>
       {items.length === 0 ? (
-        <p className="muted" style={{ margin: 0, fontSize: 14 }}>{emptyText}</p>
+        <p className="muted" style={{ margin: 0, fontSize: 14 }}>
+          {emptyText}
+        </p>
       ) : (
         <ul style={{ margin: 0, paddingLeft: 20, fontSize: 14, textAlign: 'left' }}>
           {items.map((item, i) => (
-            <li key={i} style={{ marginBottom: 4 }}>{item}</li>
+            <li key={i} style={{ marginBottom: 4 }}>
+              {item}
+            </li>
           ))}
         </ul>
       )}
@@ -28,8 +32,16 @@ function FeedbackResult({ feedback }) {
       </span>
       {tailored ? (
         <>
-          <FeedbackList title="Skills your CV shows" items={feedback.matchedSkills} emptyText="None of this job's skills were found in your CV." />
-          <FeedbackList title="Missing skills" items={feedback.missingSkills} emptyText="Your CV covers everything this job lists." />
+          <FeedbackList
+            title="Skills your CV shows"
+            items={feedback.matchedSkills}
+            emptyText="None of this job's skills were found in your CV."
+          />
+          <FeedbackList
+            title="Missing skills"
+            items={feedback.missingSkills}
+            emptyText="Your CV covers everything this job lists."
+          />
         </>
       ) : (
         <>

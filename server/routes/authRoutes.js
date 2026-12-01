@@ -29,11 +29,7 @@ router.post('/register', async (req, res) => {
 
     const user = await User.create({ fullName, email, password, role })
 
-    const token = jwt.sign(
-      { userId: user._id, role: user.role },
-      process.env.JWT_SECRET,
-      { expiresIn: '7d' }
-    )
+    const token = jwt.sign({ userId: user._id, role: user.role }, process.env.JWT_SECRET, { expiresIn: '7d' })
 
     res.status(201).json({
       token,
@@ -56,7 +52,7 @@ router.post('/login', async (req, res) => {
     const { email, password } = req.body
     if (typeof email !== 'string' || typeof password !== 'string') {
       return res.status(400).json({ message: 'Invalid email or password' })
-    }  
+    }
 
     const user = await User.findOne({ email })
     if (!user) {
@@ -71,11 +67,7 @@ router.post('/login', async (req, res) => {
     const profile = await Profile.findOne({ user_id: user._id })
     const hasProfile = !!profile
 
-    const token = jwt.sign(
-      { userId: user._id, role: user.role },
-      process.env.JWT_SECRET,
-      { expiresIn: '7d' }
-    )
+    const token = jwt.sign({ userId: user._id, role: user.role }, process.env.JWT_SECRET, { expiresIn: '7d' })
 
     res.json({
       token,

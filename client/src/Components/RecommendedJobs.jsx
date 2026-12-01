@@ -43,27 +43,36 @@ function RecommendedJobs() {
 
   return (
     <section className="card" aria-label="Recommended for you" style={{ padding: 16, marginBottom: 20 }}>
-      <div style={{ display: 'flex', gap: 12, alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap' }}>
+      <div
+        style={{ display: 'flex', gap: 12, alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap' }}
+      >
         <div>
           <h2 style={{ margin: 0, fontSize: 20 }}>Recommended for you</h2>
-          <p className="muted" style={{ margin: '4px 0 0' }}>Jobs our AI picked from your skills and CV.</p>
+          <p className="muted" style={{ margin: '4px 0 0' }}>
+            Jobs our AI picked from your skills and CV.
+          </p>
         </div>
         <button type="button" className="btn primary" onClick={loadRecommendations} disabled={loading}>
           {loading ? 'Finding matches...' : recommendations ? 'Refresh matches' : 'Show my matches'}
         </button>
       </div>
 
-      {loading && <p role="status" className="muted">The AI is comparing your profile with open jobs. This can take up to 30 seconds.</p>}
+      {loading && (
+        <p role="status" className="muted">
+          The AI is comparing your profile with open jobs. This can take up to 30 seconds.
+        </p>
+      )}
 
       {error && (
         <p role="alert" className="notice">
-          {error}{' '}
-          {needsProfile && <Link to="/profile/edit">Complete your profile</Link>}
+          {error} {needsProfile && <Link to="/profile/edit">Complete your profile</Link>}
         </p>
       )}
 
       {recommendations && recommendations.length === 0 && (
-        <p className="muted">No strong matches right now. Adding more skills to your profile or uploading a CV can help.</p>
+        <p className="muted">
+          No strong matches right now. Adding more skills to your profile or uploading a CV can help.
+        </p>
       )}
 
       {recommendations && recommendations.length > 0 && (
@@ -74,13 +83,18 @@ function RecommendedJobs() {
               <Link key={job._id} to={`/jobs/${job._id}`} className="card job-card">
                 <div>
                   <h3>{job.title}</h3>
-                  <div className="job-co">{job.company}{job.location && ` · ${job.location}`}</div>
+                  <div className="job-co">
+                    {job.company}
+                    {job.location && ` · ${job.location}`}
+                  </div>
                 </div>
                 <div className="job-meta">
                   <span className="pill good">{matchScore}% match</span>
                   {job.category && <span className="tag">{job.category}</span>}
                 </div>
-                <p className="muted" style={{ margin: 0 }}>{reason}</p>
+                <p className="muted" style={{ margin: 0 }}>
+                  {reason}
+                </p>
               </Link>
             ))}
           </div>
