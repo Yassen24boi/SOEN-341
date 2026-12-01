@@ -3,7 +3,7 @@
 ## Tool and setup
 We use **GitHub CodeQL** to scan the JavaScript code in `client` and `server`. It is free for public repositories and runs in GitHub Actions with no extra setup.
 
-- Workflow: `.github/workflows/codeql.yml`
+- Workflow: `.github/workflows/codeql.yml` (added in [PR #175](https://github.com/Yassen24boi/SOEN-341/pull/175), commits [eb5f9ff](https://github.com/Yassen24boi/SOEN-341/commit/eb5f9ff), [b3719dc](https://github.com/Yassen24boi/SOEN-341/commit/b3719dc), [a66c6d1](https://github.com/Yassen24boi/SOEN-341/commit/a66c6d1))
 - Language: `javascript-typescript`, query suite `security-extended` (the default suite found almost nothing on our code)
 - Runs on: every pull request into `develop` or `main`, every push to `develop` or `main`, and a weekly scan on Mondays
 - Results: Security and quality, then Code scanning
@@ -21,15 +21,15 @@ We use **GitHub CodeQL** to scan the JavaScript code in `client` and `server`. I
 | js/http-to-file-access | 1 | Medium |
 
 ## Fixes
-| Problem | Fix | Result |
-| --- | --- | --- |
-| 78 missing rate limiting alerts (every API route) | Added `express-rate-limit` in `server/server.js`: 300 requests per 15 minutes per IP on `/api`, 30 per 15 minutes on `/api/auth`. The limiter is skipped in tests. | 78 alerts closed |
-| NoSQL injection in login, register, resume and profile routes | The routes reject non-string `email`, `password`, `fullName`, `jobId` and profile text fields with a 400 before the query. This blocks operator objects such as `{"$ne": null}`. | 3 alerts closed, 1 dismissed (see below) |
-| Inefficient regex (ReDoS) in `profileValidation.js` | Removed the nested quantifier `([/\w .-]*)*` from `urlRegex`. It matches the same URLs, but a crafted input can no longer freeze the server. | Alert closed |
-| Logo upload could save any file extension (`js/http-to-file-access`) | Only `.png`, `.jpg`, `.jpeg`, `.gif` and `.webp` are accepted. Anything else returns 400. | Hardened, remaining alert dismissed |
+| Problem | Fix | Result | Issue | PR | Commits |
+| --- | --- | --- | --- | --- | --- |
+| 78 missing rate limiting alerts (every API route) | Added `express-rate-limit` in `server/server.js`: 300 requests per 15 minutes per IP on `/api`, 30 per 15 minutes on `/api/auth`. The limiter is skipped in tests. | 78 alerts closed | [#183](https://github.com/Yassen24boi/SOEN-341/issues/183) | [#177](https://github.com/Yassen24boi/SOEN-341/pull/177) | [e18a506](https://github.com/Yassen24boi/SOEN-341/commit/e18a506) |
+| NoSQL injection in login, register, resume and profile routes | The routes reject non-string `email`, `password`, `fullName`, `jobId` and profile text fields with a 400 before the query. This blocks operator objects such as `{"$ne": null}`. | 3 alerts closed, 1 dismissed (see below) | [#184](https://github.com/Yassen24boi/SOEN-341/issues/184) | [#176](https://github.com/Yassen24boi/SOEN-341/pull/176) | [85f3201](https://github.com/Yassen24boi/SOEN-341/commit/85f3201), [952880c](https://github.com/Yassen24boi/SOEN-341/commit/952880c) |
+| Inefficient regex (ReDoS) in `profileValidation.js` | Removed the nested quantifier `([/\w .-]*)*` from `urlRegex`. It matches the same URLs, but a crafted input can no longer freeze the server. | Alert closed | [#185](https://github.com/Yassen24boi/SOEN-341/issues/185) | [#178](https://github.com/Yassen24boi/SOEN-341/pull/178) | [7b94532](https://github.com/Yassen24boi/SOEN-341/commit/7b94532) |
+| Logo upload could save any file extension (`js/http-to-file-access`) | Only `.png`, `.jpg`, `.jpeg`, `.gif` and `.webp` are accepted. Anything else returns 400. | Hardened, remaining alert dismissed | [#186](https://github.com/Yassen24boi/SOEN-341/issues/186) | [#179](https://github.com/Yassen24boi/SOEN-341/pull/179) | [5646a6f](https://github.com/Yassen24boi/SOEN-341/commit/5646a6f) |
 
 ## Dismissed alerts
-These were reviewed and dismissed on GitHub with a written reason.
+These were reviewed and dismissed on GitHub with a written reason (tracked in issue [#187](https://github.com/Yassen24boi/SOEN-341/issues/187)).
 
 | Alert | File | Reason |
 | --- | --- | --- |
