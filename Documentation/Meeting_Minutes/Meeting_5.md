@@ -1,4 +1,4 @@
-## Sprint 3 Meeting Minutes – Development Progress Meeting
+# Team Meeting Minutes 
 
 **Date:** November 12, 2026  
 **Meeting Type:** Sprint 3 Progress Meeting  
