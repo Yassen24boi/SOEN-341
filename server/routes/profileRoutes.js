@@ -58,6 +58,10 @@ router.get('/', requireAuth, async (req, res) => {
 router.put('/', requireAuth, async (req, res) => {
   const { fullName, email, headline, location, phone, summary, skills, links, experience, education } = req.body
   const errors = {}
+  const textFields = [fullName, email, headline, location]
+  if (textFields.some((value) => value !== undefined && typeof value !== 'string')) {
+    return res.status(400).json({ message: 'fullName, email, headline and location must be text' })
+  }
 
   if (phone && !isValidPhone(phone)) errors.phone = 'Invalid phone number format'
   if (links) {
