@@ -2,7 +2,7 @@ name: CodeQL
 
 on:
   push:
-    branches: [develop, main]
+    branches: [develop, main, feature/us-44-static-analysis]
   pull_request:
     branches: [develop, main]
   schedule:
@@ -18,13 +18,14 @@ jobs:
       actions: read
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v4
         with:
           languages: javascript-typescript
           build-mode: none
+          queries: security-extended
 
       - name: Run CodeQL analysis
         uses: github/codeql-action/analyze@v4
