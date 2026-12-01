@@ -10,7 +10,7 @@ const ADDRESS_REGEX = new RegExp(
   `(?<![A-Za-z0-9])\\d{1,5}[ \\t]+(?:[A-Za-z0-9.'-]+(?:[ \\t]+[A-Za-z0-9.'-]+){0,5}[ \\t]+)?${STREET_SUFFIX}\\.?(?:[ \\t]*,[ \\t]*(?:Apt|Suite|Unit|#|Ste)\\.?[ \\t]*[A-Za-z0-9-]+|[ \\t]+(?:Apt|Suite|Unit|#|Ste)\\.?[ \\t]*[A-Za-z0-9-]+)?(?:[ \\t]*,[ \\t]*[A-Za-z0-9 .,'-]{2,50})?(?=$|[ \\t]*\\r?\\n)`,
   'gi'
 );
-const LABELED_NAME_REGEX = /^(?:full[ \t]*name|candidate[ \t]*name|name)[ \t]*[:\-][ \t]*([^\r\n]+)$/gim;
+const LABELED_NAME_REGEX = /^(?:full[ \t]*name|candidate[ \t]*name|name)[ \t]*[:-][ \t]*([^\r\n]+)$/gim;
 
 const SECTION_HEADINGS = new Set([
   'summary',
