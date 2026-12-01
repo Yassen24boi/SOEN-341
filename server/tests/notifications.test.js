@@ -26,7 +26,6 @@ const Job = require('../models/Job');
 const app = require('../server');
 
 const userId = new mongoose.Types.ObjectId().toString();
-const otherUserId = new mongoose.Types.ObjectId().toString();
 const notificationId = new mongoose.Types.ObjectId().toString();
 
 const token = jwt.sign( 

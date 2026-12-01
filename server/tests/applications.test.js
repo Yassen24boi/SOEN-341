@@ -170,11 +170,7 @@ describe('CareerConnect Job Application Tests', () => {
         let secondSeeker;
         let secondSeekerToken;
         let recruiterToken;
-        let otherRecruiter;
-        let otherRecruiterToken;
         let seekerApp;
-        let reviewJob;
-        let reviewApp;
         let statsSeeker;
         let statsToken;
         let activitySeeker;

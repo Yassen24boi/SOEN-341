@@ -78,6 +78,9 @@ jobs:
       - name: Install backend dependencies
         run: npm ci
 
+      - name: Lint Backend
+        run: npm run lint
+
       - name: Check database environment variable
         run: |
           node -e 'console.log("DATABASE_URL defined:", !!process.env.DATABASE_URL)'
