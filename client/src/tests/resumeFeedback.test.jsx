@@ -25,7 +25,9 @@ const TAILORED = {
 describe('Sprint 3-4: US-33 / US-36 - AI resume feedback panel (ResumeFeedback.jsx)', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    fetch.mockReset();
     localStorage.setItem('token', 'mock_jwt_token');
+    localStorage.setItem('careerconnect_ai_cv_consent_v1', 'true')
   });
 
   it('should ask the server for general feedback on this CV with the login token', async () => {
@@ -117,5 +119,81 @@ describe('Sprint 3-4: US-33 / US-36 - AI resume feedback panel (ResumeFeedback.j
 
     await waitFor(() => expect(listener).toHaveBeenCalled());
     window.removeEventListener('feedback-history-updated', listener);
+  });
+});
+
+describe('Sprint 4: US-39 - One-time AI consent notice & safe errors (Task 39.2, AT-39.2)', () => {
+  const CONSENT_KEY = 'careerconnect_ai_cv_consent_v1';
+
+  beforeEach(() => {
+    jest.clearAllMocks();
+    fetch.mockReset();
+    localStorage.setItem('token', 'mock_jwt_token');
+    localStorage.removeItem(CONSENT_KEY);
+  });
+
+  it('should show a one-time consent notice before first use and send request only after agreement (Task 39.2)', async () => {
+    fetch.mockResolvedValueOnce({ ok: true, json: async () => FEEDBACK });
+
+    render(<ResumeFeedback resumeId="cv123" />);
+    fireEvent.click(screen.getByRole('button', { name: 'Get AI feedback' }));
+
+    // Consent notice appears and blocks the API call until accepted
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    expect(screen.getByText(/Before Using AI CV Feedback/i)).toBeInTheDocument();
+    expect(screen.getByText(/Personal contact details such as your name/i)).toBeInTheDocument();
+    expect(fetch).not.toHaveBeenCalled();
+
+    // Button stays disabled until the user checks the agreement box
+    const agreeBtn = screen.getByRole('button', { name: /agree and continue/i });
+    expect(agreeBtn).toBeDisabled();
+
+    fireEvent.click(screen.getByRole('checkbox'));
+    expect(agreeBtn).toBeEnabled();
+
+    // Accepting closes the modal, persists consent, and fires the pending request
+    fireEvent.click(agreeBtn);
+    await screen.findByText('Clear education section');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(localStorage.getItem(CONSENT_KEY)).toBe('true');
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+
+  it('should close the consent modal without calling the API when the user cancels', () => {
+    render(<ResumeFeedback resumeId="cv123" />);
+    fireEvent.click(screen.getByRole('button', { name: 'Get AI feedback' }));
+
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(fetch).not.toHaveBeenCalled();
+    expect(localStorage.getItem(CONSENT_KEY)).toBeNull();
+  });
+
+  it('should not show the consent notice again after the user has already agreed', async () => {
+    localStorage.setItem(CONSENT_KEY, 'true');
+    fetch.mockResolvedValueOnce({ ok: true, json: async () => FEEDBACK });
+
+    render(<ResumeFeedback resumeId="cv123" />);
+    fireEvent.click(screen.getByRole('button', { name: 'Get AI feedback' }));
+
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    await screen.findByText('Clear education section');
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+
+  it('should show "Feedback is unavailable, try again later" when backend reports invalid JSON (AT-39.2)', async () => {
+    localStorage.setItem(CONSENT_KEY, 'true');
+    fetch.mockResolvedValueOnce({
+      ok: false,
+      status: 502,
+      json: async () => ({ message: 'Feedback is unavailable, try again later' })
+    });
+
+    render(<ResumeFeedback resumeId="cv123" />);
+    fireEvent.click(screen.getByRole('button', { name: 'Get AI feedback' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Feedback is unavailable, try again later');
   });
 });

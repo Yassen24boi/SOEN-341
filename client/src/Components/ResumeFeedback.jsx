@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react'
 import FeedbackResult from './FeedbackResult'
+import AiConsentModal from './AiConsentModal'
+import { useAiConsent } from './useAiConsent'
 
 const API = 'http://localhost:5000/api/resumes'
 const JOBS_API = 'http://localhost:5000/api/jobs'
@@ -14,6 +16,8 @@ function ResumeFeedback({ resumeId }) {
   const [jobSearch, setJobSearch] = useState('')
   const [jobOptions, setJobOptions] = useState([])
   const [jobId, setJobId] = useState('')
+
+  const {isModalOpen, runWithConsent, acceptConsent, cancelConsent} = useAiConsent()
 
   // Search open jobs 300 ms after the user stops typing
   useEffect(() => {
@@ -61,10 +65,16 @@ function ResumeFeedback({ resumeId }) {
     }
   }
 
+  function handleRequestFeedback() {
+    runWithConsent(() => {
+      getFeedback()
+    })
+  }
+
   return (
     <div style={{ marginTop: 15, borderTop: '1px solid #eee', paddingTop: 15, textAlign: 'left', display: 'grid', gap: 10 }}>
       <div className="field">
-        <label htmlFor={`job-search-${resumeId}`}>Tailor the feedback to a job (optional)</label>
+        <label htmlFor={`job-search-${resumeId}`} style={{color: 'rgba(0, 0, 0, 0.45)'}}>Tailor the feedback to a job (optional)</label>
         <input
           id={`job-search-${resumeId}`}
           type="text"
@@ -83,10 +93,16 @@ function ResumeFeedback({ resumeId }) {
       </div>
 
       <div>
-        <button type="button" className="btn primary" onClick={getFeedback} disabled={loading}>
+        <button type="button" className="btn primary" onClick={handleRequestFeedback} disabled={loading}>
           {loading ? 'Getting feedback...' : jobId ? 'Get AI feedback for this job' : feedback ? 'Get new AI feedback' : 'Get AI feedback'}
         </button>
       </div>
+
+      <AiConsentModal
+        isOpen={isModalOpen}
+        onAccept={acceptConsent}
+        onCancel={cancelConsent}
+      />
 
       {loading && (
         <p role="status" className="muted" style={{ margin: 0, fontSize: 13 }}>
