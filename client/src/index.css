@@ -1172,3 +1172,51 @@ input[type='file']::file-selector-button {
     grid-template-columns: 1fr;
   }
 }
+
+.page.wide {
+  max-width: 1240px;
+}
+
+.back-row {
+  margin-bottom: 20px;
+}
+
+.closed-note {
+  font-size: 14px;
+}
+
+.interview-notice {
+  text-align: left;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 540px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.split-side,
+.split-main {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.split-side .application-dashboard {
+  margin: 0;
+}
+
+.split-side .application-stat-tiles {
+  grid-template-columns: repeat(auto-fit, minmax(88px, 1fr));
+}
+
+.split-main .filter-row {
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+}
