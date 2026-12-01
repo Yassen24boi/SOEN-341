@@ -1,4 +1,4 @@
-*** PASTE THE FOLLOWING INTO A DOCUMENT TO KEEP FORMATING CONSISTENT***
+***liveconcordia-my.sharepoint.com/:w:/g/personal/j_kyrych_live_concordia_ca/IQALhJQRWPjBRITUlgLPd9KxAXN3jrRPiX4bW0Atv5XXuCA?e=a6OWe0***
 
 •	Task ID/Title: [Insert task description]
 •	Purpose of AI Use: [Insert purpose]
