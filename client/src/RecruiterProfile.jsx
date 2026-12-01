@@ -63,9 +63,12 @@ function RecruiterProfile() {
     const file = event.target.files?.[0] || null
     setLogoFile(file)
     setLogoPreview('')
-    if (file) {
+    if (file && file.type.startsWith('image/')) {
       const reader = new FileReader()
-      reader.onload = () => setLogoPreview(reader.result)
+      reader.onload = () => {
+        const result = String(reader.result)
+        if (result.startsWith('data:image/')) setLogoPreview(result)
+      }
       reader.readAsDataURL(file)
     }
     setMessage('')
