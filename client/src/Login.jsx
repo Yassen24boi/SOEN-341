@@ -27,14 +27,13 @@ function Login() {
             localStorage.setItem('role', data.user.role)
 
             // Task 4.4: Redirect based on profile status and role
-                        if (data.user.role === 'jobseeker' && !data.user.hasProfile) {
+            if (data.user.role === 'jobseeker' && !data.user.hasProfile) {
               navigate('/profile/edit')
             } else if (data.user.role === 'recruiter') {
               navigate('/recruiter')
             } else {
               navigate('/profile')
             }
-            
           } catch (err) {
             console.error(err)
             alert('could not reach the server')
