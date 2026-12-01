@@ -43,9 +43,10 @@ router.post('/:id/feedback', requireAuth, async (req, res) => {
     // Only look through the logged-in user's own CVs, so nobody can get feedback on someone else's
     const user = await User.findById(req.userId)
     const resumes = user ? user.resumes : []
-    const resume = req.params.id === 'default'
-      ? resumes.find((r) => r.isDefault) || resumes[0]
-      : resumes.find((r) => String(r._id) === req.params.id)
+    const resume =
+      req.params.id === 'default'
+        ? resumes.find((r) => r.isDefault) || resumes[0]
+        : resumes.find((r) => String(r._id) === req.params.id)
     if (!resume) {
       const message = req.params.id === 'default' ? 'Upload a CV to your profile first' : 'Resume not found'
       return res.status(404).json({ message })
@@ -80,7 +81,9 @@ router.post('/:id/feedback', requireAuth, async (req, res) => {
       knownNames: candidateName ? [candidateName] : []
     }
 
-    const feedback = job ? await getTailoredFeedback(text, job, undefined, redactionOptions) : await getResumeFeedback(text, undefined, redactionOptions)
+    const feedback = job
+      ? await getTailoredFeedback(text, job, undefined, redactionOptions)
+      : await getResumeFeedback(text, undefined, redactionOptions)
 
     // Task 36.4: save the result so the user can look back at it later
     const saved = await ResumeFeedback.create({
@@ -111,10 +114,9 @@ router.post('/:id/feedback', requireAuth, async (req, res) => {
         code: err?.code || err?.status || null
       })
     }
-    const message = err instanceof AIFeedbackError && err.message
-      ? err.message
-      : 'Feedback is unavailable, try again later'
-    res.status(503).json({ message})
+    const message =
+      err instanceof AIFeedbackError && err.message ? err.message : 'Feedback is unavailable, try again later'
+    res.status(503).json({ message })
   }
 })
 

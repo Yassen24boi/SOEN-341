@@ -60,10 +60,7 @@ router.put('/:jobId', async (req, res) => {
       return res.status(404).json({ message: 'Job not found' })
     }
 
-    if (
-      job.status !== 'open' ||
-      (job.deadline && job.deadline <= new Date())
-    ) {
+    if (job.status !== 'open' || (job.deadline && job.deadline <= new Date())) {
       return res.status(409).json({
         message: 'This job is no longer available to save'
       })

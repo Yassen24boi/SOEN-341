@@ -36,7 +36,7 @@ beforeEach(() => {
     const path = new URL(url).pathname
     const method = options.method || 'GET'
 
-    const respond = body => ({
+    const respond = (body) => ({
       ok: true,
       json: async () => JSON.parse(JSON.stringify(body))
     })
@@ -59,11 +59,17 @@ beforeEach(() => {
     }
 
     if (path === '/api/saved-jobs' && method === 'GET') {
-      return respond(saved ? [{
-        _id: 'saved-1',
-        job_id: job,
-        saved_at: '2026-11-29T11:00:00Z'
-      }] : [])
+      return respond(
+        saved
+          ? [
+              {
+                _id: 'saved-1',
+                job_id: job,
+                saved_at: '2026-11-29T11:00:00Z'
+              }
+            ]
+          : []
+      )
     }
 
     if (path === '/api/saved-jobs/job-1' && method === 'PUT') {
@@ -110,20 +116,14 @@ describe('US-48: Saved jobs UI', () => {
     fireEvent.click(bookmark)
 
     await waitFor(() => {
-      expect(
-        screen.getByRole('button', { name: 'Unsave Software Developer' })
-      ).toHaveAttribute('aria-pressed', 'true')
+      expect(screen.getByRole('button', { name: 'Unsave Software Developer' })).toHaveAttribute('aria-pressed', 'true')
     })
 
     fireEvent.click(screen.getByRole('link', { name: 'Open saved jobs' }))
 
-    expect(
-      await screen.findByRole('heading', { name: 'Saved Jobs' })
-    ).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Saved Jobs' })).toBeInTheDocument()
 
-    expect(
-      await screen.findByRole('heading', { name: 'Software Developer' })
-    ).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Software Developer' })).toBeInTheDocument()
   })
 
   test('saved bookmarks remain filled after remounting the job board', async () => {
@@ -131,9 +131,10 @@ describe('US-48: Saved jobs UI', () => {
 
     renderPages()
 
-    expect(
-      await screen.findByRole('button', { name: 'Unsave Software Developer' })
-    ).toHaveAttribute('aria-pressed', 'true')
+    expect(await screen.findByRole('button', { name: 'Unsave Software Developer' })).toHaveAttribute(
+      'aria-pressed',
+      'true'
+    )
   })
 
   test('a saved job can be removed from the Saved Jobs page', async () => {
@@ -147,13 +148,9 @@ describe('US-48: Saved jobs UI', () => {
 
     fireEvent.click(await screen.findByRole('button', { name: 'Unsave' }))
 
-    expect(
-      await screen.findByText('You haven’t saved any jobs yet.')
-    ).toBeInTheDocument()
+    expect(await screen.findByText('You haven’t saved any jobs yet.')).toBeInTheDocument()
 
-    expect(
-      screen.queryByRole('heading', { name: 'Software Developer' })
-    ).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Software Developer' })).not.toBeInTheDocument()
   })
 
   test('posting bookmark saves and unsaves the job', async () => {
@@ -174,9 +171,7 @@ describe('US-48: Saved jobs UI', () => {
     fireEvent.click(savedButton)
 
     await waitFor(() => {
-      expect(
-        screen.getByRole('button', { name: 'Save job' })
-      ).toHaveAttribute('aria-pressed', 'false')
+      expect(screen.getByRole('button', { name: 'Save job' })).toHaveAttribute('aria-pressed', 'false')
     })
   })
 
@@ -187,8 +182,6 @@ describe('US-48: Saved jobs UI', () => {
 
     await screen.findByRole('heading', { name: 'Software Developer' })
 
-    expect(
-      screen.queryByRole('button', { name: 'Save Software Developer' })
-    ).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Save Software Developer' })).not.toBeInTheDocument()
   })
 })

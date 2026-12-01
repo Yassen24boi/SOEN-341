@@ -4,7 +4,7 @@ const path = require('path')
 const User = require('../models/User')
 const Profile = require('../models/Profile')
 const requireAuth = require('../middleware/auth')
-const fs = require('fs');
+const fs = require('fs')
 const { isValidPhone, isValidUrl } = require('../utils/profileValidation')
 
 const router = express.Router()
@@ -36,7 +36,7 @@ const upload = multer({
 // Helper to format user + profile combined data including resume metadata
 const buildCombinedResponse = (user, profile) => {
   const userObj = user.toObject ? user.toObject() : user
-  const profileObj = profile && profile.toObject ? profile.toObject() : (profile || {})
+  const profileObj = profile && profile.toObject ? profile.toObject() : profile || {}
 
   return { ...userObj, ...profileObj }
 }
@@ -87,7 +87,7 @@ router.put('/', requireAuth, async (req, res) => {
       location,
       phone,
       summary,
-      skills: Array.isArray(skills) ? skills : (skills ? skills.split(',').map(s => s.trim()) : []),
+      skills: Array.isArray(skills) ? skills : skills ? skills.split(',').map((s) => s.trim()) : [],
       links: links || {},
       experience: experience || [],
       education: education || []
@@ -95,11 +95,7 @@ router.put('/', requireAuth, async (req, res) => {
 
     let profile = await Profile.findOne({ user_id: req.userId })
     if (profile) {
-      profile = await Profile.findOneAndUpdate(
-        { user_id: req.userId },
-        { $set: profileFields },
-        { new: true }
-      )
+      profile = await Profile.findOneAndUpdate({ user_id: req.userId }, { $set: profileFields }, { new: true })
     } else {
       profile = new Profile(profileFields)
       await profile.save()
@@ -116,7 +112,7 @@ router.put('/', requireAuth, async (req, res) => {
 router.post('/resume', requireAuth, upload.single('resumeFile'), async (req, res) => {
   try {
     if (!req.file) return res.status(400).json({ message: 'No file uploaded' })
-    
+
     const user = await User.findById(req.userId)
     const label = req.body.label || 'Software CV'
     const isFirstCV = user.resumes.length === 0
@@ -143,12 +139,12 @@ router.patch('/resume/:id/default', requireAuth, async (req, res) => {
     const user = await User.findById(req.userId)
     const resumeId = req.params.id
 
-    const resumeExists = user.resumes.some(r => r._id.toString() === resumeId)
+    const resumeExists = user.resumes.some((r) => r._id.toString() === resumeId)
     if (!resumeExists) return res.status(404).json({ message: 'Resume not found' })
 
     // Set all to false, then the target to true
-    user.resumes.forEach(r => {
-      r.isDefault = (r._id.toString() === resumeId)
+    user.resumes.forEach((r) => {
+      r.isDefault = r._id.toString() === resumeId
     })
 
     await user.save()
@@ -164,8 +160,8 @@ router.patch('/resume/:id/default', requireAuth, async (req, res) => {
 router.delete('/resume/:id', requireAuth, async (req, res) => {
   try {
     const user = await User.findById(req.userId)
-    const resumeIndex = user.resumes.findIndex(r => r._id.toString() === req.params.id)
-    
+    const resumeIndex = user.resumes.findIndex((r) => r._id.toString() === req.params.id)
+
     if (resumeIndex === -1) return res.status(404).json({ message: 'Resume not found' })
 
     const deletedCV = user.resumes[resumeIndex]
@@ -179,7 +175,7 @@ router.delete('/resume/:id', requireAuth, async (req, res) => {
     }
 
     await user.save()
-    
+
     // Cleanup file from server
     const filePath = path.join(__dirname, '..', 'uploads', deletedCV.filename)
     if (fs.existsSync(filePath)) fs.unlinkSync(filePath)
@@ -196,12 +192,12 @@ router.delete('/resume/:id', requireAuth, async (req, res) => {
 router.get('/resume/:filename', requireAuth, async (req, res) => {
   try {
     const user = await User.findById(req.userId)
-    const targetResume = user.resumes.find(r => r.filename === req.params.filename)
-    
+    const targetResume = user.resumes.find((r) => r.filename === req.params.filename)
+
     if (!targetResume) {
       return res.status(404).json({ message: 'Resume not found' })
     }
-    
+
     const filePath = path.join(__dirname, '..', 'uploads', targetResume.filename)
     const sanitizedName = user.fullName ? user.fullName.replace(/\s+/g, '_') : 'user'
     const ext = path.extname(targetResume.filename) || '.pdf'

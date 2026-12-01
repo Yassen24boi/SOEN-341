@@ -34,12 +34,13 @@ describe('Recruiter profile API', () => {
       })
     }
 
-    const makeUser = (name, role) => User.create({
-      fullName: name,
-      email: `recruiter-profile-${name.replace(/\s/g, '-')}-${RUN_ID}@example.com`,
-      password: 'password123',
-      role
-    })
+    const makeUser = (name, role) =>
+      User.create({
+        fullName: name,
+        email: `recruiter-profile-${name.replace(/\s/g, '-')}-${RUN_ID}@example.com`,
+        password: 'password123',
+        role
+      })
 
     ;[recruiter, otherRecruiter, jobSeeker] = await Promise.all([
       makeUser('Owner', 'recruiter'),
@@ -67,9 +68,7 @@ describe('Recruiter profile API', () => {
 
   it('requires authentication and recruiter role', async () => {
     const anonymous = await request(app).get('/api/recruiter/profile')
-    const jobSeekerResponse = await request(app)
-      .get('/api/recruiter/profile')
-      .set(auth(jobSeekerToken))
+    const jobSeekerResponse = await request(app).get('/api/recruiter/profile').set(auth(jobSeekerToken))
 
     expect(anonymous.statusCode).toBe(401)
     expect(jobSeekerResponse.statusCode).toBe(403)
@@ -78,13 +77,8 @@ describe('Recruiter profile API', () => {
   it('returns only the authenticated recruiter profile and allows the owner to edit it', async () => {
     await RecruiterProfile.create({ user_id: otherRecruiter._id, ...validProfile({ company_name: 'Other Company' }) })
 
-    const save = await request(app)
-      .put('/api/recruiter/profile')
-      .set(auth(recruiterToken))
-      .send(validProfile())
-    const ownProfile = await request(app)
-      .get('/api/recruiter/profile')
-      .set(auth(recruiterToken))
+    const save = await request(app).put('/api/recruiter/profile').set(auth(recruiterToken)).send(validProfile())
+    const ownProfile = await request(app).get('/api/recruiter/profile').set(auth(recruiterToken))
 
     expect(save.statusCode).toBe(200)
     expect(save.body.company_name).toBe('Example Company')
@@ -142,10 +136,7 @@ describe('Recruiter profile API', () => {
   })
 
   it('uses the saved company name on new jobs and includes the company card data in job details', async () => {
-    await request(app)
-      .put('/api/recruiter/profile')
-      .set(auth(recruiterToken))
-      .send(validProfile())
+    await request(app).put('/api/recruiter/profile').set(auth(recruiterToken)).send(validProfile())
 
     const created = await request(app)
       .post('/api/jobs')

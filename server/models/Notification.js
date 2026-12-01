@@ -10,13 +10,13 @@ const notificationSchema = new mongoose.Schema(
     type: {
       type: String,
       enum: [
-  'application_status',
-  'new_application',
-  'interview_invitation',
-  'candidate_withdrew',
-  'interview_reminder',
-  'posting_deadline'
-    ],
+        'application_status',
+        'new_application',
+        'interview_invitation',
+        'candidate_withdrew',
+        'interview_reminder',
+        'posting_deadline'
+      ],
       required: true
     },
     message: {
@@ -34,7 +34,7 @@ const notificationSchema = new mongoose.Schema(
       ref: 'Job',
       default: null
     },
-    reminderKey:{
+    reminderKey: {
       type: String,
       default: null
     },
@@ -50,8 +50,9 @@ const notificationSchema = new mongoose.Schema(
 notificationSchema.index({ recipient: 1, createdAt: -1 })
 notificationSchema.index({ recipient: 1, readAt: 1 })
 
-notificationSchema.index({ reminderKey: 1 },
-  {unique: true, partialFilterExpression: { reminderKey: { $type: 'string' } }}
+notificationSchema.index(
+  { reminderKey: 1 },
+  { unique: true, partialFilterExpression: { reminderKey: { $type: 'string' } } }
 )
 
 module.exports = mongoose.model('Notification', notificationSchema)

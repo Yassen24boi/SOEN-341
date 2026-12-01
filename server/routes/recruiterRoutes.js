@@ -27,13 +27,7 @@ const logoUpload = multer({
   }
 })
 
-const profileFields = [
-  'job_title',
-  'company_name',
-  'company_website',
-  'company_size',
-  'company_description'
-]
+const profileFields = ['job_title', 'company_name', 'company_website', 'company_size', 'company_description']
 const responseFields = [...profileFields, 'logo_path']
 
 function handleLogoUpload(req, res, next) {
@@ -119,16 +113,18 @@ router.put('/profile', requireAuth, requireRecruiter, handleLogoUpload, async (r
 
     if (newLogoPath && currentProfile?.logo_path) {
       const oldLogoFile = localLogoPath(currentProfile.logo_path)
-      if (oldLogoFile) await fs.unlink(oldLogoFile).catch((err) => {
-        if (err.code !== 'ENOENT') console.error('Could not remove previous company logo:', err.message)
-      })
+      if (oldLogoFile)
+        await fs.unlink(oldLogoFile).catch((err) => {
+          if (err.code !== 'ENOENT') console.error('Could not remove previous company logo:', err.message)
+        })
     }
 
     res.json(profile)
   } catch (err) {
     if (newLogoPath) {
       await fs.unlink(path.join(uploadDirectory, path.basename(newLogoPath))).catch((cleanupError) => {
-        if (cleanupError.code !== 'ENOENT') console.error('Could not remove unsaved company logo:', cleanupError.message)
+        if (cleanupError.code !== 'ENOENT')
+          console.error('Could not remove unsaved company logo:', cleanupError.message)
       })
     }
     console.error('Could not save recruiter profile:', err.message)

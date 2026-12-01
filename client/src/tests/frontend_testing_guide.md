@@ -38,23 +38,26 @@ Ensure your `client/package.json` file has the following scripts configured in t
 You can run the tests using the following commands from inside the `client` folder:
 
 **Run all tests once:**
+
 ```bash
 npm test
 ```
 
 **Run tests in Watch Mode (Recommended for active development):**
+
 ```bash
 npm run test:watch
 ```
-*Watch mode will keep the test runner open in your terminal and automatically re-run the tests whenever you save a change to a `.jsx` or `.test.jsx` file.*
+
+_Watch mode will keep the test runner open in your terminal and automatically re-run the tests whenever you save a change to a `.jsx` or `.test.jsx` file._
 
 ## Test Structure
 
-All automated UI acceptance tests are located in the `src/__tests__/` directory. 
+All automated UI acceptance tests are located in the `src/__tests__/` directory.
 
-*   **`UI.test.jsx`**: Contains the full test suite covering user stories for:
-    *   **US-01:** Register (Success & Error handling)
-    *   **US-02:** Login / Logout (Authentication routing)
-    *   **US-04 & US-05:** Create/Edit Profile (Form population & validation)
-    *   **US-06:** View Full Profile (Empty states & populated states)
-    *   **US-03 & US-07:** Multiple CV Management (File defaulting & deletion logic)
+- **`UI.test.jsx`**: Contains the full test suite covering user stories for:
+  - **US-01:** Register (Success & Error handling)
+  - **US-02:** Login / Logout (Authentication routing)
+  - **US-04 & US-05:** Create/Edit Profile (Form population & validation)
+  - **US-06:** View Full Profile (Empty states & populated states)
+  - **US-03 & US-07:** Multiple CV Management (File defaulting & deletion logic)

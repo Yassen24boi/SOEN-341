@@ -8,7 +8,7 @@ const interviewSchema = new mongoose.Schema(
     scheduledAt: { type: Date, required: true },
     locationOrLink: { type: String, required: true, trim: true },
     message: { type: String, default: '', trim: true },
-    reminder_sent: { type: Boolean, default: false },
+    reminder_sent: { type: Boolean, default: false }
   },
   { timestamps: true }
 )

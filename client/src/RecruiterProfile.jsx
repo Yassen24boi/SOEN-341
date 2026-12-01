@@ -115,7 +115,12 @@ function RecruiterProfile() {
     }
   }
 
-  if (loading) return <div className="page"><p className="muted">Loading company profile...</p></div>
+  if (loading)
+    return (
+      <div className="page">
+        <p className="muted">Loading company profile...</p>
+      </div>
+    )
 
   return (
     <div className="page">
@@ -131,7 +136,9 @@ function RecruiterProfile() {
           <input id="job_title" name="job_title" value={profile.job_title} onChange={handleChange} />
         </div>
         <div className="field">
-          <label htmlFor="company_name">Company name <span aria-hidden="true">*</span></label>
+          <label htmlFor="company_name">
+            Company name <span aria-hidden="true">*</span>
+          </label>
           <input
             id="company_name"
             name="company_name"
@@ -141,7 +148,11 @@ function RecruiterProfile() {
             aria-describedby={errors.company_name ? 'company_name-error' : undefined}
             required
           />
-          {errors.company_name && <span id="company_name-error" className="error">{errors.company_name}</span>}
+          {errors.company_name && (
+            <span id="company_name-error" className="error">
+              {errors.company_name}
+            </span>
+          )}
         </div>
         <div className="field">
           <label htmlFor="company_website">Company website</label>
@@ -156,7 +167,11 @@ function RecruiterProfile() {
             aria-invalid={Boolean(errors.company_website)}
             aria-describedby={errors.company_website ? 'company_website-error' : undefined}
           />
-          {errors.company_website && <span id="company_website-error" className="error">{errors.company_website}</span>}
+          {errors.company_website && (
+            <span id="company_website-error" className="error">
+              {errors.company_website}
+            </span>
+          )}
         </div>
         <div className="field">
           <label htmlFor="company_size">Company size</label>
@@ -201,7 +216,11 @@ function RecruiterProfile() {
         </button>
       </form>
 
-      {message && <p className="notice" role="status">{message}</p>}
+      {message && (
+        <p className="notice" role="status">
+          {message}
+        </p>
+      )}
 
       <h2>Public company card preview</h2>
       <CompanyCard profile={profile} companyName={profile.company_name} />

@@ -52,7 +52,6 @@ function visibleJobsFilter() {
   }
 }
 
-
 // Returns the logged-in user's id if a valid token was sent, otherwise null.
 // Unlike requireAuth, it never blocks the request: logged-out visitors can still see the page.
 function getOptionalUserId(req) {
@@ -64,7 +63,6 @@ function getOptionalUserId(req) {
     return null
   }
 }
-
 
 async function requireRecruiter(req, res, next) {
   try {
@@ -134,7 +132,6 @@ router.get('/filters', async (req, res) => {
     res.status(500).json({ message: 'Could not load filters' })
   }
 })
-
 
 // US-34 / US-37: GET /api/jobs/recommended - the 5 open jobs that best match the logged-in user's profile and CV.
 // This must stay above GET /:id, otherwise "recommended" would be treated as a job id.
@@ -281,7 +278,17 @@ router.post('/', requireAuth, requireRecruiter, async (req, res) => {
     if (deadline.error) return res.status(400).json({ message: deadline.error })
     const extras = readExtras(req.body)
     if (extras.error) return res.status(400).json({ message: extras.error })
-    const job = await Job.create({ recruiter: req.userId, title, company: postingCompany, location, type, description, ...salary.values, ...deadline.values, ...extras.values })
+    const job = await Job.create({
+      recruiter: req.userId,
+      title,
+      company: postingCompany,
+      location,
+      type,
+      description,
+      ...salary.values,
+      ...deadline.values,
+      ...extras.values
+    })
     res.status(201).json(job)
   } catch (err) {
     res.status(500).json({ message: 'Could not create posting' })
@@ -304,11 +311,13 @@ router.get('/mine', requireAuth, requireRecruiter, async (req, res) => {
       const key = String(c._id.job)
       statusMap[key] = { ...(statusMap[key] || {}), [c._id.status]: c.count }
     })
-    res.json(jobs.map((j) => ({
-      ...j,
-      applicationCount: countMap[String(j._id)] || 0,
-      statusCounts: statusMap[String(j._id)] || {}
-    })))
+    res.json(
+      jobs.map((j) => ({
+        ...j,
+        applicationCount: countMap[String(j._id)] || 0,
+        statusCounts: statusMap[String(j._id)] || {}
+      }))
+    )
   } catch (err) {
     res.status(500).json({ message: 'Could not load postings' })
   }
@@ -317,7 +326,8 @@ router.get('/mine', requireAuth, requireRecruiter, async (req, res) => {
 router.post('/:id/apply', requireAuth, upload.single('coverLetterFile'), async (req, res) => {
   try {
     const job = await Job.findById(req.params.id)
-    if (!job || job.status !== 'open' || (job.deadline && job.deadline <= new Date())) return res.status(404).json({ message: 'Job not available' })
+    if (!job || job.status !== 'open' || (job.deadline && job.deadline <= new Date()))
+      return res.status(404).json({ message: 'Job not available' })
 
     const { resumeFilename } = req.body
     const coverLetterFilename = req.file ? req.file.filename : null
@@ -327,10 +337,15 @@ router.post('/:id/apply', requireAuth, upload.single('coverLetterFile'), async (
       applicant: req.userId,
       resumeFilename: resumeFilename || null,
       coverLetterFilename: coverLetterFilename
-
     })
     try {
-      await Notification.create({ recipient: job.recruiter, type: 'new_application', message: `A new candidate applied to your "${job.title}" posting.`, application: app._id, job: job._id })
+      await Notification.create({
+        recipient: job.recruiter,
+        type: 'new_application',
+        message: `A new candidate applied to your "${job.title}" posting.`,
+        application: app._id,
+        job: job._id
+      })
     } catch (notificationError) {
       console.error('Could not create recruiter notification:', notificationError)
     }
@@ -342,7 +357,7 @@ router.post('/:id/apply', requireAuth, upload.single('coverLetterFile'), async (
       jobTitle: populatedApp.job.title,
       createdAt: populatedApp.createdAt,
       status: populatedApp.status,
-      resumeFilename: populatedApp.resumeFilename,
+      resumeFilename: populatedApp.resumeFilename
     })
   } catch (err) {
     if (err.code === 11000) return res.status(409).json({ message: 'Already applied' })
@@ -394,9 +409,7 @@ router.get('/:id', async (req, res) => {
     }
 
     const userId = getOptionalUserId(req)
-    const alreadyApplied = userId
-      ? Boolean(await Application.exists({ job: job._id, applicant: userId }))
-      : false
+    const alreadyApplied = userId ? Boolean(await Application.exists({ job: job._id, applicant: userId })) : false
     const companyProfile = await RecruiterProfile.findOne({ user_id: job.recruiter })
       .select('job_title company_name company_website company_size company_description logo_path')
       .lean()

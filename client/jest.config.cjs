@@ -1,4 +1,4 @@
 module.exports = {
   testEnvironment: 'jsdom',
-  setupFiles: ['<rootDir>/jest.setup.js'],
-};
+  setupFiles: ['<rootDir>/jest.setup.js']
+}

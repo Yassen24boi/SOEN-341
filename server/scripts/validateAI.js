@@ -39,7 +39,10 @@ async function validateCv(file) {
 
   // AT-38.2: no text means the user is told we couldn't read it, and the AI is never called
   if (!text) {
-    lines.push("No text could be read, so the app answers \"We couldn't read text from this CV\" and does not call the AI. **Pass (AT-38.2).**", '')
+    lines.push(
+      'No text could be read, so the app answers "We couldn\'t read text from this CV" and does not call the AI. **Pass (AT-38.2).**',
+      ''
+    )
     row.general = row.tailored = row.matching = 'No text: correctly rejected'
     return { lines, row }
   }
@@ -54,8 +57,17 @@ async function validateCv(file) {
     row.unsupported += unsupported.length
     row.flagged += g.flagged.length
     row.general = `${g.strengths.length} strengths, ${g.weaknesses.length} weaknesses, ${g.suggestions.length} suggestions (${general.seconds}s)`
-    lines.push(`**General feedback** (${general.seconds}s)`, '- Strengths:', list(g.strengths), '- Weaknesses:', list(g.weaknesses),
-      '- Suggestions:', list(g.suggestions), `- Removed by the grounding check: ${g.flagged.length ? g.flagged.join(' | ') : 'nothing'}`, '')
+    lines.push(
+      `**General feedback** (${general.seconds}s)`,
+      '- Strengths:',
+      list(g.strengths),
+      '- Weaknesses:',
+      list(g.weaknesses),
+      '- Suggestions:',
+      list(g.suggestions),
+      `- Removed by the grounding check: ${g.flagged.length ? g.flagged.join(' | ') : 'nothing'}`,
+      ''
+    )
   }
 
   const tailored = await timed(() => getTailoredFeedback(text, TAILOR_JOB))
@@ -68,9 +80,17 @@ async function validateCv(file) {
     row.unsupported += unsupported.length
     row.flagged += t.flagged.length
     row.tailored = `${t.matchedSkills.length} matched, ${t.missingSkills.length} missing (${tailored.seconds}s)`
-    lines.push(`**Tailored to "${TAILOR_JOB.title}"** (${tailored.seconds}s)`, '- Skills the CV shows:', list(t.matchedSkills),
-      '- Missing skills:', list(t.missingSkills), '- Suggestions:', list(t.suggestions),
-      `- Removed by the grounding check: ${t.flagged.length ? t.flagged.join(' | ') : 'nothing'}`, '')
+    lines.push(
+      `**Tailored to "${TAILOR_JOB.title}"** (${tailored.seconds}s)`,
+      '- Skills the CV shows:',
+      list(t.matchedSkills),
+      '- Missing skills:',
+      list(t.missingSkills),
+      '- Suggestions:',
+      list(t.suggestions),
+      `- Removed by the grounding check: ${t.flagged.length ? t.flagged.join(' | ') : 'nothing'}`,
+      ''
+    )
   }
 
   const summary = buildProfileSummary(null, text)
@@ -82,8 +102,16 @@ async function validateCv(file) {
     const recs = matching.result
     row.flagged += recs.filter((r) => r.flagged).length
     row.matching = recs.length ? recs.map((r) => `${r.job.title} ${r.matchScore}%`).join(', ') : 'No strong matches'
-    lines.push(`**Job matching** (${matching.seconds}s)`,
-      list(recs.map((r) => `${r.job.title}: ${r.matchScore}%. ${r.reason}${r.flagged ? ` (reason replaced, it named: ${r.flagged.join(', ')})` : ''}`)), '')
+    lines.push(
+      `**Job matching** (${matching.seconds}s)`,
+      list(
+        recs.map(
+          (r) =>
+            `${r.job.title}: ${r.matchScore}%. ${r.reason}${r.flagged ? ` (reason replaced, it named: ${r.flagged.join(', ')})` : ''}`
+        )
+      ),
+      ''
+    )
   }
   return { lines, row }
 }
@@ -110,7 +138,9 @@ async function main() {
     '',
     '| CV | General feedback | Tailored feedback | Job matching | Unsupported skills | Removed |',
     '|---|---|---|---|---|---|',
-    ...rows.map((r) => `| ${r.file} | ${r.general} | ${r.tailored} | ${r.matching} | ${r.unsupported} | ${r.flagged} |`),
+    ...rows.map(
+      (r) => `| ${r.file} | ${r.general} | ${r.tailored} | ${r.matching} | ${r.unsupported} | ${r.flagged} |`
+    ),
     '',
     '## Manual review',
     '',
@@ -128,7 +158,9 @@ async function main() {
   fs.writeFileSync(REPORT, report + '\n')
   console.log(`\nReport written to ${REPORT}`)
   const unsupported = rows.reduce((sum, r) => sum + r.unsupported, 0)
-  console.log(unsupported === 0 ? 'No unsupported skills in any output.' : `WARNING: ${unsupported} unsupported skills found.`)
+  console.log(
+    unsupported === 0 ? 'No unsupported skills in any output.' : `WARNING: ${unsupported} unsupported skills found.`
+  )
 }
 
 main().catch((err) => {

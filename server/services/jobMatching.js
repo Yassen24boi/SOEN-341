@@ -9,7 +9,30 @@ const MAX_CV_CHARS = 8000
 // US-37: matches below this score are not shown, so users never see "0% match" jobs
 const MIN_MATCH_SCORE = 40
 // Common words that say nothing about whether a job fits, ignored when comparing a profile with jobs
-const COMMON_WORDS = new Set(['and', 'the', 'for', 'with', 'you', 'are', 'our', 'your', 'will', 'have', 'from', 'this', 'that', 'who', 'job', 'role', 'work', 'team', 'skills', 'experience', 'candidate', 'looking'])
+const COMMON_WORDS = new Set([
+  'and',
+  'the',
+  'for',
+  'with',
+  'you',
+  'are',
+  'our',
+  'your',
+  'will',
+  'have',
+  'from',
+  'this',
+  'that',
+  'who',
+  'job',
+  'role',
+  'work',
+  'team',
+  'skills',
+  'experience',
+  'candidate',
+  'looking'
+])
 
 // The shape the AI must answer in: a list of jobs (by their number in our list) with a score and a reason
 const MATCH_SCHEMA = {
@@ -71,18 +94,22 @@ function wordsIn(text) {
 // US-38: jobs that share no words at all are left out, so a nearly empty profile isn't given made-up matches.
 function preselectJobs(profileSummary, jobs, limit) {
   const profileWords = wordsIn(profileSummary)
-  return jobs
-    .map((job, position) => {
-      const jobWords = wordsIn(`${job.title} ${job.category || ''} ${job.requirements || ''} ${job.description || ''}`)
-      let overlap = 0
-      for (const word of jobWords) if (profileWords.has(word)) overlap++
-      return { job, overlap, position }
-    })
-    .filter(({ overlap }) => overlap > 0)
-    // Most shared words first; for a tie, keep the original order (newest first)
-    .sort((x, y) => y.overlap - x.overlap || x.position - y.position)
-    .slice(0, limit)
-    .map(({ job }) => job)
+  return (
+    jobs
+      .map((job, position) => {
+        const jobWords = wordsIn(
+          `${job.title} ${job.category || ''} ${job.requirements || ''} ${job.description || ''}`
+        )
+        let overlap = 0
+        for (const word of jobWords) if (profileWords.has(word)) overlap++
+        return { job, overlap, position }
+      })
+      .filter(({ overlap }) => overlap > 0)
+      // Most shared words first; for a tie, keep the original order (newest first)
+      .sort((x, y) => y.overlap - x.overlap || x.position - y.position)
+      .slice(0, limit)
+      .map(({ job }) => job)
+  )
 }
 
 // One short line per job, numbered from 1, so the AI can refer to jobs by number

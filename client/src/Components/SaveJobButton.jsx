@@ -31,7 +31,7 @@ function SaveJobButton({ jobId }) {
         }
 
         if (!controller.signal.aborted) {
-          setSaved(data.some(item => item.job_id?._id === jobId))
+          setSaved(data.some((item) => item.job_id?._id === jobId))
           setReady(true)
         }
       } catch (err) {
@@ -104,13 +104,7 @@ function SaveJobButton({ jobId }) {
           <path d="M6 3h12v18l-6-4-6 4V3Z" />
         </svg>
 
-        {loading
-          ? 'Loading...'
-          : updating
-            ? 'Updating...'
-            : saved
-              ? 'Saved — Unsave'
-              : 'Save job'}
+        {loading ? 'Loading...' : updating ? 'Updating...' : saved ? 'Saved — Unsave' : 'Save job'}
       </button>
 
       {error && <p role="alert">{error}</p>}

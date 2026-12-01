@@ -16,7 +16,9 @@ function salaryText(job) {
 
 // "12 Applied · 3 Interview"
 function statusSummary(job) {
-  return Object.entries(job.statusCounts || {}).map(([status, n]) => `${n} ${status}`).join(' · ')
+  return Object.entries(job.statusCounts || {})
+    .map(([status, n]) => `${n} ${status}`)
+    .join(' · ')
 }
 
 function RecruiterHome() {
@@ -34,29 +36,29 @@ function RecruiterHome() {
   const [appSort, setAppSort] = useState('newest')
   const [appFrom, setAppFrom] = useState('')
   const [appTo, setAppTo] = useState('')
-    // US-30: which application's interview form is open
+  // US-30: which application's interview form is open
   const [interviewFor, setInterviewFor] = useState(null)
 
   async function loadApplications(jobId, filters) {
-      const params = new URLSearchParams()
-      if (filters.status) params.set('status', filters.status)
-      if (filters.sort) params.set('sort', filters.sort)
-      if (filters.from) params.set('from', filters.from)
-      if (filters.to) params.set('to', filters.to)
-      const res = await fetch(`${API}/${jobId}/applications?${params}`, { headers })
-      const data = await res.json()
-      if (!res.ok) return setMessage(data.message || 'Could not load applications')
-      setApplications(data)
-      setApplicationsFor(jobId)
-    }
+    const params = new URLSearchParams()
+    if (filters.status) params.set('status', filters.status)
+    if (filters.sort) params.set('sort', filters.sort)
+    if (filters.from) params.set('from', filters.from)
+    if (filters.to) params.set('to', filters.to)
+    const res = await fetch(`${API}/${jobId}/applications?${params}`, { headers })
+    const data = await res.json()
+    if (!res.ok) return setMessage(data.message || 'Could not load applications')
+    setApplications(data)
+    setApplicationsFor(jobId)
+  }
 
   async function loadJobs() {
-      const res = await fetch(`${API}/mine`, { headers })
-      if (res.status === 401) return navigate('/login')
-      const data = await res.json()
-      if (!res.ok) return setMessage(data.message || 'Could not load postings')
-      setJobs(data)
-    } 
+    const res = await fetch(`${API}/mine`, { headers })
+    if (res.status === 401) return navigate('/login')
+    const data = await res.json()
+    if (!res.ok) return setMessage(data.message || 'Could not load postings')
+    setJobs(data)
+  }
 
   useEffect(() => {
     if (!token) {
@@ -67,11 +69,11 @@ function RecruiterHome() {
     async function init() {
       await loadJobs()
       if (location.state?.openJobId) {
-        await loadApplications(location.state.openJobId, {status: '', sort: 'newest', from: '', to: ''})
+        await loadApplications(location.state.openJobId, { status: '', sort: 'newest', from: '', to: '' })
       }
     }
 
-    init() 
+    init()
     // eslint-disable-next-line
   }, [])
 
@@ -115,17 +117,17 @@ function RecruiterHome() {
   }
 
   const ALLOWED_RECRUITER_TRANSITIONS = {
-      Applied: ['Under Review', 'Interview', 'Rejected'],
-      'Under Review': ['Interview', 'Offered', 'Rejected'],
-      Interview: ['Offered', 'Rejected'],
-      Offered: [],
-      Rejected: [],
-      Withdrawn: []
-    };
+    Applied: ['Under Review', 'Interview', 'Rejected'],
+    'Under Review': ['Interview', 'Offered', 'Rejected'],
+    Interview: ['Offered', 'Rejected'],
+    Offered: [],
+    Rejected: [],
+    Withdrawn: []
+  }
 
-  function handleApplicationStatusSelect(app, nextStatus){
+  function handleApplicationStatusSelect(app, nextStatus) {
     const currentStatus = app.status || 'Applied'
-    if(nextStatus === currentStatus) return
+    if (nextStatus === currentStatus) return
 
     if (currentStatus === 'Withdrawn') {
       alert('Cannot change the status o a withdrawn application.')
@@ -144,8 +146,8 @@ function RecruiterHome() {
     )
     if (!confirmed) return
 
-    if(nextStatus === 'Interview') {
-      if(currentStatus === 'Offered' || currentStatus === 'Rejected' || currentStatus === 'Withdrawn'){
+    if (nextStatus === 'Interview') {
+      if (currentStatus === 'Offered' || currentStatus === 'Rejected' || currentStatus === 'Withdrawn') {
         alert(`Cannot move an application from ${currentStatus} to Interview`)
         return
       }
@@ -169,11 +171,8 @@ function RecruiterHome() {
         return
       }
 
-      setApplications((prev) =>
-        prev.map((app) => (app._id === appId ? { ...app, status: newStatus } : app))
-      )
+      setApplications((prev) => prev.map((app) => (app._id === appId ? { ...app, status: newStatus } : app)))
       loadJobs()
-
     } catch (err) {
       console.error(err)
       alert('Error updating status')
@@ -193,24 +192,49 @@ function RecruiterHome() {
 
       {/* Summary tiles */}
       <div className="facts" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))' }}>
-        <div><small>Postings</small><b style={{ fontSize: 28 }}>{activeJobs.length}</b></div>
-        <div><small>Open</small><b style={{ fontSize: 28 }}>{openCount}</b></div>
-        <div><small>Applications</small><b style={{ fontSize: 28 }}>{totalApps}</b></div>
+        <div>
+          <small>Postings</small>
+          <b style={{ fontSize: 28 }}>{activeJobs.length}</b>
+        </div>
+        <div>
+          <small>Open</small>
+          <b style={{ fontSize: 28 }}>{openCount}</b>
+        </div>
+        <div>
+          <small>Applications</small>
+          <b style={{ fontSize: 28 }}>{totalApps}</b>
+        </div>
       </div>
 
-      {message && <p className="notice" role="status">{message}</p>}
+      {message && (
+        <p className="notice" role="status">
+          {message}
+        </p>
+      )}
 
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+      <div
+        style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}
+      >
         <h2 style={{ margin: 0 }}>My postings</h2>
         {jobs.length > 0 && (
-          <button type="button" className="btn primary small" onClick={startCreate}>Create posting</button>
+          <button type="button" className="btn primary small" onClick={startCreate}>
+            Create posting
+          </button>
         )}
       </div>
       <div className="posting-actions" style={{ margin: '12px 0' }}>
-        <button type="button" className={`btn small ${tab === 'active' ? 'primary' : ''}`} onClick={() => setTab('active')}>
+        <button
+          type="button"
+          className={`btn small ${tab === 'active' ? 'primary' : ''}`}
+          onClick={() => setTab('active')}
+        >
           Active ({activeJobs.length})
         </button>
-        <button type="button" className={`btn small ${tab === 'archived' ? 'primary' : ''}`} onClick={() => setTab('archived')}>
+        <button
+          type="button"
+          className={`btn small ${tab === 'archived' ? 'primary' : ''}`}
+          onClick={() => setTab('archived')}
+        >
           Archived ({archivedJobs.length})
         </button>
       </div>
@@ -218,7 +242,9 @@ function RecruiterHome() {
         <div className="card" style={{ padding: 28, textAlign: 'center' }}>
           <p className="muted">{tab === 'archived' ? 'No archived postings.' : 'No postings yet.'}</p>
           {tab === 'active' && (
-            <button type="button" className="btn primary" style={{ marginTop: 12 }} onClick={startCreate}>Create posting</button>
+            <button type="button" className="btn primary" style={{ marginTop: 12 }} onClick={startCreate}>
+              Create posting
+            </button>
           )}
         </div>
       )}
@@ -227,25 +253,50 @@ function RecruiterHome() {
           <div className="posting-head">
             <div>
               <h3>{job.title}</h3>
-              <div className="job-co">{job.company}{job.location && ` · ${job.location}`}</div>
+              <div className="job-co">
+                {job.company}
+                {job.location && ` · ${job.location}`}
+              </div>
             </div>
             <div className="job-meta">
-              <span className={`pill ${job.status === 'open' ? 'good' : 'plain'}`}>{job.status === 'open' ? 'Open' : job.status === 'archived' ? 'Archived' : 'Closed'}</span>
+              <span className={`pill ${job.status === 'open' ? 'good' : 'plain'}`}>
+                {job.status === 'open' ? 'Open' : job.status === 'archived' ? 'Archived' : 'Closed'}
+              </span>
               <span className="tag">{job.type}</span>
               {salaryText(job) && <span className="tag">{salaryText(job)}</span>}
               {job.deadline && <span className="tag">Apply before {new Date(job.deadline).toLocaleDateString()}</span>}
-              <span>{job.applicationCount} application{job.applicationCount === 1 ? '' : 's'}</span>
+              <span>
+                {job.applicationCount} application{job.applicationCount === 1 ? '' : 's'}
+              </span>
               {statusSummary(job) && <span>{statusSummary(job)}</span>}
             </div>
           </div>
           <div className="posting-actions">
-            {job.status !== 'archived' && <button className="btn small" onClick={() => startEdit(job)}>Edit</button>}
-            {job.status !== 'archived' && <button className="btn small" onClick={() => toggleStatus(job)}>{job.status === 'open' ? 'Close' : 'Reopen'}</button>}
-            <button className="btn small" onClick={() => viewApplications(job)}>View applications</button>
-            {job.status === 'archived'
-              ? <button className="btn small" onClick={() => archiveOrRestore(job, 'restore')}>Restore</button>
-              : <button className="btn small" onClick={() => archiveOrRestore(job, 'archive')}>Archive</button>}
-            <button className="btn small danger" onClick={() => deleteJob(job)}>Delete</button>
+            {job.status !== 'archived' && (
+              <button className="btn small" onClick={() => startEdit(job)}>
+                Edit
+              </button>
+            )}
+            {job.status !== 'archived' && (
+              <button className="btn small" onClick={() => toggleStatus(job)}>
+                {job.status === 'open' ? 'Close' : 'Reopen'}
+              </button>
+            )}
+            <button className="btn small" onClick={() => viewApplications(job)}>
+              View applications
+            </button>
+            {job.status === 'archived' ? (
+              <button className="btn small" onClick={() => archiveOrRestore(job, 'restore')}>
+                Restore
+              </button>
+            ) : (
+              <button className="btn small" onClick={() => archiveOrRestore(job, 'archive')}>
+                Archive
+              </button>
+            )}
+            <button className="btn small danger" onClick={() => deleteJob(job)}>
+              Delete
+            </button>
           </div>
 
           {applicationsFor === job._id && (
@@ -295,15 +346,17 @@ function RecruiterHome() {
                 </select>
               </div>
               {applications.length === 0 && (
-                <p className="muted">{(appStatus || appFrom || appTo) ? 'No applications match this filter.' : 'No applications yet.'}</p>
+                <p className="muted">
+                  {appStatus || appFrom || appTo ? 'No applications match this filter.' : 'No applications yet.'}
+                </p>
               )}
               {applications.map((a) => {
                 const openApplication = () =>
                   navigate(`/recruiter/applications/${a._id}`, {
                     state: {
                       filteredIds: applications.map((item) => item._id),
-                      jobId: job._id,
-                    },
+                      jobId: job._id
+                    }
                   })
 
                 return (
@@ -321,9 +374,19 @@ function RecruiterHome() {
                     }}
                     style={{ cursor: 'pointer', marginBottom: 10 }}
                   >
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12, flexWrap: 'wrap' }}>
+                    <div
+                      style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'flex-start',
+                        gap: 12,
+                        flexWrap: 'wrap'
+                      }}
+                    >
                       <div>
-                        <div><strong>{a.applicant?.name || a.applicant?.fullName || a.applicant?.email}</strong></div>
+                        <div>
+                          <strong>{a.applicant?.name || a.applicant?.fullName || a.applicant?.email}</strong>
+                        </div>
                         <div className="muted">{a.applicant?.email}</div>
                         {a.applicant?.headline && <div className="muted">{a.applicant.headline}</div>}
                         <div className="muted" style={{ fontSize: 13 }}>
@@ -331,7 +394,9 @@ function RecruiterHome() {
                         </div>
                         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 6 }}>
                           <span className="tag">{a.resumeFilename ? 'CV attached' : 'No CV'}</span>
-                          <span className="tag">{a.coverLetterFilename || a.coverLetter ? 'Cover letter attached' : 'No cover letter'}</span>
+                          <span className="tag">
+                            {a.coverLetterFilename || a.coverLetter ? 'Cover letter attached' : 'No cover letter'}
+                          </span>
                         </div>
                       </div>
 
@@ -341,7 +406,7 @@ function RecruiterHome() {
                           <select
                             id={`status-${a._id}`}
                             value={a.status || 'Applied'}
-                            disabled= {a.status === 'Withdrawn'}
+                            disabled={a.status === 'Withdrawn'}
                             onChange={(e) => handleApplicationStatusSelect(a, e.target.value)}
                           >
                             <option value="Applied">Applied</option>
@@ -349,10 +414,16 @@ function RecruiterHome() {
                             <option value="Interview">Interview</option>
                             <option value="Offered">Offered</option>
                             <option value="Rejected">Rejected</option>
-                            {a.status === 'Withdrawn' && <option value="Withdrawn" disabled>Withdrawn</option>}
+                            {a.status === 'Withdrawn' && (
+                              <option value="Withdrawn" disabled>
+                                Withdrawn
+                              </option>
+                            )}
                           </select>
                         </div>
-                        <span className="muted" style={{ fontSize: 13 }}>Review application →</span>
+                        <span className="muted" style={{ fontSize: 13 }}>
+                          Review application →
+                        </span>
                       </div>
                     </div>
 
@@ -364,7 +435,9 @@ function RecruiterHome() {
                           onCancel={() => setInterviewFor(null)}
                           onSent={() => {
                             setInterviewFor(null)
-                            setApplications((prev) => prev.map((app) => (app._id === a._id ? { ...app, status: 'Interview' } : app)))
+                            setApplications((prev) =>
+                              prev.map((app) => (app._id === a._id ? { ...app, status: 'Interview' } : app))
+                            )
                             loadJobs()
                           }}
                         />

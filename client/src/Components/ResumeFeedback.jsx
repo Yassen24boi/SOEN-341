@@ -34,7 +34,7 @@ function ResumeFeedback({ resumeId, userId }) {
   const [jobId, setJobId] = useState('')
 
   const resolvedUserId = resolveUserId(userId)
-  const {isModalOpen, runWithConsent, acceptConsent, cancelConsent} = useAiConsent(resolvedUserId)
+  const { isModalOpen, runWithConsent, acceptConsent, cancelConsent } = useAiConsent(resolvedUserId)
 
   // Search open jobs 300 ms after the user stops typing
   useEffect(() => {
@@ -89,9 +89,20 @@ function ResumeFeedback({ resumeId, userId }) {
   }
 
   return (
-    <div style={{ marginTop: 15, borderTop: '1px solid #eee', paddingTop: 15, textAlign: 'left', display: 'grid', gap: 10 }}>
+    <div
+      style={{
+        marginTop: 15,
+        borderTop: '1px solid #eee',
+        paddingTop: 15,
+        textAlign: 'left',
+        display: 'grid',
+        gap: 10
+      }}
+    >
       <div className="field">
-        <label className='feedback-job-label' htmlFor={`job-search-${resumeId}`}>Tailor the feedback to a job (optional)</label>
+        <label className="feedback-job-label" htmlFor={`job-search-${resumeId}`}>
+          Tailor the feedback to a job (optional)
+        </label>
         <input
           id={`job-search-${resumeId}`}
           type="text"
@@ -103,7 +114,9 @@ function ResumeFeedback({ resumeId, userId }) {
           <select aria-label="Job to tailor the feedback to" value={jobId} onChange={(e) => setJobId(e.target.value)}>
             <option value="">General feedback (no job)</option>
             {jobOptions.map((job) => (
-              <option key={job._id} value={job._id}>{job.title} · {job.company}</option>
+              <option key={job._id} value={job._id}>
+                {job.title} · {job.company}
+              </option>
             ))}
           </select>
         )}
@@ -111,15 +124,17 @@ function ResumeFeedback({ resumeId, userId }) {
 
       <div>
         <button type="button" className="btn primary" onClick={handleRequestFeedback} disabled={loading}>
-          {loading ? 'Getting feedback...' : jobId ? 'Get AI feedback for this job' : feedback ? 'Get new AI feedback' : 'Get AI feedback'}
+          {loading
+            ? 'Getting feedback...'
+            : jobId
+              ? 'Get AI feedback for this job'
+              : feedback
+                ? 'Get new AI feedback'
+                : 'Get AI feedback'}
         </button>
       </div>
 
-      <AiConsentModal
-        isOpen={isModalOpen}
-        onAccept={acceptConsent}
-        onCancel={cancelConsent}
-      />
+      <AiConsentModal isOpen={isModalOpen} onAccept={acceptConsent} onCancel={cancelConsent} />
 
       {loading && (
         <p role="status" className="muted" style={{ margin: 0, fontSize: 13 }}>
@@ -127,7 +142,11 @@ function ResumeFeedback({ resumeId, userId }) {
         </p>
       )}
 
-      {error && <p role="alert" className="notice" style={{ margin: 0 }}>{error}</p>}
+      {error && (
+        <p role="alert" className="notice" style={{ margin: 0 }}>
+          {error}
+        </p>
+      )}
 
       {feedback && <FeedbackResult feedback={feedback} />}
     </div>

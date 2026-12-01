@@ -64,9 +64,7 @@ describe('US-48: Saved jobs API', () => {
       select: jest.fn().mockResolvedValue({ role: 'recruiter' })
     })
 
-    const res = await authenticate(
-      request(app).put(`/api/saved-jobs/${jobId}`)
-    )
+    const res = await authenticate(request(app).put(`/api/saved-jobs/${jobId}`))
 
     expect(res.status).toBe(403)
     expect(SavedJob.updateOne).not.toHaveBeenCalled()
@@ -75,9 +73,7 @@ describe('US-48: Saved jobs API', () => {
   test('saves the job for the authenticated user using an upsert', async () => {
     SavedJob.updateOne.mockResolvedValue({ upsertedCount: 1 })
 
-    const res = await authenticate(
-      request(app).put(`/api/saved-jobs/${jobId}`)
-    )
+    const res = await authenticate(request(app).put(`/api/saved-jobs/${jobId}`))
 
     expect(res.status).toBe(200)
     expect(res.body.saved).toBe(true)
@@ -98,20 +94,20 @@ describe('US-48: Saved jobs API', () => {
   test('duplicate save requests return success', async () => {
     SavedJob.updateOne.mockRejectedValue({ code: 11000 })
 
-    const res = await authenticate(
-      request(app).put(`/api/saved-jobs/${jobId}`)
-    )
+    const res = await authenticate(request(app).put(`/api/saved-jobs/${jobId}`))
 
     expect(res.status).toBe(200)
     expect(res.body.saved).toBe(true)
   })
 
   test('lists only the authenticated user saved jobs', async () => {
-    const records = [{
-      _id: 'saved-record',
-      user_id: userId,
-      job_id: { _id: jobId, title: 'Software Developer' }
-    }]
+    const records = [
+      {
+        _id: 'saved-record',
+        user_id: userId,
+        job_id: { _id: jobId, title: 'Software Developer' }
+      }
+    ]
 
     const query = {
       populate: jest.fn().mockReturnThis(),
@@ -121,9 +117,7 @@ describe('US-48: Saved jobs API', () => {
 
     SavedJob.find.mockReturnValue(query)
 
-    const res = await authenticate(
-      request(app).get('/api/saved-jobs')
-    )
+    const res = await authenticate(request(app).get('/api/saved-jobs'))
 
     expect(res.status).toBe(200)
     expect(res.body).toEqual(records)
@@ -134,9 +128,7 @@ describe('US-48: Saved jobs API', () => {
   test('unsaves only the authenticated user bookmark', async () => {
     SavedJob.deleteOne.mockResolvedValue({ deletedCount: 1 })
 
-    const res = await authenticate(
-      request(app).delete(`/api/saved-jobs/${jobId}`)
-    )
+    const res = await authenticate(request(app).delete(`/api/saved-jobs/${jobId}`))
 
     expect(res.status).toBe(200)
     expect(res.body.saved).toBe(false)
@@ -148,9 +140,7 @@ describe('US-48: Saved jobs API', () => {
   })
 
   test('rejects an invalid job ID', async () => {
-    const res = await authenticate(
-      request(app).put('/api/saved-jobs/invalid')
-    )
+    const res = await authenticate(request(app).put('/api/saved-jobs/invalid'))
 
     expect(res.status).toBe(400)
     expect(SavedJob.updateOne).not.toHaveBeenCalled()
@@ -159,27 +149,20 @@ describe('US-48: Saved jobs API', () => {
   test('returns 404 for a missing job', async () => {
     Job.findById.mockResolvedValue(null)
 
-    const res = await authenticate(
-      request(app).put(`/api/saved-jobs/${jobId}`)
-    )
+    const res = await authenticate(request(app).put(`/api/saved-jobs/${jobId}`))
 
     expect(res.status).toBe(404)
     expect(SavedJob.updateOne).not.toHaveBeenCalled()
   })
 
-  test.each(['closed', 'archived'])(
-    'rejects saving a %s job',
-    async status => {
-      Job.findById.mockResolvedValue({ _id: jobId, status })
+  test.each(['closed', 'archived'])('rejects saving a %s job', async (status) => {
+    Job.findById.mockResolvedValue({ _id: jobId, status })
 
-      const res = await authenticate(
-        request(app).put(`/api/saved-jobs/${jobId}`)
-      )
+    const res = await authenticate(request(app).put(`/api/saved-jobs/${jobId}`))
 
-      expect(res.status).toBe(409)
-      expect(SavedJob.updateOne).not.toHaveBeenCalled()
-    }
-  )
+    expect(res.status).toBe(409)
+    expect(SavedJob.updateOne).not.toHaveBeenCalled()
+  })
 
   test('rejects saving a job with a past deadline', async () => {
     Job.findById.mockResolvedValue({
@@ -188,9 +171,7 @@ describe('US-48: Saved jobs API', () => {
       deadline: new Date('2000-01-01')
     })
 
-    const res = await authenticate(
-      request(app).put(`/api/saved-jobs/${jobId}`)
-    )
+    const res = await authenticate(request(app).put(`/api/saved-jobs/${jobId}`))
 
     expect(res.status).toBe(409)
     expect(SavedJob.updateOne).not.toHaveBeenCalled()
