@@ -171,7 +171,7 @@ function Applications() {
     )
 
   return (
-    <div className="page wide">
+    <div className="page wide apps">
       <div className="back-row">
         <button className="btn small" onClick={() => navigate('/jobs')}>
           &larr; Back to Job Board
@@ -180,7 +180,7 @@ function Applications() {
       <span className="eyebrow">Track your progress</span>
       <h1>My Job Applications</h1>
 
-      <div className="split">
+      <div className="split apps-split">
         <div className="split-side">
           <section className="application-dashboard" aria-label="Application statistics">
             <div className="application-stat-tiles">
@@ -271,32 +271,35 @@ function Applications() {
               </div>
             </section>
           </section>
+
+          <RecommendedJobs />
         </div>
 
         <div className="split-main">
-          {/* US-37: AI job matches on the job seeker dashboard */}
-          <RecommendedJobs />
-
-          <div className="filter-row">
-            <label htmlFor="history-search">Search:</label>
-            <input
-              id="history-search"
-              type="search"
-              placeholder="Search job title or company"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
-            <label htmlFor="status-filter">Filter by Status:</label>
-            <select id="status-filter" value={filteredStatus} onChange={(e) => setFilteredStatus(e.target.value)}>
-              <option value="All">All Statuses ({applications.length})</option>
-              <option value="Pending">Pending ({stats.pending})</option>
-              <option value="Applied">Applied</option>
-              <option value="Under Review">Under Review</option>
-              <option value="Interview">Interview</option>
-              <option value="Offered">Offered</option>
-              <option value="Rejected">Rejected</option>
-              <option value="Withdrawn">Withdrawn</option>
-            </select>
+          <div className="card filter-bar">
+            <div className="filter-field grow-field">
+              <label htmlFor="history-search">Search:</label>
+              <input
+                id="history-search"
+                type="search"
+                placeholder="Search job title or company"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+              />
+            </div>
+            <div className="filter-field">
+              <label htmlFor="status-filter">Filter by Status:</label>
+              <select id="status-filter" value={filteredStatus} onChange={(e) => setFilteredStatus(e.target.value)}>
+                <option value="All">All Statuses ({applications.length})</option>
+                <option value="Pending">Pending ({stats.pending})</option>
+                <option value="Applied">Applied</option>
+                <option value="Under Review">Under Review</option>
+                <option value="Interview">Interview</option>
+                <option value="Offered">Offered</option>
+                <option value="Rejected">Rejected</option>
+                <option value="Withdrawn">Withdrawn</option>
+              </select>
+            </div>
           </div>
 
           {applications.length === 0 ? (

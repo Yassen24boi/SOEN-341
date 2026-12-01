@@ -1220,3 +1220,238 @@ input[type='file']::file-selector-button {
     grid-template-columns: 1fr;
   }
 }
+
+.split.jobs-split {
+  grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+}
+
+.filters {
+  position: sticky;
+  top: 16px;
+}
+
+.toolbar.stacked {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  margin-bottom: 0;
+  padding: 14px;
+}
+
+.toolbar.stacked input,
+.toolbar.stacked select {
+  flex: none;
+  width: 100%;
+}
+
+.result-count {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.job-item {
+  position: relative;
+  padding: 0;
+}
+
+.job-item:hover {
+  border-color: var(--accent);
+}
+
+.job-item .job-card {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 18px 24px;
+}
+
+.job-item .job-card.has-save {
+  padding-right: 72px;
+}
+
+.job-item .job-card:hover {
+  transform: none;
+}
+
+.save-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+}
+
+.save-btn.saved {
+  color: var(--accent);
+}
+
+.save-btn:hover:not(:disabled) {
+  background: var(--accent-soft);
+  transform: none;
+}
+
+@media (max-width: 900px) {
+  .split.jobs-split {
+    grid-template-columns: 1fr;
+  }
+
+  .filters {
+    position: static;
+  }
+
+  .toolbar.stacked {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .toolbar.stacked input {
+    flex: 1 1 100%;
+  }
+
+  .toolbar.stacked select {
+    flex: 1 1 140px;
+    width: auto;
+  }
+}
+.page.jobs {
+  max-width: 1480px;
+}
+
+.split.jobs-split {
+  grid-template-columns: minmax(0, 260px) minmax(0, 1fr) minmax(0, 340px);
+}
+
+.split-rec {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.split-main .pager {
+  margin: 0;
+}
+
+@media (max-width: 1180px) {
+  .split.jobs-split {
+    grid-template-columns: 1fr;
+  }
+
+  .jobs-split .split-side {
+    order: 1;
+  }
+
+  .jobs-split .split-rec {
+    order: 2;
+  }
+
+  .jobs-split .split-main {
+    order: 3;
+  }
+
+  .filters {
+    position: static;
+  }
+
+  .toolbar.stacked {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .toolbar.stacked input {
+    flex: 1 1 100%;
+  }
+
+  .toolbar.stacked select {
+    flex: 1 1 140px;
+    width: auto;
+  }
+}
+.page.jobs {
+  max-width: 1480px;
+}
+
+.split.jobs-split {
+  grid-template-columns: minmax(0, 260px) minmax(0, 1fr) minmax(0, 340px);
+}
+
+.split-rec {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.split-main .pager {
+  margin: 0;
+}
+
+@media (max-width: 1180px) {
+  .split.jobs-split {
+    grid-template-columns: 1fr;
+  }
+
+  .jobs-split .split-side {
+    order: 1;
+  }
+
+  .jobs-split .split-rec {
+    order: 2;
+  }
+
+  .jobs-split .split-main {
+    order: 3;
+  }
+
+  .filters {
+    position: static;
+  }
+
+  .toolbar.stacked {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .toolbar.stacked input {
+    flex: 1 1 100%;
+  }
+
+  .toolbar.stacked select {
+    flex: 1 1 140px;
+    width: auto;
+  }
+}
+.page.apps {
+  max-width: 1480px;
+}
+
+.split.apps-split {
+  grid-template-columns: minmax(0, 600px) minmax(0, 1fr);
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px;
+}
+
+.filter-field {
+  display: grid;
+  gap: 6px;
+  flex: 0 1 220px;
+  min-width: 0;
+}
+
+.filter-field.grow-field {
+  flex: 1 1 260px;
+}
+
+@media (max-width: 900px) {
+  .split.apps-split {
+    grid-template-columns: 1fr;
+  }
+}
