@@ -62,10 +62,17 @@ function isListOfText(value) {
 }
 
 function logAiError(stage, err){
+  const safeMessage = 
+    stage === 'invalid_json'
+      ? 'AI response was not valid JSON'
+      : stage === 'invalid_shape'
+        ? 'AI response did not match expected schema'
+        : err?.message || 'Unknown AI failure';
+
   console.error(`[AIFeedback] ${stage}:`, {
     name: err?.name || 'Error',
     code: err?.code || err?.status || null,
-    message: err?.message || 'Unknown AI failure'
+    message: safeMessage
   })
 }
 
@@ -91,10 +98,10 @@ function classifyClientError(err) {
   return FRIENDLY_ERRORS.invalidJson
 }
 
-async function callAiSafely(ask, systemprompt, userPrompt, schema) {
+async function callAiSafely(ask, systemPrompt, userPrompt, schema) {
   let answer
   try {
-    answer = await ask(systemprompt, userPrompt, schema)
+    answer = await ask(systemPrompt, userPrompt, schema)
   } catch (err) {
     logAiError('request_failed', err)
     throw new AIFeedbackError(classifyClientError(err))

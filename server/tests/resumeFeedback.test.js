@@ -246,4 +246,22 @@ describe('CV redaction and AI error handling (US-39)', () => {
         expect(errorSpy).toHaveBeenCalled();
         expectNoCvInLogs();
     });
+    it('should preserve date ranges, 7+ digit numbers, and sections after an address', () => {
+    const normalCv = [
+      'Jordan Mercer',
+      '123 Main Street, Montreal',
+      'EDUCATION',
+      'BSc Computer Engineering',
+      'Software Engineer, 2019-2022 and used by 1000000 people'
+    ].join('\n');
+
+    const redacted = redactPersonalInfo(normalCv, { knownNames: ['Jordan Mercer'] });
+
+    expect(redacted).not.toContain('Jordan Mercer');
+    expect(redacted).not.toContain('123 Main Street, Montreal');
+    expect(redacted).toContain('2019-2022');
+    expect(redacted).toContain('1000000');
+    expect(redacted).toContain('EDUCATION');
+    expect(redacted).toContain('BSc Computer Engineering');
+  });
 });

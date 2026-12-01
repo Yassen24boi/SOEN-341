@@ -5,7 +5,7 @@ const User = require('../models/User')
 const Job = require('../models/Job')
 const ResumeFeedback = require('../models/ResumeFeedback')
 const { extractResumeText } = require('../services/resumeText')
-const { getResumeFeedback, getTailoredFeedback } = require('../services/resumeFeedback')
+const { getResumeFeedback, getTailoredFeedback, AIFeedbackError } = require('../services/resumeFeedback')
 const router = express.Router()
 
 // Task 33.4: each user can ask for AI feedback at most 5 times per hour
@@ -75,7 +75,12 @@ router.post('/:id/feedback', requireAuth, async (req, res) => {
       return res.status(422).json({ message: UNREADABLE_CV })
     }
 
-    const feedback = job ? await getTailoredFeedback(text, job) : await getResumeFeedback(text)
+    const candidateName = user?.fullName || user?.name || ''
+    const redactionOptions = {
+      knownNames: candidateName ? [candidateName] : []
+    }
+
+    const feedback = job ? await getTailoredFeedback(text, job, undefined, redactionOptions) : await getResumeFeedback(text, undefined, redactionOptions)
 
     // Task 36.4: save the result so the user can look back at it later
     const saved = await ResumeFeedback.create({
@@ -101,9 +106,15 @@ router.post('/:id/feedback', requireAuth, async (req, res) => {
   } catch (err) {
     // AT-33.2: if the AI is down, too slow or gives a bad answer, only this feature fails
     if (process.env.NODE_ENV !== 'test') {
-      console.error('AI feedback failed:', err.message)
+      console.error('AI feedback failed:', {
+        name: err?.name || 'Error',
+        code: err?.code || err?.status || null
+      })
     }
-    res.status(503).json({ message: 'Feedback is unavailable, try again later' })
+    const message = err instanceof AIFeedbackError && err.message
+      ? err.message
+      : 'Feedback is unavailable, try again later'
+    res.status(503).json({ message})
   }
 })
 

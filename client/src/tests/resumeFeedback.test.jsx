@@ -6,6 +6,8 @@ import ResumeFeedback from '../Components/ResumeFeedback';
 global.fetch = jest.fn();
 console.error = jest.fn();
 
+const CONSENT_KEY = 'careerconnect_ai_cv_consent_v1:anon';
+
 const FEEDBACK = {
   kind: 'general',
   strengths: ['Clear education section'],
@@ -26,8 +28,9 @@ describe('Sprint 3-4: US-33 / US-36 - AI resume feedback panel (ResumeFeedback.j
   beforeEach(() => {
     jest.clearAllMocks();
     fetch.mockReset();
+    localStorage.clear();
     localStorage.setItem('token', 'mock_jwt_token');
-    localStorage.setItem('careerconnect_ai_cv_consent_v1', 'true')
+    localStorage.setItem(CONSENT_KEY, 'true')
   });
 
   it('should ask the server for general feedback on this CV with the login token', async () => {
@@ -123,13 +126,12 @@ describe('Sprint 3-4: US-33 / US-36 - AI resume feedback panel (ResumeFeedback.j
 });
 
 describe('Sprint 4: US-39 - One-time AI consent notice & safe errors (Task 39.2, AT-39.2)', () => {
-  const CONSENT_KEY = 'careerconnect_ai_cv_consent_v1';
 
   beforeEach(() => {
     jest.clearAllMocks();
     fetch.mockReset();
+    localStorage.clear();
     localStorage.setItem('token', 'mock_jwt_token');
-    localStorage.removeItem(CONSENT_KEY);
   });
 
   it('should show a one-time consent notice before first use and send request only after agreement (Task 39.2)', async () => {

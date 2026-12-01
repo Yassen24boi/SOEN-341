@@ -185,3 +185,67 @@ button[style*="#dc3545"]{background:var(--bad-soft)!important;color:var(--bad)!i
 button[style*="#6c757d"],button[style*="#f8f9fa"],button[style*="#555"],button[style*="#ccc"]{background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:10px!important}
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 10, 14, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1000;
+}
+
+.modal-card {
+  background: #172227;
+  color: #e5e7eb;
+  border: 1px solid rgba(255,255,255, 0.14);
+  border-radius: 10px;
+  max-width: 460px;
+  width: 100%;
+  padding: 20px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+  display: grid;
+  gap: 12px;
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #f9fafb;
+}
+
+.modal-description {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #cbd5e1;
+}
+
+.modal-checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #f1f5f9;
+  cursor: pointer;
+}
+
+.modal-checkbox-label span {
+  color: #f1f5f9
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.feedback-job-label {
+  color: #111827;
+  font-weight: 500;
+}
