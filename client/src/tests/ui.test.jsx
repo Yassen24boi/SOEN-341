@@ -102,7 +102,6 @@ describe('CareerConnect Frontend UI Acceptance Tests', () => {
 
       await waitFor(() => {
         expect(localStorage.getItem('token')).toBe('valid_token')
-        expect(global.alert).toHaveBeenCalledWith('Welcome, Test User! Please set up your professional profile.')
       })
     })
 

@@ -1455,3 +1455,162 @@ input[type='file']::file-selector-button {
     grid-template-columns: 1fr;
   }
 }
+
+.split.recruiter-split {
+  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+}
+
+.side-actions {
+  display: grid;
+  gap: 12px;
+}
+
+.side-actions .posting-actions {
+  margin: 0;
+}
+
+.side-actions .posting-actions .btn {
+  flex: 1;
+}
+
+.split-main > h2 {
+  margin: 0;
+}
+
+.split-main .posting {
+  margin-bottom: 0;
+}
+
+.posting-apps {
+  margin-top: 14px;
+}
+
+.apps-filter {
+  margin: 8px 0 12px;
+}
+
+.apps-filter input[type='date'] {
+  width: auto;
+}
+
+.app-card {
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+.app-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.small-text {
+  font-size: 13px;
+}
+
+.tag-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.status-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.interview-box {
+  margin-top: 12px;
+}
+
+@media (max-width: 900px) {
+  .split.recruiter-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.page.recruiter {
+  max-width: 1480px;
+}
+
+.side-title {
+  margin: 0;
+  font-size: 20px;
+}
+
+.page.company {
+  max-width: 1480px;
+}
+
+.split.company-split {
+  grid-template-columns: minmax(0, 680px) minmax(0, 1fr);
+}
+
+.company-form-col,
+.company-preview-col {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  align-content: start;
+}
+
+.company-form-col .recruiter-profile-form {
+  max-width: none;
+}
+
+.company-preview-col {
+  position: sticky;
+  top: 16px;
+}
+
+.company-preview-col h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.company-preview-col .company-card {
+  margin: 0;
+}
+
+.page-intro {
+  margin-bottom: 20px;
+}
+
+@media (max-width: 900px) {
+  .split.company-split {
+    grid-template-columns: 1fr;
+  }
+
+  .company-preview-col {
+    position: static;
+  }
+}
+
+.company-form-col .recruiter-profile-form {
+  grid-template-columns: 1fr 1fr;
+  column-gap: 16px;
+}
+
+.company-form-col .recruiter-profile-form > .field:nth-child(n + 5),
+.company-form-col .recruiter-profile-form > button {
+  grid-column: 1 / -1;
+}
+
+.company-form-col .recruiter-profile-form textarea {
+  height: 100px;
+}
+
+@media (max-width: 560px) {
+  .company-form-col .recruiter-profile-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+.split.jobs-split.no-rec {
+  grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+}
