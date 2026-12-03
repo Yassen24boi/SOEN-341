@@ -55,11 +55,11 @@ GitHub repository.
 
 | Issue # | Issue Title | Issue Type | Responsible Member | Target Date | Priority | Status |
 |---|---|---|---|---|---|---|
-| #8 | US-03: Upload CV | User Story | Julia Kyrychuk | Oct 20 | High | Not Started |
-| #17 | US-04: Create a Professional Profile | User Story | Julia Kyrychuk | Oct 20 | High | Not Started |
-| #18 | US-05: Edit My Profile | User Story | Yassen Hegazy / Julia Kyrychuk | Oct 21 | High | Not Started |
-| #19 | US-06: View My Full Profile Page | User Story |Yassen Hegazy | Oct 21 | Medium | Not Started |
-| #20 | US-07: Keep Several CVs and Choose a Default | User Story | Yassen Hegazy| Oct 21 | Medium | Not Started |
+| #8 | US-03: Upload CV | User Story | Julia Kyrychuk | Oct 20 | High | Done |
+| #17 | US-04: Create a Professional Profile | User Story | Julia Kyrychuk | Oct 20 | High | Done |
+| #18 | US-05: Edit My Profile | User Story | Yassen Hegazy / Julia Kyrychuk | Oct 21 | High | Done |
+| #19 | US-06: View My Full Profile Page | User Story | Julia Kyrychuk | Oct 21 | Medium | Done |
+| #20 | US-07: Keep Several CVs and Choose a Default | User Story | Julia Kyrychuk | Oct 21 | Medium | Done |
 
 **Expected Deliverable:**
 
@@ -74,10 +74,10 @@ replace resumes, and view their saved information.
 
 | Issue # | Issue Title | Issue Type | Responsible Member | Target Date | Priority | Status |
 |---|---|---|---|---|---|---|
-| #21 | US-08: Browse Job Listings | User Story | Noor Rabie | Oct 19 | High | Not Started |
-| #32 | US-09: Search Jobs by Keyword | User Story | Noor Rabie | Oct 20 | High | Not Started |
-| #22 | US-10: Filter Jobs by Location and Category | User Story | Noor Rabie | Oct 21 | High | Not Started |
-| #23 | US-11: View Job Details | User Story | Noor Rabie | Oct 21 | High | Not Started |
+| #21 | US-08: Browse Job Listings | User Story | Noor Rabie | Oct 19 | High | Done |
+| #32 | US-09: Search Jobs by Keyword | User Story | Noor Rabie | Oct 20 | High | Done |
+| #22 | US-10: Filter Jobs by Location and Category | User Story | Noor Rabie | Oct 21 | High | Done |
+| #23 | US-11: View Job Details | User Story | Noor Rabie | Oct 21 | High | Done |
 
 **Expected Deliverable:**
 
@@ -92,10 +92,10 @@ filter by location or category, and view job descriptions.
 
 | Issue # | Issue Title | Issue Type | Responsible Member | Target Date | Priority | Status |
 |---|---|---|---|---|---|---|
-| #24 | US-12: Apply to a Job | User Story | Jose David Torres | Oct 20 | High | Not Started |
-| #25 | US-13: Get Confirmation After Applying | User Story | Jose David Torres | Oct 21 | High | Not Started |
-| #26 | US-14: Track My Application Status | User Story | Jose David Torres | Oct 22 | High | Not Started |
-| #27 | US-15: Withdraw an Application | User Story | Jose David Torres | Oct 22 | Low | Not Started |
+| #24 | US-12: Apply to a Job | User Story | Jose David Torres | Oct 20 | High | Done |
+| #25 | US-13: Get Confirmation After Applying | User Story | Jose David Torres | Oct 21 | High | Done |
+| #26 | US-14: Track My Application Status | User Story | Jose David Torres | Oct 22 | High | Done |
+| #27 | US-15: Withdraw an Application | User Story | Jose David Torres | Oct 22 | Low | Done |
 
 **Expected Deliverable:**
 
@@ -110,10 +110,10 @@ and monitor application progress.
 
 | Issue # | Issue Title | Issue Type | Responsible Member | Target Date | Priority | Status |
 |---|---|---|---|---|---|---|
-| #28 | US-16: Create a Job Posting | User Story | Michel Yosufov | Oct 22 | High | Not Started |
-| #29 | US-17: Edit, Close or Delete My Postings | User Story | Michel Yosufov | Oct 23 | High | Not Started |
-| #30 | US-18: Manage Postings from the Recruiter Dashboard | User Story | Michel Yosufov | Oct 23 | Medium | Not Started |
-| #31 | US-19: View Applications for a Posting | User Story | Michel Yosufov | Oct 23 | High | Not Started |
+| #28 | US-16: Create a Job Posting | User Story | Michel Yosufov | Oct 22 | High | Done |
+| #29 | US-17: Edit, Close or Delete My Postings | User Story | Michel Yosufov | Oct 23 | High | Done |
+| #30 | US-18: Manage Postings from the Recruiter Dashboard | User Story | Michel Yosufov | Oct 23 | Medium | Done |
+| #31 | US-19: View Applications for a Posting | User Story | Michel Yosufov | Oct 23 | High | Done |
 
 **Expected Deliverable:**
 
@@ -124,22 +124,6 @@ Full completion is planned for Sprint 3.
 
 ---
 
-### Feature 5 — Quality Assurance & Test Automation
-
-**Target Completion: October 24, 2026**
-
-| Issue # | Issue Title | Issue Type | Responsible Member | Target Date | Priority | Status |
-|---|---|---|---|---|---|---|
-| #33 | US-20: Create an acceptance tests automation pipeline | User Story | Julia Kyrychuk | Oct 22 | High | Not Started |
-| #34 | US-21: Create API test cases for backend validation | User Story | Julia Kyrychuk/Yassen Hegazy | Oct 21 | High | Not Started |
-| #35 | US-22: Create UI test cases for frontend validation | User Story | Julia Kyrychuk/Yassen Hegazy | Oct 21 | High | Not Started |
-
-**Expected Deliverable:**
-
-A fully functional CI pipeline that runs automated API and UI acceptance tests on Pull Requests to verify that all conditions of satisfaction are met before code is merged.
-
----
-
 ## 5. Sprint 1 User Stories — Review & Testing
 
 The following Sprint 1 user stories will be reviewed
@@ -147,8 +131,8 @@ and tested during Sprint 2.
 
 | Issue # | Issue Title | Issue Type | Responsible Member | Target Date | Priority | Status |
 |---|---|---|---|---|---|---|
-| #6 | US-01: Register | User Story | Michel Yosufov | Oct 22 | High | Not Started |
-| #7 | US-02: Login / Logout | User Story | Michel Yosufov | Oct 22 | High | Not Started |
+| #6 | US-01: Register | User Story | Michel Yosufov | Oct 22 | High | Done |
+| #7 | US-02: Login / Logout | User Story | Michel Yosufov | Oct 22 | High | Done |
 
 The team will verify existing functionality and address
 any issues identified during acceptance testing.
@@ -162,39 +146,39 @@ and linked to their corresponding user stories.
 
 | Issue # | Task Title | Responsible Member | Target Date | Priority | Status |
 |---|---|---|---|---|---|
-| TBD | Sprint 2 Planning and Coordination | Yassen Hegazy | Oct 17 | High | Not Started |
-| TBD | GitHub Project Board Management | Yassen Hegazy | Oct 18 | High | Not Started |
-| TBD | Implement GET /api/profile | Yassen Hegazy | Oct 20 | High | Not Started |
-| TBD | Implement PUT /api/profile | Yassen Hegazy | Oct 21 | High | Not Started |
-| TBD | Integrate Profile API with MongoDB | Yassen Hegazy / Jose David Torres | Oct 21 | High | Not Started |
-| TBD | Implement Profile and Resume Interface | Julia Kyrychuk | Oct 20 | High | Not Started |
-| TBD | Implement Resume Upload and Replacement | Julia Kyrychuk | Oct 21 | High | Not Started |
-| TBD | Prepare Acceptance Test Cases | Julia Kyrychuk / All Members | Oct 21 | High | Not Started |
-| TBD | Execute Acceptance Tests and Report Bugs | Julia Kyrychuk | Oct 23 | High | Not Started |
-| TBD | Implement Job Listing Interface | Noor Rabie | Oct 19 | High | Not Started |
-| TBD | Implement Job Search and Filtering | Noor Rabie | Oct 21 | High | Not Started |
-| TBD | Create and Organize GitHub Issues | Noor Rabie | Oct 18 | High | Not Started |
-| TBD | Break User Stories into Development Tasks | Noor Rabie | Oct 18 | High | Not Started |
-| TBD | Link Acceptance Tests to User Stories | Noor Rabie | Oct 21 | High | Not Started |
-| TBD | Implement Job Application Submission | Jose David Torres | Oct 20 | High | Not Started |
-| TBD | Implement Application Tracking Interface | Jose David Torres | Oct 22 | High | Not Started |
-| TBD | Configure MongoDB Collections and Models | Jose David Torres | Oct 19 | High | Not Started |
-| TBD | Implement Database Operations for Applications | Jose David Torres | Oct 21 | High | Not Started |
-| TBD | Implement Backend API Integration | Michel Yosufov | Oct 21 | High | Not Started |
-| TBD | Begin Recruiter Dashboard Implementation | Michel Yosufov | Oct 22 | Medium | Not Started |
-| TBD | Implement Initial Job Posting Management | Michel Yosufov | Oct 23 | Medium | Not Started |
-| TBD | Configure GitHub Actions CI Pipeline | Julia Kyrychuk | Oct 20 | High | Not Started |
-| TBD | Implement Automated Build and Test Checks | Julia Kyrychuk | Oct 22 | High | Not Started |
-| TBD | Verify CI Pipeline on Pull Requests | Julia Kyrychuk | Oct 23 | High | Not Started |
-| TBD | Prepare Sprint 2 Summary Report | Yassen Hegazy | Oct 25 | Medium | Not Started |
-| TBD | Prepare Sprint 2 Demonstration | All Members | Oct 25 | High | Not Started |
+| TBD | Sprint 2 Planning and Coordination | Yassen Hegazy | Oct 17 | High | Done |
+| TBD | GitHub Project Board Management | Yassen Hegazy | Oct 18 | High | Done |
+| TBD | Implement GET /api/profile | Yassen Hegazy | Oct 20 | High | Done |
+| TBD | Implement PUT /api/profile | Yassen Hegazy | Oct 21 | High | Done |
+| TBD | Integrate Profile API with MongoDB | Yassen Hegazy / Jose David Torres | Oct 21 | High | Done |
+| TBD | Implement Profile and Resume Interface | Julia Kyrychuk | Oct 20 | High | Done |
+| TBD | Implement Resume Upload and Replacement | Julia Kyrychuk | Oct 21 | High | Done |
+| TBD | Prepare Acceptance Test Cases | Julia Kyrychuk / All Members | Oct 21 | High | Done |
+| TBD | Execute Acceptance Tests and Report Bugs | Julia Kyrychuk | Oct 23 | High | Done |
+| TBD | Implement Job Listing Interface | Noor Rabie | Oct 19 | High | Done |
+| TBD | Implement Job Search and Filtering | Noor Rabie | Oct 21 | High | Done |
+| TBD | Create and Organize GitHub Issues | Noor Rabie | Oct 18 | High | Done |
+| TBD | Break User Stories into Development Tasks | Noor Rabie | Oct 18 | High | Done |
+| TBD | Link Acceptance Tests to User Stories | Noor Rabie | Oct 21 | High | Done |
+| TBD | Implement Job Application Submission | Jose David Torres | Oct 20 | High | Done |
+| TBD | Implement Application Tracking Interface | Jose David Torres | Oct 22 | High | Done |
+| TBD | Configure MongoDB Collections and Models | Jose David Torres | Oct 19 | High | Done |
+| TBD | Implement Database Operations for Applications | Jose David Torres | Oct 21 | High | Done |
+| TBD | Implement Backend API Integration | Michel Yosufov | Oct 21 | High | Done |
+| TBD | Begin Recruiter Dashboard Implementation | Michel Yosufov | Oct 22 | Medium | Done |
+| TBD | Implement Initial Job Posting Management | Michel Yosufov | Oct 23 | Medium | Done |
+| TBD | Configure GitHub Actions CI Pipeline | Julia Kyrychuk | Oct 20 | High | Done |
+| TBD | Implement Automated Build and Test Checks | Julia Kyrychuk | Oct 22 | High | Done |
+| TBD | Verify CI Pipeline on Pull Requests | Julia Kyrychuk | Oct 23 | High | Done |
+| TBD | Prepare Sprint 2 Summary Report | Yassen Hegazy | Oct 25 | Medium | Done |
+| TBD | Prepare Sprint 2 Demonstration | All Members | Oct 25 | High | Done |
 
 ---
 
 ## 7. Acceptance Testing
 
 **Testing Coordinator:** Julia Kyrychuk  
-**GitHub Issue Management:** Julia Kyrychuk
+**GitHub Issue Management:** Noor Rabie  
 **Test Contributors:** All Team Members
 
 At least two acceptance tests must be created for each
@@ -224,7 +208,7 @@ With 19 user stories, the team must prepare at least
 
 ## 8. Continuous Integration
 
-**Responsible:** Julia Kyrychuk
+**Responsible:** To Be Assigned  
 **Target Completion:** October 23, 2026
 
 ### Planned Tasks
