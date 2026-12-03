@@ -107,6 +107,29 @@ describe('Recruiter profile API', () => {
     expect(invalid.statusCode).toBe(400)
     expect(invalid.body.errors.company_website).toBe('Invalid URL format')
     expect(await RecruiterProfile.findOne({ user_id: recruiter._id })).toBeNull()
+
+    await RecruiterProfile.create({ user_id: recruiter._id, ...validProfile() })
+    const invalidUpdate = await request(app)
+      .put('/api/recruiter/profile')
+      .set(auth(recruiterToken))
+      .send(
+        validProfile({
+          company_name: 'Unsaved Company',
+          company_website: 'not-a-valid-url',
+          company_description: 'This must not replace the saved description.'
+        })
+      )
+    const savedProfile = await RecruiterProfile.findOne({ user_id: recruiter._id })
+    const profileResponse = await request(app).get('/api/recruiter/profile').set(auth(recruiterToken))
+
+    expect(invalidUpdate.statusCode).toBe(400)
+    expect(invalidUpdate.body.errors.company_website).toBe('Invalid URL format')
+    expect(savedProfile.company_name).toBe('Example Company')
+    expect(savedProfile.company_website).toBe('https://example.com')
+    expect(savedProfile.company_description).toBe('A company hiring great people.')
+    expect(profileResponse.body.company_name).toBe('Example Company')
+    expect(profileResponse.body.company_website).toBe('https://example.com')
+    expect(profileResponse.body.company_description).toBe('A company hiring great people.')
   })
 
   it('uploads a company logo and rejects non-image files', async () => {
@@ -135,24 +158,45 @@ describe('Recruiter profile API', () => {
     await require('fs/promises').unlink(logoFile)
   })
 
-  it('uses the saved company name on new jobs and includes the company card data in job details', async () => {
-    await request(app).put('/api/recruiter/profile').set(auth(recruiterToken)).send(validProfile())
+  it('shows saved company details on the profile and every job posting (AT-41.1)', async () => {
+    const savedProfile = await request(app).put('/api/recruiter/profile').set(auth(recruiterToken)).send(validProfile())
+    const profile = await request(app).get('/api/recruiter/profile').set(auth(recruiterToken))
 
-    const created = await request(app)
-      .post('/api/jobs')
-      .set(auth(recruiterToken))
-      .send({
-        title: `Recruiter Profile Job ${RUN_ID}`,
-        company: 'Manually entered company',
-        description: 'Details for the recruiter profile integration test'
+    expect(savedProfile.statusCode).toBe(200)
+    expect(profile.body).toMatchObject({
+      company_name: 'Example Company',
+      company_website: 'https://example.com',
+      company_description: 'A company hiring great people.'
+    })
+
+    const createdJobs = await Promise.all(
+      ['First', 'Second'].map((role) =>
+        request(app)
+          .post('/api/jobs')
+          .set(auth(recruiterToken))
+          .send({
+            title: `${role} Recruiter Profile Job ${RUN_ID}`,
+            company: 'Manually entered company',
+            description: `Details for the ${role.toLowerCase()} recruiter profile integration test`
+          })
+      )
+    )
+
+    expect(createdJobs.map((response) => response.statusCode)).toEqual([201, 201])
+    expect(createdJobs.map((response) => response.body.company)).toEqual(['Example Company', 'Example Company'])
+
+    const jobDetails = await Promise.all(
+      createdJobs.map((response) => request(app).get(`/api/jobs/${response.body._id}`))
+    )
+
+    jobDetails.forEach((detail) => {
+      expect(detail.statusCode).toBe(200)
+      expect(detail.body.companyProfile).toMatchObject({
+        company_name: 'Example Company',
+        company_website: 'https://example.com',
+        company_description: 'A company hiring great people.'
       })
-    const detail = await request(app).get(`/api/jobs/${created.body._id}`)
-
-    expect(created.statusCode).toBe(201)
-    expect(created.body.company).toBe('Example Company')
-    expect(detail.statusCode).toBe(200)
-    expect(detail.body.companyProfile.company_name).toBe('Example Company')
-    expect(detail.body.companyProfile.company_website).toBe('https://example.com')
+    })
   })
 
   it('requires a company name', async () => {
