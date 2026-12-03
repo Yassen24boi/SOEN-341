@@ -1,7 +1,4 @@
 import { randomUUID } from 'node:crypto'
-import { readFile } from 'node:fs/promises'
-import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 import { expect, request, test } from '@playwright/test'
 
 const API_URL = 'http://127.0.0.1:5000'
@@ -10,8 +7,7 @@ const DEMO_RECRUITER_PASSWORD = 'E2E-Recruiter-123'
 const DEMO_SEEKER_EMAIL = 'demo.seeker@e2e.careerconnect.test'
 const DEMO_SEEKER_PASSWORD = 'E2E-Seeker-123'
 const SEEDED_JOB_TITLE = 'E2E Seed: Frontend Engineer'
-const currentDirectory = path.dirname(fileURLToPath(import.meta.url))
-const resumePath = path.resolve(currentDirectory, '../../server/uploads/test_resume.pdf')
+const testResume = Buffer.from('%PDF-1.4\n% Synthetic E2E resume fixture\n%%EOF\n')
 
 async function signIn(page, email, password) {
   await page.goto('/login')
@@ -66,7 +62,7 @@ test('job seeker registers, applies, and sees a recruiter status update', async 
     await page.locator('input[type="file"]').setInputFiles({
       name: `e2e-resume-${randomUUID()}.pdf`,
       mimeType: 'application/pdf',
-      buffer: await readFile(resumePath)
+      buffer: testResume
     })
     const uploadResponse = page.waitForResponse(
       (response) => response.url().endsWith('/api/profile/resume') && response.request().method() === 'POST'
@@ -129,7 +125,7 @@ test('recruiter posts a job, reviews an application, and sends an interview invi
       .fill('A posting created by the end-to-end regression test.')
 
     const createdJobResponse = page.waitForResponse(
-      (response) => response.url() === `${API_URL}/api/jobs` && response.request().method() === 'POST'
+      (response) => new URL(response.url()).pathname === '/api/jobs' && response.request().method() === 'POST'
     )
     await page.getByRole('button', { name: 'Post job' }).click()
     const createdJob = await createdJobResponse
