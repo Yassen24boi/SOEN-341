@@ -13,7 +13,36 @@ async function signIn(page, email, password) {
   await page.goto('/login')
   await page.getByLabel('Email:').fill(email)
   await page.getByLabel('Password:').fill(password)
+  const loginResponse = page.waitForResponse(
+    (response) => new URL(response.url()).pathname === '/api/auth/login' && response.request().method() === 'POST'
+  )
   await page.getByRole('button', { name: 'Sign In' }).click()
+  const response = await loginResponse
+  const body = await response.json()
+  expect(response.status(), JSON.stringify(body)).toBe(200)
+  await page.waitForURL((url) => url.pathname !== '/login')
+}
+
+async function expectApplicationInHistory(page, jobTitle, status) {
+  const applicationsResponse = page.waitForResponse(
+    (response) => new URL(response.url()).pathname === '/api/applications' && response.request().method() === 'GET'
+  )
+  await page.goto('/applications')
+  const response = await applicationsResponse
+  expect(response.ok()).toBeTruthy()
+  const applications = await response.json()
+  expect(applications).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({
+        status,
+        job: expect.objectContaining({ title: jobTitle })
+      })
+    ])
+  )
+
+  const seekerApplication = page.locator('.app-list .posting').filter({ hasText: jobTitle })
+  await expect(seekerApplication).toBeVisible()
+  await expect(seekerApplication.locator('.pill')).toHaveText(status)
 }
 
 async function getSeededJobId(api) {
@@ -94,10 +123,7 @@ test('job seeker registers, applies, and sees a recruiter status update', async 
 
     await page.getByRole('button', { name: 'Logout' }).click()
     await signIn(page, email, password)
-    await page.goto('/applications')
-    const seekerApplication = page.locator('.app-list .posting').filter({ hasText: SEEDED_JOB_TITLE })
-    await expect(seekerApplication).toBeVisible()
-    await expect(seekerApplication.locator('.pill')).toHaveText('Under Review')
+    await expectApplicationInHistory(page, SEEDED_JOB_TITLE, 'Under Review')
   } finally {
     await api.dispose()
   }
@@ -165,10 +191,8 @@ test('recruiter posts a job, reviews an application, and sends an interview invi
 
     await page.getByRole('button', { name: 'Logout' }).click()
     await signIn(page, DEMO_SEEKER_EMAIL, DEMO_SEEKER_PASSWORD)
-    await page.goto('/applications')
+    await expectApplicationInHistory(page, jobTitle, 'Interview')
     const seekerApplication = page.locator('.app-list .posting').filter({ hasText: jobTitle })
-    await expect(seekerApplication).toBeVisible()
-    await expect(seekerApplication.locator('.pill')).toHaveText('Interview')
     await expect(seekerApplication.getByRole('link', { name: 'https://meet.example.test/e2e' })).toBeVisible()
   } finally {
     await api.dispose()
